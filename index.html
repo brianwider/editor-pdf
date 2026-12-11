@@ -3,82 +3,146 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Editor de PDF</title>
-<link rel="stylesheet" href="style.css">
+<title>Editor de PDF: cambiá cualquier PDF escribiendo encima</title>
+<meta name="description" content="Editá el texto de cualquier PDF, firmalo y descargalo. Gratis, en español y sin subir tu archivo a ningún lado.">
+<meta property="og:title" content="Editor de PDF: cambiá cualquier PDF escribiendo encima">
+<meta property="og:description" content="Editá, firmá y descargá PDFs sin subir tu archivo a ningún lado.">
+<style>
+  @font-face { font-family: 'Schibsted Grotesk'; font-weight: 400; src: url('editor/fonts/schibsted-400.ttf'); font-display: swap; }
+  @font-face { font-family: 'Schibsted Grotesk'; font-weight: 500; src: url('editor/fonts/schibsted-500.ttf'); font-display: swap; }
+  @font-face { font-family: 'Schibsted Grotesk'; font-weight: 600; src: url('editor/fonts/schibsted-600.ttf'); font-display: swap; }
+  @font-face { font-family: 'Schibsted Grotesk'; font-weight: 700; src: url('editor/fonts/schibsted-700.ttf'); font-display: swap; }
+  :root {
+    --bg: #e8ebf2; --surface: #fff; --surface-2: #f3f5f9; --line: #dadfe8;
+    --ink: #1b2030; --muted: #5a6276; --accent: #2b4fe0; --accent-hover: #1f3ec2; --accent-soft: #e4e9ff;
+    --marker: #ffe14d;
+    --sans: 'Schibsted Grotesk', 'Avenir Next', 'Segoe UI', system-ui, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #20242f; --surface: #2b303c; --surface-2: #343a48; --line: #424958; --ink: #f0f2f7; --muted: #aab2c3; --accent: #8ea5ff; --accent-hover: #a9bbff; --accent-soft: #3a4470; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: var(--sans); background: var(--bg); color: var(--ink); line-height: 1.5; }
+  a { color: var(--accent); }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+  nav { display: flex; align-items: center; justify-content: space-between; padding: 20px 0; }
+  .brand { font-weight: 700; font-size: 18px; }
+  .btn { display: inline-block; padding: 12px 20px; border-radius: 10px; font-weight: 600; text-decoration: none; border: 1px solid var(--line); color: var(--ink); background: var(--surface); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn.primary:hover { background: var(--accent-hover); }
+  header.hero { padding: 56px 0 40px; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 40px; align-items: center; }
+  h1 { font-size: clamp(34px, 5vw, 54px); line-height: 1.08; margin: 0 0 16px; letter-spacing: -0.02em; }
+  h1 mark { background: linear-gradient(transparent 55%, var(--marker) 55%); color: inherit; }
+  .lead { font-size: 19px; color: var(--muted); margin: 0 0 28px; }
+  .note { font-size: 14px; color: var(--muted); margin-top: 12px; }
+  .sheet { background: var(--surface); border-radius: 6px; padding: 28px; box-shadow: 0 16px 36px -22px rgba(27,32,48,.45); }
+  .sheet b { display: block; font-size: 18px; margin-bottom: 14px; }
+  .sheet .line { height: 9px; border-radius: 4px; background: var(--surface-2); margin: 10px 0; }
+  .sheet .total { display: flex; justify-content: space-between; margin-top: 22px; font-weight: 600; }
+  .sheet .edit { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
+  section { padding: 48px 0; }
+  h2 { font-size: 30px; margin: 0 0 24px; letter-spacing: -0.01em; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 22px; }
+  .card h3 { margin: 0 0 6px; font-size: 17px; }
+  .card p { margin: 0; color: var(--muted); }
+  .plans { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; align-items: stretch; }
+  .plan { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 24px; display: flex; flex-direction: column; }
+  .plan.best { border: 2px solid var(--accent); }
+  .plan .tag { font-size: 12px; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: .04em; min-height: 18px; }
+  .plan h3 { margin: 4px 0; font-size: 18px; }
+  .price { font-size: 36px; font-weight: 700; margin: 6px 0 2px; }
+  .price small { font-size: 15px; font-weight: 500; color: var(--muted); }
+  .plan ul { padding-left: 18px; margin: 14px 0 20px; color: var(--muted); flex: 1; }
+  .plan .btn { text-align: center; }
+  details { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 20px; margin-bottom: 10px; }
+  summary { font-weight: 600; cursor: pointer; }
+  details p { color: var(--muted); margin: 10px 0 0; }
+  footer { padding: 40px 0 60px; color: var(--muted); font-size: 14px; }
+  @media (max-width: 860px) {
+    header.hero { grid-template-columns: 1fr; }
+    .grid, .plans { grid-template-columns: 1fr; }
+  }
+</style>
 </head>
 <body>
-<main id="welcome">
-  <section class="pitch">
-    <div class="brand"><i data-icon="logo"></i>Editor de PDF</div>
-    <h1>Cambiá cualquier PDF escribiendo encima.</h1>
-    <p>Hacé clic en un texto y editalo. La letra, el tamaño y la posición se mantienen. Tu archivo no sale de esta computadora.</p>
-    <label class="button primary big"><i data-icon="open"></i>Elegir PDF<input type="file" accept="application/pdf,.pdf" class="picker"></label>
-    <small>O soltalo en cualquier parte de esta ventana.</small>
-  </section>
-  <div class="demo" aria-hidden="true">
-    <div class="demo-sheet">
+<div class="wrap">
+  <nav>
+    <div class="brand">Editor de PDF</div>
+    <a class="btn" href="#precios">Precios</a>
+  </nav>
+
+  <header class="hero">
+    <div>
+      <h1>Cambiá cualquier PDF <mark>escribiendo encima</mark>.</h1>
+      <p class="lead">Hacé clic en un texto y editalo. La letra, el tamaño y la posición se mantienen. Tu archivo nunca se sube a ningún servidor.</p>
+      <a class="btn primary" href="editor/">Abrir el editor gratis</a>
+      <p class="note">Sin registrarte. Funciona en el navegador de tu computadora.</p>
+    </div>
+    <div class="sheet" aria-hidden="true">
       <b>Presupuesto de obra</b>
-      <span class="demo-bar">Cliente: Acme SA</span>
-      <span class="demo-line"></span><span class="demo-line short"></span>
-      <div class="demo-total"><span>Total</span><span class="demo-edit" id="demoEdit">$ 1.500</span></div>
-      <svg viewBox="0 0 220 70" class="demo-sign"><path d="M8 52C34 6 46 8 44 34s-8 26 2 12S70 16 80 26s-4 22 8 14 18-18 26-10 2 16 14 8 18-12 28-6 14 4 56-8" /></svg>
+      <div class="line"></div><div class="line" style="width:70%"></div><div class="line" style="width:85%"></div>
+      <div class="total"><span>Total</span><span class="edit">$ 1.500</span></div>
     </div>
-  </div>
-</main>
-<div id="app" hidden>
-  <div id="busy" hidden></div>
-  <header>
-    <div class="brand small"><i data-icon="logo"></i></div>
-    <div class="doc">
-      <span id="name"></span>
-      <small id="saved"></small>
-    </div>
-    <div class="group">
-      <button id="undo" class="icon" disabled title="Deshacer (⌘Z)" aria-label="Deshacer" data-icon="undo"></button>
-      <button id="redo" class="icon" disabled title="Rehacer (⇧⌘Z)" aria-label="Rehacer" data-icon="redo"></button>
-    </div>
-    <div class="spacer"></div>
-    <div class="group zoom">
-      <button id="zoomOut" class="icon" aria-label="Alejar" title="Alejar" data-icon="minus"></button>
-      <button id="zoomValue" title="Ajustar al ancho de la ventana">100%</button>
-      <button id="zoomIn" class="icon" aria-label="Acercar" title="Acercar" data-icon="plus"></button>
-    </div>
-    <button id="findOpen" class="icon" title="Buscar y reemplazar (⌘F)" aria-label="Buscar y reemplazar" data-icon="search"></button>
-    <button id="toolsOpen" class="icon" title="Más opciones" aria-label="Más opciones" data-icon="more"></button>
-    <label class="button ghost" title="Abrir otro PDF"><i data-icon="open"></i><span class="wide">Abrir</span><input type="file" accept="application/pdf,.pdf" class="picker"></label>
-    <button id="downloadOpen" class="primary" title="Descargar (⌘S)"><i data-icon="download"></i>Descargar</button>
   </header>
-  <div id="findbar" hidden>
-    <input id="findText" placeholder="Buscar en el documento" aria-label="Buscar">
-    <span id="findCount"></span>
-    <button id="findPrev" class="icon" aria-label="Anterior" data-icon="up"></button>
-    <button id="findNext" class="icon" aria-label="Siguiente" data-icon="down"></button>
-    <label class="check"><input type="checkbox" id="findCase">Mayúsculas exactas</label>
-    <input id="replaceText" placeholder="Reemplazar por" aria-label="Reemplazar por">
-    <button id="replaceAll" class="ghost">Reemplazar todo</button>
-    <button id="findClose" class="icon" aria-label="Cerrar búsqueda" data-icon="close"></button>
-  </div>
-  <div id="work">
-    <nav id="rail" role="toolbar" aria-label="Herramientas">
-      <button class="tool active" data-tool="select" title="Editar y mover (V)"><i data-icon="cursor"></i>Editar</button>
-      <button class="tool" data-tool="text" title="Agregar texto (T)"><i data-icon="text"></i>Texto</button>
-      <button class="tool" data-tool="signature" title="Colocar firma (F)"><i data-icon="signature"></i>Firma</button>
-      <button class="tool" data-tool="image" title="Agregar imagen"><i data-icon="image"></i>Imagen</button>
-      <button class="tool" data-tool="highlight" title="Resaltar (H)"><i data-icon="marker"></i>Resaltar</button>
-      <button class="tool" data-tool="ink" title="Dibujar (D)"><i data-icon="pen"></i>Dibujar</button>
-      <button class="tool" data-tool="rect" title="Formas (R)"><i data-icon="shapes"></i>Formas</button>
-    </nav>
-    <aside id="thumbs" aria-label="Páginas"></aside>
-    <div id="pages"></div>
-    <aside id="panel" aria-label="Propiedades"></aside>
-  </div>
+
+  <section>
+    <h2>Todo lo que necesitás para un PDF, sin vueltas</h2>
+    <div class="grid">
+      <div class="card"><h3>Editá el texto original</h3><p>Corregí un precio, una fecha o un nombre sin rehacer el documento.</p></div>
+      <div class="card"><h3>Firmá</h3><p>Dibujá tu firma una vez y usala en todos tus documentos.</p></div>
+      <div class="card"><h3>Agregá texto e imágenes</h3><p>Completá formularios, sumá un logo o una foto donde quieras.</p></div>
+      <div class="card"><h3>Resaltá y dibujá</h3><p>Marcador, lápiz y formas para revisar y anotar.</p></div>
+      <div class="card"><h3>Ordená las páginas</h3><p>Girá, duplicá, borrá, uní otro PDF y numerá las páginas.</p></div>
+      <div class="card"><h3>Privado de verdad</h3><p>El PDF se procesa en tu computadora. No lo vemos ni lo guardamos.</p></div>
+    </div>
+  </section>
+
+  <section id="precios">
+    <h2>Precios</h2>
+    <div class="plans">
+      <div class="plan">
+        <div class="tag"></div>
+        <h3>Gratis</h3>
+        <div class="price">0 <small>USD</small></div>
+        <ul><li>Todas las herramientas</li><li>Descargas sin límite por ahora</li><li>En el navegador</li></ul>
+        <a class="btn" href="editor/">Empezar</a>
+      </div>
+      <div class="plan">
+        <div class="tag"></div>
+        <h3>Pro mensual</h3>
+        <div class="price">5 <small>USD/mes</small></div>
+        <ul><li>Descargas sin límite</li><li>Web y app de Mac</li><li>Hasta 3 equipos</li><li>Cancelás cuando quieras</li></ul>
+        <a class="btn" href="#precios" aria-disabled="true" data-checkout="mensual">Muy pronto</a>
+      </div>
+      <div class="plan best">
+        <div class="tag">El más elegido</div>
+        <h3>Pro anual</h3>
+        <div class="price">29 <small>USD/año</small></div>
+        <ul><li>Todo lo de Pro</li><li>Sale menos de 2,50 USD por mes</li><li>Cancelás cuando quieras</li></ul>
+        <a class="btn primary" href="#precios" aria-disabled="true" data-checkout="anual">Muy pronto</a>
+      </div>
+      <div class="plan">
+        <div class="tag">Sin suscripción</div>
+        <h3>De por vida</h3>
+        <div class="price">59 <small>USD</small></div>
+        <ul><li>Todo lo de Pro</li><li>Pagás una sola vez</li><li>Actualizaciones incluidas</li></ul>
+        <a class="btn" href="#precios" aria-disabled="true" data-checkout="vida">Muy pronto</a>
+      </div>
+    </div>
+    <p class="note">Precios en dólares, impuestos incluidos donde corresponda. Pro llega muy pronto. Mientras tanto, la versión gratis no tiene límite de descargas. El cobro lo va a procesar Polar, y después de pagar te llega por mail una clave para activar Pro.</p>
+  </section>
+
+  <section>
+    <h2>Preguntas frecuentes</h2>
+    <details><summary>¿Mi archivo se sube a algún lado?</summary><p>No. El editor corre dentro de tu navegador o de la app de Mac. Lo único que sale a internet es la verificación de tu clave Pro, y nunca incluye el PDF.</p></details>
+    <details><summary>¿Necesito crear una cuenta?</summary><p>Para la versión gratis, no. Si comprás Pro, tu compra queda en tu cuenta de Polar, desde donde podés ver tu clave, cambiar de plan o cancelar.</p></details>
+    <details><summary>¿En cuántas computadoras puedo usar Pro?</summary><p>Hasta 3. Si cambiás de equipo, liberás uno desde tu cuenta.</p></details>
+    <details><summary>¿Puedo cancelar?</summary><p>Sí, cuando quieras, desde tu cuenta. Seguís con Pro hasta el final del período que pagaste.</p></details>
+    <details><summary>¿Es de código abierto?</summary><p>Sí. El código está publicado bajo la licencia AGPL-3.0 en <a href="https://github.com/brianwider/editor-pdf">GitHub</a>.</p></details>
+  </section>
+
+  <footer>Editor de PDF · Hecho en Uruguay · <a href="https://github.com/brianwider/editor-pdf">Código fuente (AGPL-3.0)</a> · <a href="https://github.com/brianwider/editor-pdf/issues">Contacto y sugerencias</a></footer>
 </div>
-<dialog id="dialog"></dialog>
-<div id="status" role="status" aria-live="polite"></div>
-<input type="file" id="imagePick" accept="image/png,image/jpeg" hidden>
-<input type="file" id="signaturePick" accept="image/png,image/jpeg" hidden>
-<input type="file" id="fontPick" accept=".ttf,.otf" hidden>
-<input type="file" id="pdfPick" accept="application/pdf,.pdf" hidden>
-<script src="boot.js"></script>
 </body>
 </html>

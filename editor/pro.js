@@ -6,7 +6,7 @@ window.Pro = (() => {
     organizationId: 'COMPLETAR_ORG_ID_DE_POLAR', // se completa al crear la cuenta de Polar
     api: 'https://api.polar.sh/v1/customer-portal/license-keys',
     freePerDay: 3,
-    pricesUrl: 'https://editorpdf.app/#precios',
+    pricesUrl: '../#precios',
     recheckAfterDays: 1,   // vuelve a validar en segundo plano una vez por día
     offlineGraceDays: 14,  // sin conexión, la licencia sigue andando 14 días
   };
@@ -61,13 +61,18 @@ window.Pro = (() => {
     return count.day === today() ? count.n : 0;
   }
 
+  // Mientras no esté cargado el ID de Polar, no hay forma de comprar Pro,
+  // así que la versión gratis no tiene límite.
+  const enabled = !CONFIG.organizationId.startsWith('COMPLETAR');
+
   return {
     CONFIG,
+    enabled,
     isPro,
     activate,
     remainingToday: () => Math.max(0, CONFIG.freePerDay - usedToday()),
-    canDownload: () => isPro() || usedToday() < CONFIG.freePerDay,
-    countDownload: () => { if (!isPro()) write('pro.downloads', { day: today(), n: usedToday() + 1 }); },
+    canDownload: () => !enabled || isPro() || usedToday() < CONFIG.freePerDay,
+    countDownload: () => { if (enabled && !isPro()) write('pro.downloads', { day: today(), n: usedToday() + 1 }); },
     forget: () => localStorage.removeItem('pro.license'),
   };
 })();
