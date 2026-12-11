@@ -6,10 +6,10 @@
 // al pago y la versión gratis pasa a 3 descargas por día.
 window.VENTAS = {
   abiertas: false,
-  organizationId: 'acfa9924-57ae-4061-8655-0982a0d5bb6e',
+  organizationId: '58e2bfc7-820b-45c8-8f8c-455aa590dae3',
   checkout: {
-    mensual: 'https://buy.polar.sh/polar_cl_X48avIHjzFWYneoO68ly5F8c7DvY2mNjQIN4h1zYKfe',
-    anual: 'https://buy.polar.sh/polar_cl_MNpxOU4g0SkrpREZBlcelEmP4rcJBJN0JLQKL1v0Da2',
-    vida: 'https://buy.polar.sh/polar_cl_6prMRph0DT7CE2pHpUUZF4Fz24UKmapQKCS7c0dBPuh',
+    mensual: 'https://buy.polar.sh/polar_cl_BXoIU2qmZsvQd2AplKwf4K4abmZbPB09AsEIg46uMyk',
+    anual: 'https://buy.polar.sh/polar_cl_NUsJcXFYFhOysPzxZwmniYyK24gCGer06L5pc2WZl5W',
+    vida: 'https://buy.polar.sh/polar_cl_50l99WOCEsZVThiSDmqSROni5tP8EV9ruwZ5a0jlwuH',
   },
 };
