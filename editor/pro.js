@@ -3,7 +3,7 @@
 // Polar (no necesita token) y se guarda en este navegador.
 window.Pro = (() => {
   const CONFIG = {
-    organizationId: 'COMPLETAR_ORG_ID_DE_POLAR', // se completa al crear la cuenta de Polar
+    organizationId: window.VENTAS?.organizationId || '', // viene de ../ventas.js
     api: 'https://api.polar.sh/v1/customer-portal/license-keys',
     freePerDay: 3,
     pricesUrl: '../#precios',
@@ -61,9 +61,9 @@ window.Pro = (() => {
     return count.day === today() ? count.n : 0;
   }
 
-  // Mientras no esté cargado el ID de Polar, no hay forma de comprar Pro,
-  // así que la versión gratis no tiene límite.
-  const enabled = !CONFIG.organizationId.startsWith('COMPLETAR');
+  // Mientras las ventas no estén abiertas (ver ../ventas.js), no hay forma de
+  // comprar Pro, así que la versión gratis no tiene límite.
+  const enabled = Boolean(window.VENTAS?.abiertas && CONFIG.organizationId);
 
   return {
     CONFIG,

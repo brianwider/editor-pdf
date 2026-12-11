@@ -36,7 +36,7 @@
     if (!navigator.serviceWorker.controller) {
       await new Promise((resolve) => navigator.serviceWorker.addEventListener('controllerchange', resolve, { once: true }));
     }
-    for (const src of ['pro.js', 'app.js']) {
+    for (const src of ['../ventas.js', 'pro.js', 'app.js']) {
       const script = document.createElement('script');
       script.src = src;
       script.async = false;

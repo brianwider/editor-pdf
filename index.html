@@ -105,7 +105,7 @@
         <div class="tag"></div>
         <h3>Gratis</h3>
         <div class="price">0 <small>USD</small></div>
-        <ul><li>Todas las herramientas</li><li>Descargas sin límite por ahora</li><li>En el navegador</li></ul>
+        <ul><li>Todas las herramientas</li><li data-gratis>Descargas sin límite por ahora</li><li>En el navegador</li></ul>
         <a class="btn" href="editor/">Empezar</a>
       </div>
       <div class="plan">
@@ -130,7 +130,7 @@
         <a class="btn" href="#precios" aria-disabled="true" data-checkout="vida">Muy pronto</a>
       </div>
     </div>
-    <p class="note">Precios en dólares, impuestos incluidos donde corresponda. Pro llega muy pronto. Mientras tanto, la versión gratis no tiene límite de descargas. El cobro lo va a procesar Polar, y después de pagar te llega por mail una clave para activar Pro.</p>
+    <p class="note" data-nota>Precios en dólares, impuestos incluidos donde corresponda. Pro llega muy pronto. Mientras tanto, la versión gratis no tiene límite de descargas. El cobro lo va a procesar Polar, y después de pagar te llega por mail una clave para activar Pro.</p>
   </section>
 
   <section>
@@ -144,5 +144,18 @@
 
   <footer>Editor de PDF · Hecho en Uruguay · <a href="https://github.com/brianwider/editor-pdf">Código fuente (AGPL-3.0)</a> · <a href="https://github.com/brianwider/editor-pdf/issues">Contacto y sugerencias</a></footer>
 </div>
+<script src="ventas.js"></script>
+<script>
+  // Cuando las ventas están abiertas, los botones llevan al pago de Polar.
+  if (window.VENTAS && VENTAS.abiertas) {
+    document.querySelectorAll('[data-checkout]').forEach((a) => {
+      a.href = VENTAS.checkout[a.dataset.checkout];
+      a.removeAttribute('aria-disabled');
+      a.textContent = 'Comprar';
+    });
+    document.querySelector('[data-gratis]').textContent = '3 descargas por día';
+    document.querySelector('[data-nota]').textContent = 'Precios en dólares, impuestos incluidos donde corresponda. El cobro lo procesa Polar. Después de pagar te llega por mail una clave: la pegás en el editor, en el menú, y listo.';
+  }
+</script>
 </body>
 </html>
