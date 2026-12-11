@@ -1,0 +1,10 @@
+# Cabeceras para Cloudflare Pages (GitHub Pages ignora este archivo).
+# ventas.js y el service worker se revisan siempre, así un cambio (abrir las
+# ventas, una versión nueva del editor) llega enseguida a todos.
+/ventas.js
+  Cache-Control: no-cache
+/editor/sw.js
+  Cache-Control: no-cache
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
