@@ -1360,7 +1360,7 @@ function proDialog(reason) {
   const key = el('input', { placeholder: 'Pegá acá tu clave de licencia', autocomplete: 'off' });
   const intro = reason === 'limit'
     ? `Ya descargaste ${Pro.CONFIG.freePerDay} PDF hoy, que es el máximo de la versión gratis. Mañana se renueva, o podés pasarte a Pro y descargar sin límite.`
-    : 'Con Pro descargás todos los PDF que quieras, en la web y en la app de Mac.';
+    : 'Con Pro descargás todos los PDF que quieras, en hasta 3 equipos.';
   openDialog('Editor de PDF Pro', [
     el('p', {}, intro),
     el('p', {}, el('a', { href: Pro.CONFIG.pricesUrl, target: '_blank', rel: 'noopener' }, 'Ver planes y precios')),

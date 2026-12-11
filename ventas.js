@@ -7,6 +7,7 @@
 window.VENTAS = {
   abiertas: false,
   organizationId: '58e2bfc7-820b-45c8-8f8c-455aa590dae3',
+  benefitId: '08c81025-f395-4462-a4b7-5266a5f4452c', // "Clave de licencia Pro" en Polar
   checkout: {
     mensual: 'https://buy.polar.sh/polar_cl_BXoIU2qmZsvQd2AplKwf4K4abmZbPB09AsEIg46uMyk',
     anual: 'https://buy.polar.sh/polar_cl_NUsJcXFYFhOysPzxZwmniYyK24gCGer06L5pc2WZl5W',
