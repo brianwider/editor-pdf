@@ -36,9 +36,12 @@
     if (!navigator.serviceWorker.controller) {
       await new Promise((resolve) => navigator.serviceWorker.addEventListener('controllerchange', resolve, { once: true }));
     }
-    const script = document.createElement('script');
-    script.src = 'app.js';
-    document.body.append(script);
+    for (const src of ['pro.js', 'app.js']) {
+      const script = document.createElement('script');
+      script.src = src;
+      script.async = false;
+      document.body.append(script);
+    }
     await ready;
     button.classList.remove('waiting');
     note.textContent = original;

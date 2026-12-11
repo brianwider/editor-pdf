@@ -1356,7 +1356,30 @@ function openDialog(title, body, actions) {
   dialog.showModal();
 }
 
+function proDialog(reason) {
+  const key = el('input', { placeholder: 'Pegá acá tu clave de licencia', autocomplete: 'off' });
+  const intro = reason === 'limit'
+    ? `Ya descargaste ${Pro.CONFIG.freePerDay} PDF hoy, que es el máximo de la versión gratis. Mañana se renueva, o podés pasarte a Pro y descargar sin límite.`
+    : 'Con Pro descargás todos los PDF que quieras, en la web y en la app de Mac.';
+  openDialog('Editor de PDF Pro', [
+    el('p', {}, intro),
+    el('p', {}, el('a', { href: Pro.CONFIG.pricesUrl, target: '_blank', rel: 'noopener' }, 'Ver planes y precios')),
+    field('¿Ya tenés una clave?', key),
+  ], [
+    el('button', { class: 'primary', onclick: async () => {
+      try {
+        await Pro.activate(key.value);
+        $('dialog').close();
+        say('Listo, ya tenés Pro en este equipo.');
+      } catch (error) {
+        say(error.message, true);
+      }
+    } }, 'Activar'),
+  ]);
+}
+
 function downloadDialog() {
+  if (!Pro.canDownload()) return proDialog('limit');
   const pages = el('input', { placeholder: 'Todas, o por ejemplo 1-3, 5' });
   const password = el('input', { type: 'password', placeholder: 'Sin contraseña', autocomplete: 'new-password' });
   openDialog('Descargar PDF', [field('Páginas', pages), field('Contraseña para abrirlo', password)], [
@@ -1373,6 +1396,7 @@ function downloadDialog() {
           link.click();
           URL.revokeObjectURL(link.href);
         }
+        Pro.countDownload();
         $('dialog').close();
         state.dirty = false;
         $('saved').textContent = window.pywebview ? 'Guardado' : 'Descargado';
@@ -1406,6 +1430,10 @@ function toolsDialog() {
       item('numbers', 'Numerar páginas', numbersDialog),
       item('stamp', 'Agregar marca de agua', watermarkDialog),
       item('info', 'Título, autor y otros datos', metadataDialog)),
+    el('h3', {}, Pro.isPro() ? 'Tenés Pro' : `Versión gratis: te quedan ${Pro.remainingToday()} descargas hoy`),
+    el('div', { class: 'menu' },
+      ...(Pro.isPro() ? [] : [item('download', 'Pasarme a Pro', proDialog)]),
+      item('info', 'Código fuente (licencia AGPL)', () => window.open('https://github.com/brianwider/editor-pdf', '_blank'))),
   ], []);
 }
 
