@@ -1,11 +1,10 @@
 // Ventas del plan Pro (Polar). La página de inicio y el editor leen este archivo.
 //
-// Mientras "abiertas" sea false, los botones de compra dicen "Muy pronto" y la
-// versión gratis no tiene límite de descargas. Cuando Polar apruebe la cuenta y
-// acepte pagos reales, se cambia a true y queda todo andando: los botones llevan
-// al pago y la versión gratis pasa a 3 descargas por día.
+// Ventas abiertas desde el 13/12/2026 (Polar aprobó Brilo): los botones llevan
+// al pago y la versión gratis tiene 3 descargas por día. Con "abiertas" en false
+// los botones vuelven a decir "Muy pronto" y la versión gratis no tiene límite.
 window.VENTAS = {
-  abiertas: false,
+  abiertas: true,
   organizationId: '58e2bfc7-820b-45c8-8f8c-455aa590dae3',
   benefitId: '08c81025-f395-4462-a4b7-5266a5f4452c', // "Clave de licencia Pro" en Polar
   checkout: {
