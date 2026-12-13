@@ -6,6 +6,15 @@
 <title>Editor de PDF: cambiá cualquier PDF escribiendo encima</title>
 <meta name="description" content="Editá el texto de cualquier PDF, firmalo y descargalo. En español, desde el navegador y sin subir tu archivo a ningún lado.">
 <meta name="theme-color" content="#2b4fe0">
+<link rel="canonical" href="https://brianwider.github.io/editor-pdf/">
+<meta property="og:url" content="https://brianwider.github.io/editor-pdf/">
+<meta property="og:locale" content="es_419">
+<meta property="og:site_name" content="Editor de PDF">
+<meta property="og:image" content="https://brianwider.github.io/editor-pdf/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Editor de PDF", "url": "https://brianwider.github.io/editor-pdf/", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "inLanguage": "es", "description": "Editor de PDF en el navegador: editá el texto original, firmá, agregá texto e imágenes, resaltá y ordená páginas sin subir tu archivo.", "offers": {"@type": "AggregateOffer", "priceCurrency": "USD", "lowPrice": "0", "highPrice": "59", "offerCount": "4"}, "license": "https://www.gnu.org/licenses/agpl-3.0.html"}</script>
 <meta property="og:type" content="website">
 <meta property="og:title" content="Editor de PDF: cambiá cualquier PDF escribiendo encima">
 <meta property="og:description" content="Editá, firmá y descargá PDFs sin subir tu archivo a ningún lado.">
@@ -189,6 +198,9 @@
     .feature.wide { grid-template-columns: 1fr; }
     .hero { padding-top: 44px; }
   }
+  .tools-foot { display: flex; flex-wrap: wrap; gap: 8px 22px; padding-bottom: 20px; font-size: 14px; }
+  .tools-foot a { color: var(--muted); text-decoration: none; }
+  .tools-foot a:hover { color: var(--ink); }
 </style>
 </head>
 <body>
@@ -386,6 +398,15 @@
 </main>
 
 <footer>
+  <div class="wrap" style="padding-bottom:0">
+    <nav aria-label="Herramientas" class="tools-foot">
+      <a href="editar-texto-pdf/">Editar texto de un PDF</a>
+      <a href="buscar-y-reemplazar-pdf/">Buscar y reemplazar en PDF</a>
+      <a href="firmar-pdf/">Firmar PDF</a>
+      <a href="unir-y-ordenar-pdf/">Unir y ordenar PDF</a>
+      <a href="editar-pdf-sin-subir/">Editar PDF sin subirlo</a>
+    </nav>
+  </div>
   <div class="wrap">
     <span>Editor de PDF · Hecho en Uruguay</span>
     <nav aria-label="Pie">

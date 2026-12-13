@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buscar y reemplazar texto en un PDF online gratis</title>
+<meta name="description" content="Cambiá una palabra, un nombre o una fecha en todo el PDF de una vez, como en Word. Gratis, en español y sin subir tu archivo a ningún lado.">
+<link rel="canonical" href="https://brianwider.github.io/editor-pdf/buscar-y-reemplazar-pdf/">
+<meta name="theme-color" content="#2b4fe0">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_419">
+<meta property="og:site_name" content="Editor de PDF">
+<meta property="og:url" content="https://brianwider.github.io/editor-pdf/buscar-y-reemplazar-pdf/">
+<meta property="og:title" content="Buscar y reemplazar texto en un PDF online gratis">
+<meta property="og:description" content="Cambiá una palabra, un nombre o una fecha en todo el PDF de una vez, como en Word. Gratis, en español y sin subir tu archivo a ningún lado.">
+<meta property="og:image" content="https://brianwider.github.io/editor-pdf/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<style>
+  @font-face { font-family: 'Schibsted Grotesk'; font-weight: 400; src: url('../editor/fonts/schibsted-400.ttf'); font-display: swap; }
+  @font-face { font-family: 'Schibsted Grotesk'; font-weight: 500; src: url('../editor/fonts/schibsted-500.ttf'); font-display: swap; }
+  @font-face { font-family: 'Schibsted Grotesk'; font-weight: 600; src: url('../editor/fonts/schibsted-600.ttf'); font-display: swap; }
+  @font-face { font-family: 'Schibsted Grotesk'; font-weight: 700; src: url('../editor/fonts/schibsted-700.ttf'); font-display: swap; }
+  :root {
+    --bg: #f7f8fc; --bg-2: #eef1f8; --surface: #fff; --line: #e1e5ef; --line-strong: #cdd3e1;
+    --ink: #121625; --muted: #5b6377; --faint: #8a91a5;
+    --accent: #2b4fe0; --accent-2: #6b4bff; --accent-hover: #1f3ec2; --accent-soft: #e8ecff;
+    --good: #12805c; --marker: #ffd43b;
+    --shadow: 0 1px 2px rgba(18,22,37,.06), 0 12px 32px -12px rgba(18,22,37,.18);
+    --shadow-lg: 0 2px 4px rgba(18,22,37,.05), 0 30px 60px -20px rgba(30,40,90,.35);
+    --sans: 'Schibsted Grotesk', 'Avenir Next', 'Segoe UI', system-ui, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f121b; --bg-2: #151a26; --surface: #1a2030; --line: #2a3246; --line-strong: #3a445c;
+      --ink: #eef1f8; --muted: #a6aec2; --faint: #7b8399;
+      --accent: #8ea5ff; --accent-2: #b49cff; --accent-hover: #a9bbff; --accent-soft: #232c4d;
+      --good: #4fd1a1;
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 12px 32px -12px rgba(0,0,0,.6);
+      --shadow-lg: 0 2px 4px rgba(0,0,0,.3), 0 30px 60px -20px rgba(0,0,0,.7);
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: var(--sans); background: var(--bg); color: var(--ink); line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  a { color: var(--accent); }
+  svg { display: block; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+  /* Navegación */
+  .top { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter: saturate(160%) blur(12px); -webkit-backdrop-filter: saturate(160%) blur(12px); border-bottom: 1px solid transparent; transition: border-color .2s; }
+  .top.scrolled { border-bottom-color: var(--line); }
+  .top .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 17px; color: var(--ink); text-decoration: none; }
+  .brand i { width: 28px; height: 28px; border-radius: 8px; background: linear-gradient(135deg, #2b4fe0, #6b4bff); display: grid; place-items: center; }
+  .links { display: flex; align-items: center; gap: 28px; }
+  .links a { color: var(--muted); text-decoration: none; font-weight: 500; font-size: 15px; }
+  .links a:hover { color: var(--ink); }
+
+  /* Botones */
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 20px; border-radius: 12px; font: inherit; font-weight: 600; font-size: 15px; text-decoration: none; border: 1px solid var(--line-strong); color: var(--ink); background: var(--surface); cursor: pointer; transition: transform .15s, background .15s, box-shadow .15s; }
+  .btn:hover { transform: translateY(-1px); box-shadow: var(--shadow); }
+  .btn.primary, .links .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; box-shadow: 0 8px 20px -8px color-mix(in srgb, var(--accent) 70%, transparent); }
+  .btn.primary:hover { background: var(--accent-hover); }
+  .btn.big { padding: 15px 26px; font-size: 16px; border-radius: 14px; }
+  .btn.small { padding: 8px 14px; font-size: 14px; border-radius: 10px; }
+  .btn[aria-disabled="true"] { opacity: .65; pointer-events: none; }
+  @media (prefers-color-scheme: dark) { .btn.primary, .links .btn.primary { color: #0f121b; } }
+
+  /* Portada */
+  .hero { position: relative; padding: 72px 0 64px; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; inset: -200px -10% auto; height: 620px; background: radial-gradient(600px 300px at 20% 30%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 70%), radial-gradient(500px 280px at 85% 20%, color-mix(in srgb, var(--accent-2) 14%, transparent), transparent 70%); pointer-events: none; }
+  .hero .wrap { position: relative; display: grid; grid-template-columns: 1.02fr 1fr; gap: 56px; align-items: center; }
+  .pill { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px 6px 8px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); font-size: 13px; font-weight: 600; color: var(--muted); box-shadow: var(--shadow); }
+  .pill b { background: var(--accent-soft); color: var(--accent); padding: 2px 8px; border-radius: 999px; font-size: 12px; }
+  h1 { font-size: clamp(38px, 5.6vw, 64px); line-height: 1.03; margin: 20px 0 18px; letter-spacing: -0.035em; font-weight: 700; }
+  h1 mark { background: linear-gradient(transparent 58%, var(--marker) 58%, var(--marker) 92%, transparent 92%); color: inherit; padding: 0 .04em; }
+  @media (prefers-color-scheme: dark) { h1 mark { background: none; color: var(--marker); } }
+  .lead { font-size: clamp(17px, 1.6vw, 20px); color: var(--muted); margin: 0 0 30px; max-width: 34em; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .checks { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 22px 0 0; padding: 0; list-style: none; font-size: 14px; color: var(--muted); }
+  .checks li { display: flex; align-items: center; gap: 7px; }
+  .checks svg { color: var(--good); flex: none; }
+
+  /* Ventana de muestra */
+  .window { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow-lg); overflow: hidden; transform: perspective(1400px) rotateY(-6deg) rotateX(2deg); }
+  .window .bar { display: flex; align-items: center; gap: 8px; padding: 12px 14px; border-bottom: 1px solid var(--line); background: var(--bg-2); }
+  .window .bar span { width: 10px; height: 10px; border-radius: 50%; background: var(--line-strong); }
+  .window .bar em { margin-left: 8px; font-style: normal; font-size: 12px; color: var(--faint); }
+  .tools { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 14px; border-bottom: 1px solid var(--line); }
+  .tools b { font-size: 12px; font-weight: 600; padding: 6px 10px; border-radius: 8px; color: var(--muted); background: var(--bg-2); }
+  .tools b.on { background: var(--accent-soft); color: var(--accent); }
+  .canvas { padding: 26px; background: var(--bg-2); }
+  .page { background: #fff; color: #1b2030; border-radius: 4px; padding: 26px 26px 22px; box-shadow: 0 10px 30px -18px rgba(18,22,37,.5); font-size: 13px; }
+  .page .head { display: flex; justify-content: space-between; align-items: start; margin-bottom: 18px; }
+  .page .head strong { font-size: 17px; }
+  .page .head small { color: #7a8194; }
+  .page .row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #eceff5; color: #4b5266; }
+  .page .total { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; font-weight: 700; font-size: 15px; }
+  .page .edit { position: relative; outline: 2px solid #2b4fe0; outline-offset: 4px; border-radius: 3px; }
+  .page .edit::after { content: ''; position: absolute; right: -6px; top: 2px; bottom: 2px; width: 2px; background: #2b4fe0; animation: blink 1s steps(1) infinite; }
+  .page .was { color: #b1b6c3; text-decoration: line-through; font-weight: 500; margin-right: 10px; }
+  .page .sign { margin-top: 22px; display: flex; justify-content: flex-end; color: #2b4fe0; }
+  @keyframes blink { 50% { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .page .edit::after { animation: none; } .btn:hover { transform: none; } html { scroll-behavior: auto; } }
+
+  /* Franja de confianza */
+  .strip { border-block: 1px solid var(--line); background: var(--surface); }
+  .strip .wrap { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; padding: 22px 24px; }
+  .strip .wrap > div { display: flex; align-items: center; gap: 12px; font-size: 14px; color: var(--muted); }
+  .strip strong { display: block; color: var(--ink); font-size: 15px; }
+  .ico { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); flex: none; }
+
+  /* Secciones */
+  section { padding: 88px 0; }
+  .eyebrow { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin: 0 0 10px; }
+  h2 { font-size: clamp(30px, 3.6vw, 42px); line-height: 1.1; margin: 0 0 14px; letter-spacing: -0.025em; }
+  .sub { color: var(--muted); font-size: 18px; margin: 0 0 44px; max-width: 36em; }
+  .center { text-align: center; }
+  .center .sub { margin-inline: auto; }
+
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; counter-reset: paso; }
+  .step { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 28px; }
+  .step::before { counter-increment: paso; content: counter(paso); display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg, #2b4fe0, #6b4bff); color: #fff; font-weight: 700; margin-bottom: 18px; }
+  .step h3 { margin: 0 0 6px; font-size: 19px; }
+  .step p { margin: 0; color: var(--muted); }
+
+  .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .feature { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 26px; transition: border-color .2s, box-shadow .2s; }
+  .feature:hover { border-color: var(--line-strong); box-shadow: var(--shadow); }
+  .feature .ico { margin-bottom: 16px; }
+  .feature h3 { margin: 0 0 6px; font-size: 18px; }
+  .feature p { margin: 0; color: var(--muted); }
+  .feature.wide { grid-column: span 2; display: grid; grid-template-columns: auto 1fr; gap: 20px; align-items: start; background: linear-gradient(135deg, var(--accent-soft), var(--surface) 70%); }
+  .feature.wide .ico { margin: 0; width: 52px; height: 52px; border-radius: 14px; background: var(--surface); }
+
+  /* Precios */
+  .pricing { background: var(--bg-2); }
+  .plans { display: grid; grid-template-columns: 1fr 1.12fr 1fr; gap: 20px; align-items: stretch; max-width: 1000px; margin: 0 auto; }
+  .plan { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 30px 28px; display: flex; flex-direction: column; }
+  .plan.best { border: 2px solid var(--accent); box-shadow: var(--shadow-lg); padding-top: 36px; }
+  .plan .tag { position: absolute; top: -13px; left: 50%; transform: translateX(-50%); white-space: nowrap; background: linear-gradient(135deg, #2b4fe0, #6b4bff); color: #fff; font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 999px; letter-spacing: .02em; }
+  .plan h3 { margin: 0; font-size: 18px; }
+  .plan .for { margin: 4px 0 18px; color: var(--muted); font-size: 14px; }
+  .price { display: flex; align-items: baseline; gap: 6px; font-size: 46px; font-weight: 700; letter-spacing: -0.03em; line-height: 1; }
+  .price small { font-size: 15px; font-weight: 500; color: var(--muted); letter-spacing: 0; }
+  .plan .alt { margin: 8px 0 0; font-size: 14px; color: var(--muted); min-height: 21px; }
+  .plan ul { list-style: none; padding: 0; margin: 22px 0 26px; display: grid; gap: 10px; flex: 1; align-content: start; }
+  .plan li { display: flex; gap: 10px; align-items: start; font-size: 15px; }
+  .plan li svg { color: var(--good); flex: none; margin-top: 3px; }
+  .plan .btn { width: 100%; }
+  .plan .monthly { margin: 12px 0 0; text-align: center; font-size: 14px; color: var(--muted); }
+  .plan .monthly a { font-weight: 600; }
+  .plan .monthly a[aria-disabled="true"] { color: var(--muted); pointer-events: none; text-decoration: none; }
+  .secure { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 28px; margin: 36px auto 0; color: var(--muted); font-size: 14px; }
+  .secure span { display: flex; align-items: center; gap: 8px; }
+  .note { text-align: center; max-width: 46em; margin: 18px auto 0; font-size: 14px; color: var(--faint); }
+
+  /* Preguntas */
+  .faq { max-width: 780px; margin: 0 auto; }
+  details { border-bottom: 1px solid var(--line); padding: 4px 0; }
+  summary { list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 0; font-weight: 600; font-size: 17px; cursor: pointer; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: '+'; font-size: 24px; font-weight: 400; color: var(--muted); transition: transform .2s; }
+  details[open] summary::after { transform: rotate(45deg); }
+  details p { color: var(--muted); margin: 0 0 20px; }
+
+  /* Cierre */
+  .final { padding: 0 0 96px; }
+  .final .box { position: relative; overflow: hidden; border-radius: 28px; padding: 64px 32px; text-align: center; color: #fff; background: linear-gradient(135deg, #2b4fe0, #6b4bff); }
+  .final .box::after { content: ''; position: absolute; inset: auto -80px -160px auto; width: 380px; height: 380px; border-radius: 50%; background: rgba(255,255,255,.08); pointer-events: none; }
+  .final h2 { color: #fff; }
+  .final p { color: rgba(255,255,255,.85); font-size: 18px; margin: 0 0 30px; }
+  .final .btn { background: #fff; color: #1f3ec2; border-color: #fff; }
+
+  footer { border-top: 1px solid var(--line); padding: 36px 0 48px; color: var(--muted); font-size: 14px; }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
+  footer nav { display: flex; flex-wrap: wrap; gap: 20px; }
+  footer a { color: var(--muted); text-decoration: none; }
+  footer a:hover { color: var(--ink); }
+
+  @media (max-width: 920px) {
+    .hero .wrap { grid-template-columns: 1fr; gap: 44px; }
+    .window { transform: none; }
+    .strip .wrap { grid-template-columns: 1fr 1fr; }
+    .steps, .features, .plans { grid-template-columns: 1fr; }
+    .feature.wide { grid-column: auto; }
+    .plan.best { order: -1; }
+    .links a:not(.btn) { display: none; }
+    section { padding: 64px 0; }
+  }
+  @media (max-width: 520px) {
+    .strip .wrap { grid-template-columns: 1fr; }
+    .feature.wide { grid-template-columns: 1fr; }
+    .hero { padding-top: 44px; }
+  }
+  .tools-foot { display: flex; flex-wrap: wrap; gap: 8px 22px; padding-bottom: 20px; font-size: 14px; }
+  .tools-foot a { color: var(--muted); text-decoration: none; }
+  .tools-foot a:hover { color: var(--ink); }
+
+  .hero.slim .wrap { grid-template-columns: 1fr; max-width: 820px; }
+  .hero.slim h1 { font-size: clamp(34px, 5vw, 54px); }
+  .why { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .why div { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 24px; }
+  .why h3 { margin: 0 0 6px; font-size: 18px; }
+  .why p { margin: 0; color: var(--muted); }
+  .faq details { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px 20px; margin-bottom: 10px; }
+  .faq summary { font-weight: 600; cursor: pointer; }
+  .faq p { color: var(--muted); margin: 10px 0 0; }
+  .tools-list { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 18px; }
+  .tools-list a { padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); text-decoration: none; color: var(--ink); font-size: 14px; }
+  @media (max-width: 800px) { .why, .steps { grid-template-columns: 1fr; } .links a:not(.btn) { display: none; } }
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "Buscá y reemplazá texto en todo un PDF, como en Word", "inLanguage": "es", "step": [{"@type": "HowToStep", "name": "Abrí tu PDF", "text": "Arrastralo al editor, se abre en tu navegador."}, {"@type": "HowToStep", "name": "Buscá y reemplazá", "text": "Abrí Buscar y reemplazar (Ctrl+F o ⌘F), escribí el texto viejo y el nuevo."}, {"@type": "HowToStep", "name": "Revisá y descargá", "text": "Mirá cada cambio en la página y bajá el PDF listo."}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Respeta el formato?", "acceptedAnswer": {"@type": "Answer", "text": "Sí, el texto nuevo usa la misma letra, tamaño y lugar que el que reemplaza."}}, {"@type": "Question", "name": "¿Puedo deshacer un reemplazo?", "acceptedAnswer": {"@type": "Answer", "text": "Sí, con Deshacer (Ctrl+Z o ⌘Z) volvés atrás cuantas veces quieras."}}, {"@type": "Question", "name": "¿Sirve para PDF escaneados?", "acceptedAnswer": {"@type": "Answer", "text": "No, porque un escaneo es una imagen y no tiene texto para buscar."}}]}</script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../"><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 15h6"/></svg></i>Editor de PDF</a>
+    <nav class="links" aria-label="Principal">
+      <a href="../#funciones">Funciones</a>
+      <a href="../#precios">Precios</a>
+      <a class="btn primary small" href="../editor/">Abrir el editor</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <div class="hero slim"><div class="wrap"><div>
+    <h1>Buscá y reemplazá texto en todo un PDF, como en Word</h1>
+    <p class="lead">¿Cambió el nombre del cliente, el año o un precio? Escribí lo que buscás y por qué lo cambiás, y el editor lo reemplaza en todas las páginas.</p>
+    <div class="cta"><a class="btn primary big" href="../editor/">Abrir el editor gratis</a><a class="btn big" href="../">Ver todo lo que hace</a></div>
+  </div></div></div>
+  <section><div class="wrap">
+    <p class="eyebrow">Cómo se hace</p>
+    <h2>Listo en tres pasos</h2>
+    <div class="steps"><div class="step"><h3>Abrí tu PDF</h3><p>Arrastralo al editor, se abre en tu navegador.</p></div><div class="step"><h3>Buscá y reemplazá</h3><p>Abrí Buscar y reemplazar (Ctrl+F o ⌘F), escribí el texto viejo y el nuevo.</p></div><div class="step"><h3>Revisá y descargá</h3><p>Mirá cada cambio en la página y bajá el PDF listo.</p></div></div>
+  </div></section>
+  <section style="padding-top:0"><div class="wrap">
+    <h2>Por qué usar este editor</h2>
+    <div class="why"><div><h3>Todas las páginas de una vez</h3><p>Ideal para contratos, presupuestos o plantillas que reusás con otros datos.</p></div><div><h3>Tu archivo no se sube</h3><p>El PDF se abre y se edita dentro de tu navegador. No pasa por ningún servidor, ni el nuestro ni el de nadie.</p></div><div><h3>En español</h3><p>Todo el editor está en español, con atajos de teclado y deshacer.</p></div></div>
+  </div></section>
+  <section class="faq" style="padding-top:0"><div class="wrap" style="max-width:820px">
+    <h2>Preguntas frecuentes</h2>
+    <details><summary>¿Respeta el formato?</summary><p>Sí, el texto nuevo usa la misma letra, tamaño y lugar que el que reemplaza.</p></details><details><summary>¿Puedo deshacer un reemplazo?</summary><p>Sí, con Deshacer (Ctrl+Z o ⌘Z) volvés atrás cuantas veces quieras.</p></details><details><summary>¿Sirve para PDF escaneados?</summary><p>No, porque un escaneo es una imagen y no tiene texto para buscar.</p></details>
+  </div></section>
+  <section class="center" style="padding-top:0"><div class="wrap">
+    <h2>Otras cosas que podés hacer</h2>
+    <div class="tools-list"><a href="../editar-texto-pdf/">Editá el texto de un PDF sin que se note el cambio</a><a href="../firmar-pdf/">Firmá un PDF en segundos</a><a href="../unir-y-ordenar-pdf/">Uní PDF y ordená sus páginas en un solo lugar</a><a href="../editar-pdf-sin-subir/">Editá tus PDF sin subirlos a ningún lado</a></div>
+    <p style="margin-top:36px"><a class="btn primary big" href="../editor/">Abrir el editor gratis</a></p>
+  </div></section>
+</main>
+<footer>
+  <div class="wrap">
+    <span>Editor de PDF · Hecho en Uruguay</span>
+    <nav aria-label="Pie">
+      <a href="../editor/">Editor</a>
+      <a href="../#precios">Precios</a>
+      <a href="https://github.com/brianwider/editor-pdf">Código fuente (AGPL-3.0)</a>
+      <a href="https://github.com/brianwider/editor-pdf/issues">Contacto</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
