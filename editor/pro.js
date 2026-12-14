@@ -23,8 +23,10 @@ window.Pro = (() => {
   const DAY = 86400000;
   const read = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
   const write = (k, v) => localStorage.setItem(k, JSON.stringify(v));
-  const today = () => new Date().toISOString().slice(0, 10);
+  // Día local (no UTC): en Uruguay el contador se renovaba a las 21 h.
+  const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
   let proxyMissing = false;
+  let checking = null; // una sola revalidación en segundo plano a la vez
 
   async function post(url, body) {
     const res = await fetch(url, {
@@ -70,17 +72,30 @@ window.Pro = (() => {
   async function activate(rawKey) {
     const key = rawKey.trim();
     if (!key) throw new Error('Pegá la clave que te llegó por mail.');
+    const offline = 'No pudimos conectarnos para revisar la clave. Fijate tu conexión y probá de nuevo.';
+    // Primero se confirma que la clave es de Editor de PDF Pro (organización y
+    // beneficio), así una clave de otro producto no gasta una activación.
+    let check;
+    try {
+      check = await call('validate', { key });
+    } catch {
+      throw new Error(offline);
+    }
+    if (check.status === 429 || check.status >= 500) throw new Error('Polar no respondió. Probá de nuevo en un rato.');
+    if (!check.ok || check.data.status !== 'granted') throw new Error('No encontramos esa clave, o la suscripción ya no está activa.');
     const label = `Editor de PDF · ${navigator.platform || 'navegador'}`;
     let act;
     try {
       act = await call('activate', { key, label });
     } catch {
-      throw new Error('No pudimos conectarnos para revisar la clave. Fijate tu conexión y probá de nuevo.');
+      throw new Error(offline);
     }
     let activationId = null;
     if (act.ok) activationId = act.data.id;
-    else if (act.status === 403) throw new Error('Esa clave ya está activada en el máximo de equipos. Podés liberar uno desde el portal de Polar.');
-    // Si la clave no tiene límite de equipos, la activación no hace falta y se valida directo.
+    else if (act.status === 403 && /limit/i.test(String(act.data.detail || ''))) {
+      throw new Error('Esa clave ya está activada en el máximo de equipos. Podés liberar uno desde tu cuenta de Polar.');
+    }
+    // Otro 403 ("no requiere activación"): la clave no tiene límite de equipos y se valida directo.
     const result = await validate({ key, activationId });
     if (result === null) throw new Error('Polar no respondió. Probá de nuevo en un rato.');
     if (!result) throw new Error('No encontramos esa clave, o la suscripción ya no está activa.');
@@ -91,7 +106,14 @@ window.Pro = (() => {
     const license = read('pro.license', null);
     if (!license) return false;
     const age = Date.now() - (license.checkedAt || 0);
-    if (age > CONFIG.recheckAfterDays * DAY) validate(license).catch(() => {});
+    // Una fecha de revisión en el futuro no es válida (reloj adelantado o editada a mano).
+    if (age < 0) {
+      if (!checking) checking = validate(license).catch(() => null).finally(() => { checking = null; });
+      return false;
+    }
+    if (age > CONFIG.recheckAfterDays * DAY && !checking) {
+      checking = validate(license).catch(() => null).finally(() => { checking = null; });
+    }
     return age < CONFIG.offlineGraceDays * DAY;
   }
 
