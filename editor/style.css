@@ -152,7 +152,7 @@ header { display: flex; align-items: center; gap: 6px; padding: 8px 12px; backgr
 #pages { overflow: auto; display: flex; flex-direction: column; align-items: safe center; gap: 24px; padding: 28px 28px 80px; }
 .sheet { position: relative; flex: none; background: #fff; box-shadow: var(--sheet-shadow); user-select: none; border-radius: 2px; }
 .sheet > img.page { display: block; width: 100%; height: 100%; }
-.sheet.drawing { cursor: crosshair; }
+.sheet.drawing { cursor: crosshair; touch-action: none; } /* en el celular el dedo dibuja en vez de mover la página */
 .sheet.drawing .hit, .sheet.drawing .obj { pointer-events: none; }
 .hit, .obj { position: absolute; background: none; border: 0; padding: 0; min-height: 0; border-radius: 2px; cursor: text; touch-action: none; display: block; }
 .obj:not(.text) { cursor: move; }
