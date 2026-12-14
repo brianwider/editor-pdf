@@ -4,6 +4,12 @@
   const button = document.querySelector('#welcome .primary');
   const original = note.textContent;
   button.classList.add('waiting');
+
+  // El editor necesita service workers (Firefox en ventana privada, por ejemplo, no los tiene).
+  if (!('serviceWorker' in navigator)) {
+    note.textContent = 'Este navegador no permite abrir el editor (pasa en algunas ventanas privadas). Probá en una ventana normal de Chrome, Edge, Safari o Firefox.';
+    return;
+  }
   note.textContent = 'Preparando el editor. La primera vez puede tardar un minuto.';
 
   const worker = new Worker('engine.js');
@@ -32,10 +38,24 @@
 
   try {
     await navigator.serviceWorker.register('sw.js');
-    await navigator.serviceWorker.ready;
+    const registration = await navigator.serviceWorker.ready;
     if (!navigator.serviceWorker.controller) {
-      await new Promise((resolve) => navigator.serviceWorker.addEventListener('controllerchange', resolve, { once: true }));
+      // Con una recarga forzada (Ctrl+Shift+R) la página arranca sin el service
+      // worker aunque ya esté instalado: se le pide que la tome y, si no puede,
+      // se recarga una vez de forma normal.
+      const claimed = new Promise((resolve) => navigator.serviceWorker.addEventListener('controllerchange', resolve, { once: true }));
+      registration.active?.postMessage('claim');
+      const timeout = new Promise((resolve) => setTimeout(() => resolve('timeout'), 4000));
+      if (await Promise.race([claimed, timeout]) === 'timeout') {
+        if (!sessionStorage.getItem('editor.reloaded')) {
+          sessionStorage.setItem('editor.reloaded', '1');
+          location.reload();
+          return;
+        }
+        throw new Error('El service worker no tomó la página.');
+      }
     }
+    sessionStorage.removeItem('editor.reloaded');
     for (const src of ['../ventas.js', 'pro.js', 'app.js']) {
       const script = document.createElement('script');
       script.src = src;

@@ -1,6 +1,8 @@
 // Lleva cada pedido de /api/ al motor que corre en la pagina. Nada sale a internet.
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', (event) => event.waitUntil(self.clients.claim()));
+// boot.js lo pide cuando la página arrancó sin service worker (recarga forzada).
+self.addEventListener('message', (event) => { if (event.data === 'claim') event.waitUntil(self.clients.claim()); });
 self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
   if (url.origin !== location.origin || !url.pathname.startsWith('/api/')) return;
