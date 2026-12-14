@@ -1416,8 +1416,12 @@ function downloadDialog() {
         }
         Pro.countDownload();
         $('dialog').close();
-        state.dirty = false;
-        $('saved').textContent = window.pywebview ? 'Guardado' : 'Descargado';
+        // Si bajó solo algunas páginas, el resto de los cambios sigue sin descargar
+        // y al cerrar la pestaña se sigue avisando.
+        if (!pages.value.trim()) {
+          state.dirty = false;
+          $('saved').textContent = window.pywebview ? 'Guardado' : 'Descargado';
+        }
         say(window.pywebview ? 'PDF guardado.' : 'PDF descargado.');
       } catch (error) {
         say(error.message, true);
