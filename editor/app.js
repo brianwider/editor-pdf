@@ -50,6 +50,11 @@ const icon = (name) => {
 };
 document.querySelectorAll('[data-icon]').forEach((node) => node.prepend(icon(node.dataset.icon)));
 
+// Los atajos se muestran con ⌘ en Mac y con Ctrl en Windows, Linux y Android.
+const IS_MAC = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
+const shortcutLabel = (text) => (IS_MAC ? text : text.replace(/⇧\s?⌘/g, 'Ctrl+Mayús+').replace(/⌘/g, 'Ctrl+').replace(/⇧ /g, 'Mayús+'));
+document.querySelectorAll('[title*="⌘"]').forEach((node) => (node.title = shortcutLabel(node.title)));
+
 // Los cambios se aplican de a uno: asi un clic no se adelanta al texto que se esta guardando.
 let queue = Promise.resolve();
 const enqueue = (task) => (queue = queue.then(task, task));
@@ -989,7 +994,7 @@ function idlePanel() {
       step_('signature', 'Firmar', 'Elegí Firma en la barra de la izquierda y hacé clic en la página.'),
       step_('download', 'Guardar', 'Tocá Descargar. Tu archivo original no cambia.')),
     section('Atajos de teclado', 'keys', el('ul', { class: 'keys' },
-      ...[['Salto de línea', '⇧ Enter'], ['Deshacer', '⌘Z'], ['Buscar', '⌘F'], ['Descargar', '⌘S'], ['Mover de a poco', 'Flechas'], ['Duplicar', '⌘D'], ['Borrar', 'Supr']].map(([a, b]) => el('li', {}, a, el('kbd', {}, b))))),
+      ...[['Salto de línea', '⇧ Enter'], ['Deshacer', '⌘Z'], ['Buscar', '⌘F'], ['Descargar', '⌘S'], ['Mover de a poco', 'Flechas'], ['Duplicar', '⌘D'], ['Borrar', 'Supr']].map(([a, b]) => el('li', {}, a, el('kbd', {}, shortcutLabel(b)))))),
   ];
 }
 
@@ -1357,7 +1362,7 @@ function openDialog(title, body, actions) {
 }
 
 function proDialog(reason) {
-  const key = el('input', { placeholder: 'Pegá acá tu clave de licencia', autocomplete: 'off' });
+  const key = el('input', { placeholder: 'Pegá acá tu clave de licencia', autocomplete: 'off', spellcheck: false });
   const intro = reason === 'limit'
     ? `Ya descargaste ${Pro.CONFIG.freePerDay} PDF hoy, que es el máximo de la versión gratis. Mañana se renueva, o podés pasarte a Pro y descargar sin límite.`
     : 'Con Pro descargás todos los PDF que quieras, en hasta 3 equipos.';
@@ -1366,13 +1371,21 @@ function proDialog(reason) {
     el('p', {}, el('a', { href: Pro.CONFIG.pricesUrl, target: '_blank', rel: 'noopener' }, 'Ver planes y precios')),
     field('¿Ya tenés una clave?', key),
   ], [
-    el('button', { class: 'primary', onclick: async () => {
+    el('button', { class: 'primary', onclick: async (event) => {
+      // Un doble clic no tiene que gastar dos activaciones de la clave.
+      const button = event.currentTarget;
+      if (button.disabled) return;
+      button.disabled = true;
+      button.textContent = 'Revisando…';
       try {
         await Pro.activate(key.value);
         $('dialog').close();
         say('Listo, ya tenés Pro en este equipo.');
       } catch (error) {
         say(error.message, true);
+      } finally {
+        button.disabled = false;
+        button.textContent = 'Activar';
       }
     } }, 'Activar'),
   ]);
