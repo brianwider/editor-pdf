@@ -1,7 +1,7 @@
-@font-face { font-family: 'Schibsted Grotesk'; font-weight: 400; src: url('fonts/schibsted-400.ttf'); font-display: swap; }
-@font-face { font-family: 'Schibsted Grotesk'; font-weight: 500; src: url('fonts/schibsted-500.ttf'); font-display: swap; }
-@font-face { font-family: 'Schibsted Grotesk'; font-weight: 600; src: url('fonts/schibsted-600.ttf'); font-display: swap; }
-@font-face { font-family: 'Schibsted Grotesk'; font-weight: 700; src: url('fonts/schibsted-700.ttf'); font-display: swap; }
+@font-face { font-family: 'Schibsted Grotesk'; font-weight: 400; src: url('fonts/schibsted-400.woff2') format('woff2'), url('fonts/schibsted-400.ttf') format('truetype'); font-display: swap; }
+@font-face { font-family: 'Schibsted Grotesk'; font-weight: 500; src: url('fonts/schibsted-500.woff2') format('woff2'), url('fonts/schibsted-500.ttf') format('truetype'); font-display: swap; }
+@font-face { font-family: 'Schibsted Grotesk'; font-weight: 600; src: url('fonts/schibsted-600.woff2') format('woff2'), url('fonts/schibsted-600.ttf') format('truetype'); font-display: swap; }
+@font-face { font-family: 'Schibsted Grotesk'; font-weight: 700; src: url('fonts/schibsted-700.woff2') format('woff2'), url('fonts/schibsted-700.ttf') format('truetype'); font-display: swap; }
 
 :root {
   color-scheme: light;
