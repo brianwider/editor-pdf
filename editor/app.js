@@ -1396,7 +1396,11 @@ function downloadDialog() {
   const pages = el('input', { placeholder: 'Todas, o por ejemplo 1-3, 5' });
   const password = el('input', { type: 'password', placeholder: 'Sin contraseña', autocomplete: 'new-password' });
   openDialog('Descargar PDF', [field('Páginas', pages), field('Contraseña para abrirlo', password)], [
-    el('button', { class: 'primary', onclick: async () => {
+    el('button', { class: 'primary', onclick: async (event) => {
+      // Un doble clic no tiene que bajar el PDF dos veces ni gastar dos descargas gratis.
+      const button = event.currentTarget;
+      if (button.disabled) return;
+      button.disabled = true;
       try {
         if (window.pywebview) {
           const result = await window.pywebview.api.save_pdf(pages.value, password.value);
@@ -1407,7 +1411,8 @@ function downloadDialog() {
           const blob = await res.blob();
           const link = el('a', { href: URL.createObjectURL(blob), download: decodeURIComponent(res.headers.get('X-Filename')) });
           link.click();
-          URL.revokeObjectURL(link.href);
+          // Algunos navegadores cortan la descarga si el enlace se libera enseguida.
+          setTimeout(() => URL.revokeObjectURL(link.href), 60000);
         }
         Pro.countDownload();
         $('dialog').close();
@@ -1416,6 +1421,8 @@ function downloadDialog() {
         say(window.pywebview ? 'PDF guardado.' : 'PDF descargado.');
       } catch (error) {
         say(error.message, true);
+      } finally {
+        button.disabled = false;
       }
     } }, 'Descargar'),
   ]);
