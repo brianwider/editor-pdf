@@ -166,7 +166,7 @@ CAPABILITIES = {'googleFonts': True, 'desktop': False}
 
 def parse_ranges(text, count):
   pages = []
-  for part in re.split(r'[,\s]+', text.strip()):
+  for part in [p for p in re.split(r'[,;\s]+', text.strip()) if p]:
     match = re.fullmatch(r'(\d+)(?:-(\d+))?', part)
     if not match:
       raise EditError('Escribí las páginas así: 1-3, 5')
@@ -174,6 +174,8 @@ def parse_ranges(text, count):
     if not (1 <= start <= end <= count):
       raise EditError(f'Este PDF tiene páginas de la 1 a la {count}.')
     pages += list(range(start - 1, end))
+  if not pages:
+    raise EditError('Escribí las páginas así: 1-3, 5')
   return pages
 
 
@@ -355,14 +357,23 @@ def action_replace(s, req):
     if hits:
       obj['text'] = new
       count += hits
+  # Se abre y se guarda el documento una sola vez (antes era una vez por
+  # coincidencia, y en un PDF largo tardaba minutos).
   doc = s.open_base()
+  changed = False
   for number in range(doc.page_count):
-    for element in reversed(page_elements(s.open_base()[number])):
+    page = doc[number]
+    for element in reversed(page_elements(page)):
       new, hits = pattern.subn(lambda _: replacement, element['text'])
       if hits:
-        obj = s.objectify(number, element['id'])
+        remove_element(doc, page, element)
+        obj = object_from_element(element, 'o' + uuid.uuid4().hex[:8], number)
         obj['text'] = new
+        s.objects.append(obj)
+        changed = True
         count += hits
+  if changed:
+    s.save_base(doc)
   if not count:
     raise EditError(f'No encontré "{find}".')
   s.commit()
