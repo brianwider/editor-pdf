@@ -12,7 +12,7 @@
 window.Pro = (() => {
   const CONFIG = {
     organizationId: window.VENTAS?.organizationId || '', // viene de ../ventas.js
-    benefitId: window.VENTAS?.benefitId || '',           // la clave tiene que ser de Editor de PDF Pro
+    benefitId: window.VENTAS?.benefitId || '',           // la clave tiene que ser de Brilo Lumo Pro
     proxy: '/api/licencia',
     api: 'https://api.polar.sh/v1/customer-portal/license-keys',
     freePerDay: 3,
@@ -73,7 +73,7 @@ window.Pro = (() => {
     const key = rawKey.trim();
     if (!key) throw new Error('Pegá la clave que te llegó por mail.');
     const offline = 'No pudimos conectarnos para revisar la clave. Fijate tu conexión y probá de nuevo.';
-    // Primero se confirma que la clave es de Editor de PDF Pro (organización y
+    // Primero se confirma que la clave es de Brilo Lumo Pro (organización y
     // beneficio), así una clave de otro producto no gasta una activación.
     let check;
     try {
@@ -83,7 +83,7 @@ window.Pro = (() => {
     }
     if (check.status === 429 || check.status >= 500) throw new Error('Polar no respondió. Probá de nuevo en un rato.');
     if (!check.ok || check.data.status !== 'granted') throw new Error('No encontramos esa clave, o la suscripción ya no está activa.');
-    const label = `Editor de PDF · ${navigator.platform || 'navegador'}`;
+    const label = `Brilo Lumo · ${navigator.platform || 'navegador'}`;
     let act;
     try {
       act = await call('activate', { key, label });

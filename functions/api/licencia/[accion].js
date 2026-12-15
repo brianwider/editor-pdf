@@ -1,6 +1,6 @@
 // Función de Cloudflare Pages: /api/licencia/validate y /api/licencia/activate.
 // Reenvía la clave a Polar desde el servidor, con la organización y el
-// beneficio fijos, así una clave de otro producto no activa Editor de PDF Pro.
+// beneficio fijos, así una clave de otro producto no activa Brilo Lumo Pro.
 // Devuelve solo lo que el editor necesita (nunca el mail del cliente).
 // Se pueden cambiar sin tocar código con las variables POLAR_ORG_ID y
 // POLAR_BENEFIT_ID del proyecto de Cloudflare.
@@ -34,7 +34,7 @@ export async function onRequestPost({ request, params, env }) {
     const activationId = text(body?.activation_id, 100);
     if (activationId) payload.activation_id = activationId;
   } else {
-    payload.label = text(body?.label, 100) || 'Editor de PDF';
+    payload.label = text(body?.label, 100) || 'Brilo Lumo';
   }
 
   let res;

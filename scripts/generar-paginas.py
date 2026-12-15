@@ -135,7 +135,7 @@ def pagina(p):
 <meta name="theme-color" content="#2b4fe0">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_419">
-<meta property="og:site_name" content="Editor de PDF">
+<meta property="og:site_name" content="Brilo Lumo">
 <meta property="og:url" content="{url}">
 <meta property="og:title" content="{e(p["title"])}">
 <meta property="og:description" content="{e(p["desc"])}">
@@ -149,7 +149,7 @@ def pagina(p):
 <body>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="../"><i>{STEP_ICON}</i>Editor de PDF</a>
+    <a class="brand" href="../"><i>{STEP_ICON}</i>Brilo Lumo</a>
     <nav class="links" aria-label="Principal">
       <a href="../#funciones">Funciones</a>
       <a href="../#precios">Precios</a>
@@ -184,7 +184,7 @@ def pagina(p):
 </main>
 <footer>
   <div class="wrap">
-    <span>Editor de PDF · Hecho en Uruguay</span>
+    <span>Brilo Lumo · Hecho en Uruguay</span>
     <nav aria-label="Pie">
       <a href="../editor/">Editor</a>
       <a href="../#precios">Precios</a>

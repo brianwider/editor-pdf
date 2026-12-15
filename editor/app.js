@@ -120,7 +120,7 @@ async function openFile(file, password = '') {
     state.selected = null;
     state.fonts = null;
     $('name').textContent = data.name;
-    document.title = data.name + ' – Editor de PDF';
+    document.title = data.name + ' – Brilo Lumo';
     $('welcome').hidden = true;
     $('app').hidden = false;
     state.zoom = Math.min(1.25, Math.max(0.5, ($('pages').clientWidth - 48) / Math.max(...data.pages.map((p) => p.w))));
@@ -1366,7 +1366,7 @@ function proDialog(reason) {
   const intro = reason === 'limit'
     ? `Ya descargaste ${Pro.CONFIG.freePerDay} PDF hoy, que es el máximo de la versión gratis. Mañana se renueva, o podés pasarte a Pro y descargar sin límite.`
     : 'Con Pro descargás todos los PDF que quieras, en hasta 3 equipos.';
-  openDialog('Editor de PDF Pro', [
+  openDialog('Brilo Lumo Pro', [
     el('p', {}, intro),
     el('p', {}, el('a', { href: Pro.CONFIG.pricesUrl, target: '_blank', rel: 'noopener' }, 'Ver planes y precios')),
     field('¿Ya tenés una clave?', key),
@@ -1620,7 +1620,7 @@ addEventListener('beforeunload', (event) => {
     if (!current.open) return;
     applyState(current);
     $('name').textContent = current.name;
-    document.title = current.name + ' – Editor de PDF';
+    document.title = current.name + ' – Brilo Lumo';
     $('welcome').hidden = true;
     $('app').hidden = false;
     state.zoom = Math.min(1.25, Math.max(0.5, ($('pages').clientWidth - 48) / Math.max(...current.pages.map((p) => p.w))));

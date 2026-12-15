@@ -1,8 +1,10 @@
-# Editor de PDF
+# Brilo Lumo
+
+Editor de PDF en español, gratis y sin subir tu archivo. Antes se llamaba "Editor de PDF".
 
 **Probalo gratis:** https://brianwider.github.io/editor-pdf/ · sin cuenta, en español y sin subir tu archivo.
 
-![Editor de PDF](og.jpg)
+![Brilo Lumo](og.jpg)
 
 Cambiá cualquier PDF escribiendo encima. Hacé clic en un texto y editalo: la letra, el tamaño y la posición se mantienen. También firma, agrega texto e imágenes, resalta, dibuja y ordena páginas.
 
