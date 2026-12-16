@@ -1,4 +1,5 @@
 // El mismo codigo Python de la app de Mac, corriendo con Pyodide dentro de este navegador.
+// Si cambia la versión de Pyodide, cambiarla también en ../sw-shell.js (copia para abrir sin conexión).
 importScripts('https://cdn.jsdelivr.net/pyodide/v0.29.0/full/pyodide.js');
 
 let pyodide;
@@ -40,7 +41,10 @@ def bridge(method, url, headers, body):
   return status, content, content_type, json.dumps(extra)
 `);
   handle = pyodide.globals.get('bridge');
-  postMessage({ type: 'ready' });
+  // Lo que bajó el motor, para que el service worker lo guarde y el editor abra sin conexión.
+  let urls = [];
+  try { urls = performance.getEntriesByType('resource').map((entry) => entry.name); } catch { /* navegador sin Resource Timing en workers */ }
+  postMessage({ type: 'ready', urls });
 }
 
 self.addEventListener('message', async ({ data: { id, request } }) => {

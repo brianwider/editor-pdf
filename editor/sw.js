@@ -1,12 +1,17 @@
 // Lleva cada pedido de /api/ al motor que corre en la pagina. Nada sale a internet.
+// Además guarda una copia del editor y de Pyodide para que abra sin conexión (ver ../sw-shell.js).
+importScripts('../sw-shell.js');
 self.addEventListener('install', () => self.skipWaiting());
-self.addEventListener('activate', (event) => event.waitUntil(self.clients.claim()));
+self.addEventListener('activate', (event) => event.waitUntil(Promise.all([self.clients.claim(), pruneCaches()])));
 // boot.js lo pide cuando la página arrancó sin service worker (recarga forzada).
-self.addEventListener('message', (event) => { if (event.data === 'claim') event.waitUntil(self.clients.claim()); });
+self.addEventListener('message', (event) => {
+  if (event.data === 'claim') return event.waitUntil(self.clients.claim());
+  shellMessage(event);
+});
 self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
-  if (url.origin !== location.origin || !url.pathname.startsWith('/api/')) return;
-  event.respondWith(relay(event, url));
+  if (url.origin === location.origin && url.pathname.startsWith('/api/')) return event.respondWith(relay(event, url));
+  shellFetch(event);
 });
 
 async function relay(event, url) {

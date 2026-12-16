@@ -8,6 +8,9 @@
 <meta name="description" content="Editá, firmá y uní PDF sin subirlos a ningún servidor: todo pasa en tu navegador. Ideal para contratos, recibos y documentos con datos personales.">
 <link rel="canonical" href="https://lumo.briloapps.com/editar-pdf-sin-subir/">
 <meta name="theme-color" content="#2b4fe0">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Lumo">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_419">
 <meta property="og:site_name" content="Brilo Lumo">
@@ -196,6 +199,18 @@
     .feature.wide { grid-template-columns: 1fr; }
     .hero { padding-top: 44px; }
   }
+  /* Instalar como app */
+  .install-grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: 48px; align-items: start; }
+  .install-grid .sub { margin-bottom: 20px; }
+  .install-points { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; color: var(--muted); }
+  .install-points li { display: flex; gap: 10px; align-items: start; }
+  .install-points svg { color: var(--good); flex: none; margin-top: 3px; }
+  .install-box { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 28px; box-shadow: var(--shadow); }
+  .install-link { display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; font-weight: 600; font-size: 15px; text-decoration: none; min-height: 32px; }
+  .install-link:hover { text-decoration: underline; }
+  @media (max-width: 920px) { .install-grid { grid-template-columns: 1fr; gap: 28px; } }
+  @media (max-width: 920px) { footer nav a, .tools-foot a { display: inline-block; padding: 8px 0; } } /* enlaces del pie más fáciles de tocar */
+  @media (max-width: 520px) { .install-box { padding: 22px 18px; } }
   .tools-foot { display: flex; flex-wrap: wrap; gap: 8px 22px; padding-bottom: 20px; font-size: 14px; }
   .tools-foot a { color: var(--muted); text-decoration: none; }
   .tools-foot a:hover { color: var(--ink); }
@@ -263,5 +278,6 @@
     </nav>
   </div>
 </footer>
+<script src="../install.js"></script>
 </body>
 </html>

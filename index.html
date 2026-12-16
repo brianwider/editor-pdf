@@ -7,6 +7,12 @@
 <title>Brilo Lumo: cambiá cualquier PDF escribiendo encima</title>
 <meta name="description" content="Editá el texto de cualquier PDF, firmalo y descargalo. En español, desde el navegador y sin subir tu archivo a ningún lado.">
 <meta name="theme-color" content="#2b4fe0">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Lumo">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="canonical" href="https://lumo.briloapps.com/">
 <meta property="og:url" content="https://lumo.briloapps.com/">
 <meta property="og:locale" content="es_419">
@@ -200,6 +206,18 @@
     .feature.wide { grid-template-columns: 1fr; }
     .hero { padding-top: 44px; }
   }
+  /* Instalar como app */
+  .install-grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: 48px; align-items: start; }
+  .install-grid .sub { margin-bottom: 20px; }
+  .install-points { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; color: var(--muted); }
+  .install-points li { display: flex; gap: 10px; align-items: start; }
+  .install-points svg { color: var(--good); flex: none; margin-top: 3px; }
+  .install-box { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 28px; box-shadow: var(--shadow); }
+  .install-link { display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; font-weight: 600; font-size: 15px; text-decoration: none; min-height: 32px; }
+  .install-link:hover { text-decoration: underline; }
+  @media (max-width: 920px) { .install-grid { grid-template-columns: 1fr; gap: 28px; } }
+  @media (max-width: 920px) { footer nav a, .tools-foot a { display: inline-block; padding: 8px 0; } } /* enlaces del pie más fáciles de tocar */
+  @media (max-width: 520px) { .install-box { padding: 22px 18px; } }
   .tools-foot { display: flex; flex-wrap: wrap; gap: 8px 22px; padding-bottom: 20px; font-size: 14px; }
   .tools-foot a { color: var(--muted); text-decoration: none; }
   .tools-foot a:hover { color: var(--ink); }
@@ -218,6 +236,7 @@
       <a href="#funciones">Funciones</a>
       <a href="#precios">Precios</a>
       <a href="#preguntas">Preguntas</a>
+      <a href="#instalar" data-install-hide>Instalar</a>
       <a class="btn primary small" href="editor/">Abrir el editor</a>
     </nav>
   </div>
@@ -240,6 +259,7 @@
           <li><svg width="18" height="18"><use href="#check"/></svg>Tu PDF no se sube a ningún lado</li>
           <li><svg width="18" height="18"><use href="#check"/></svg>En español</li>
         </ul>
+        <a class="install-link" href="#instalar" data-install data-install-hide><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Instalalo como app en tu celular o tu compu</a>
       </div>
 
       <div class="window" aria-hidden="true">
@@ -311,6 +331,26 @@
     </div>
   </section>
 
+  <section id="instalar">
+    <div class="wrap">
+      <div class="install-grid">
+        <div>
+          <p class="eyebrow">App</p>
+          <h2>Tenelo como una app, en el celular o la compu</h2>
+          <p class="sub">Instalá Lumo gratis y sin pasar por ninguna tienda de apps. Anda en iPhone, iPad, Android, Windows, Mac y Linux.</p>
+          <ul class="install-points">
+            <li><svg width="18" height="18"><use href="#check"/></svg>Queda con su ícono, junto a tus otras apps</li>
+            <li><svg width="18" height="18"><use href="#check"/></svg>Se abre en su propia ventana, sin pestañas ni barra de direcciones</li>
+            <li><svg width="18" height="18"><use href="#check"/></svg>Es el mismo Lumo: tu PDF sigue sin salir de tu equipo</li>
+          </ul>
+        </div>
+        <div class="install-box" data-install-guide data-all>
+          <noscript><p>En iPhone y iPad: en Safari, tocá Compartir y elegí «Agregar a inicio». En Android, Windows, Mac y Linux: en Chrome o Edge, usá el menú y elegí «Instalar». En Mac con Safari: Archivo &gt; «Agregar al Dock».</p></noscript>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section id="precios" class="pricing">
     <div class="wrap">
       <div class="center">
@@ -372,6 +412,7 @@
         <details><summary>¿En cuántas computadoras puedo usar Pro?</summary><p>Hasta 3. Si cambiás de equipo, liberás uno desde tu cuenta de Polar.</p></details>
         <details><summary>¿Puedo cancelar?</summary><p>Sí, cuando quieras, desde tu cuenta. Seguís con Pro hasta el final del período que pagaste.</p></details>
         <details><summary>¿Cómo recibo las actualizaciones?</summary><p>No tenés que hacer nada. Lumo funciona en el navegador, así que cada mejora te llega sola la próxima vez que abrís el editor, tengas Pro o no. Si tenés Pro, tu clave sigue andando con todas las versiones nuevas.</p></details>
+        <details><summary>¿Anda en el celular? ¿Se puede instalar?</summary><p>Sí. Lumo anda en el navegador de iPhone, iPad, Android, Windows, Mac y Linux, y lo podés instalar como una app, con su ícono. <a href="#instalar">Mirá cómo se instala en tu equipo</a>.</p></details>
         <details><summary>¿Es de código abierto?</summary><p>Sí. El código está publicado bajo la licencia AGPL-3.0 en <a href="https://github.com/brianwider/editor-pdf">GitHub</a>.</p></details>
       </div>
     </div>
@@ -410,6 +451,7 @@
 </footer>
 
 <script src="ventas.js"></script>
+<script src="install.js"></script>
 <script>
   // La barra de arriba muestra una línea al bajar.
   const barra = document.getElementById('barra');

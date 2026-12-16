@@ -3,10 +3,16 @@
 <head>
 <meta charset="utf-8">
 <script>if(location.hostname==='brianwider.github.io')document.write('<script src="/editor-pdf/mudanza.js"></'+'script>')</script>
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Brilo Lumo</title>
 <meta name="description" content="Editá el texto de cualquier PDF, firmalo y descargalo, desde el navegador y sin subir tu archivo.">
 <meta name="theme-color" content="#2b4fe0">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Lumo">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232b4fe0'/%3E%3Cpath d='M20 14h17l9 9v27H20z' fill='%23fff'/%3E%3Cpath d='M37 14v9h9' fill='%23c9d3ff'/%3E%3Crect x='25' y='33' width='16' height='5' rx='2' fill='%23ffd43b'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -18,6 +24,10 @@
     <p>Hacé clic en un texto y editalo. La letra, el tamaño y la posición se mantienen. Tu archivo no sale de tu equipo.</p>
     <label class="button primary big"><i data-icon="open"></i>Elegir PDF<input type="file" accept="application/pdf,.pdf" class="picker"></label>
     <small>O soltalo en cualquier parte de esta ventana.</small>
+    <div class="install-chip" data-install-chip hidden>
+      <button type="button" class="ghost" data-install><i data-icon="download"></i><span data-install-label>Instalar Lumo como app</span></button>
+      <button type="button" class="icon" data-install-dismiss aria-label="No mostrar más" title="No mostrar más" data-icon="close"></button>
+    </div>
   </section>
   <div class="demo" aria-hidden="true">
     <div class="demo-sheet">
@@ -83,6 +93,7 @@
 <input type="file" id="signaturePick" accept="image/png,image/jpeg" hidden>
 <input type="file" id="fontPick" accept=".ttf,.otf" hidden>
 <input type="file" id="pdfPick" accept="application/pdf,.pdf" hidden>
+<script src="../install.js"></script>
 <script src="boot.js"></script>
 </body>
 </html>

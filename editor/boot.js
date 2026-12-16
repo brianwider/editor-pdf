@@ -23,7 +23,7 @@
   };
   const ready = new Promise((resolve, reject) => {
     worker.addEventListener('message', ({ data }) => {
-      if (data.type === 'ready') return resolve();
+      if (data.type === 'ready') return resolve(data.urls || []);
       if (data.type === 'failed') return reject(new Error(data.error));
       const port = pending.get(data.id);
       pending.delete(data.id);
@@ -54,7 +54,10 @@
   try {
     await navigator.serviceWorker.register('sw.js');
     const registration = await navigator.serviceWorker.ready;
-    if (!navigator.serviceWorker.controller) {
+    // La primera vez que se entra desde la página de inicio, a esta página la puede estar
+    // controlando el service worker de la raíz (/sw.js), que no conoce el motor: también hay que pedirle al del editor que la tome.
+    const ours = () => /\/editor\/sw\.js$/.test(new URL(navigator.serviceWorker.controller?.scriptURL || 'about:blank').pathname);
+    if (!ours()) {
       // Con una recarga forzada (Ctrl+Shift+R) la página arranca sin el service
       // worker aunque ya esté instalado: se le pide que la tome y, si no puede,
       // se recarga una vez de forma normal.
@@ -71,15 +74,28 @@
       }
     }
     sessionStorage.removeItem('editor.reloaded');
+    let appLoaded;
     for (const src of ['../ventas.js', 'pro.js', 'app.js']) {
       const script = document.createElement('script');
       script.src = src;
       script.async = false;
+      appLoaded = new Promise((resolve) => script.addEventListener('load', resolve, { once: true }));
       document.body.append(script);
     }
-    await ready;
+    const engineUrls = await ready;
     button.classList.remove('waiting');
     note.textContent = original;
+    // Guarda una copia de todo lo que se bajó para abrir el editor sin conexión la próxima vez.
+    const pageUrls = [location.href, ...performance.getEntriesByType('resource').map((entry) => entry.name)];
+    navigator.serviceWorker.controller?.postMessage({ type: 'guardar', urls: [...pageUrls, ...engineUrls] });
+    // Lumo instalado como app en la compu: "Abrir con" un PDF lo abre directo (file_handlers del manifest).
+    if ('launchQueue' in window) {
+      window.launchQueue.setConsumer(async ({ files }) => {
+        if (!files || !files.length) return;
+        if (typeof openFile !== 'function') await appLoaded;
+        try { openFile(await files[0].getFile()); } catch (error) { console.error(error); }
+      });
+    }
   } catch (error) {
     failed(error);
   }

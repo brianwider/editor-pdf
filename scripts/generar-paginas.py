@@ -134,6 +134,9 @@ def pagina(p):
 <meta name="description" content="{e(p["desc"])}">
 <link rel="canonical" href="{url}">
 <meta name="theme-color" content="#2b4fe0">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Lumo">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_419">
 <meta property="og:site_name" content="Brilo Lumo">
@@ -194,6 +197,7 @@ def pagina(p):
     </nav>
   </div>
 </footer>
+<script src="../install.js"></script>
 </body>
 </html>
 """

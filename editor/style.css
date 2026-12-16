@@ -62,7 +62,7 @@ button, label.button {
 }
 button:hover:not(:disabled), label.button:hover { background: var(--hover); }
 button:disabled { opacity: 0.38; cursor: default; }
-button.icon { width: 36px; padding: 0; }
+button.icon { width: 36px; padding: 0; flex: none; }
 label.button.primary, button.primary { background: var(--accent); color: var(--on-accent); font-weight: 600; }
 button.primary:hover:not(:disabled), label.button.primary:hover { background: var(--accent-hover); }
 .ghost { border: 1px solid var(--line) !important; background: var(--surface); }
@@ -80,7 +80,7 @@ input[type='color']::-webkit-color-swatch-wrapper { padding: 3px; }
 input[type='color']::-webkit-color-swatch { border-radius: 6px; border: 1px solid var(--line); }
 
 /* Bienvenida */
-#welcome { min-height: 100vh; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 48px; padding: 32px clamp(24px, 7vw, 110px); }
+#welcome { min-height: 100vh; min-height: 100dvh; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 48px; padding: 32px clamp(24px, 7vw, 110px); }
 .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 16px; }
 svg.logo { width: 30px; height: 30px; display: block; flex: none; }
 .pitch h1 { font-size: clamp(38px, 5vw, 66px); line-height: 1.02; letter-spacing: -0.03em; font-weight: 700; margin: 28px 0 18px; max-width: 13ch; }
@@ -107,7 +107,8 @@ body.dragging #welcome .demo-sheet, body.dragging #pages { outline: 3px dashed v
 @media (prefers-reduced-motion: reduce) { .demo-sign path { stroke-dashoffset: 0; } .demo-edit { transition: none !important; } }
 
 /* Aplicacion */
-#app { height: 100vh; display: flex; flex-direction: column; position: relative; }
+/* 100dvh: en Safari del iPhone 100vh es más alto que lo visible y la barra de herramientas de abajo quedaba tapada. */
+#app { height: 100vh; height: 100dvh; display: flex; flex-direction: column; position: relative; }
 #busy { position: absolute; top: 0; left: 0; right: 0; height: 3px; z-index: 30; background: linear-gradient(90deg, transparent, var(--accent), transparent); background-size: 40% 100%; background-repeat: no-repeat; animation: slide 1s linear infinite; }
 @keyframes slide { from { background-position: -40% 0; } to { background-position: 140% 0; } }
 @media (prefers-reduced-motion: reduce) { #busy { animation: none; background: var(--accent); } }
@@ -273,5 +274,32 @@ dialog .actions { display: flex; justify-content: flex-end; gap: 6px; margin-top
   .zoom, header label.ghost { display: none; }
   header { flex-wrap: nowrap; padding: 8px; }
   #panel:has(.steps) { display: none; }
+  /* Instalada en el iPhone, la barra de abajo no queda debajo de la rayita de inicio. */
+  #rail { padding-bottom: max(4px, env(safe-area-inset-bottom)); padding-left: max(4px, env(safe-area-inset-left)); padding-right: max(4px, env(safe-area-inset-right)); }
+}
+/* iPhone SE y otros de 320 px: los botones de buscar y más opciones quedaban de 18 px de ancho. */
+@media (max-width: 380px) {
+  header { gap: 2px; padding: 8px 6px; }
+  .doc { max-width: 58px; }
+  #downloadOpen { padding: 0 10px; }
 }
 label.button.waiting { opacity: 0.5; pointer-events: none; }
+/* Con viewport-fit=cover (para la app instalada en iPhone), nada queda debajo del notch en horizontal. */
+header { padding-left: max(12px, env(safe-area-inset-left)); padding-right: max(12px, env(safe-area-inset-right)); }
+@media (max-width: 860px) { header { padding-left: max(8px, env(safe-area-inset-left)); padding-right: max(8px, env(safe-area-inset-right)); } }
+@media (max-width: 380px) { header { padding-left: max(6px, env(safe-area-inset-left)); padding-right: max(6px, env(safe-area-inset-right)); } }
+#welcome { padding-left: max(16px, env(safe-area-inset-left)); padding-right: max(16px, env(safe-area-inset-right)); }
+@media (min-width: 861px) { #welcome { padding-left: clamp(24px, 7vw, 110px); padding-right: clamp(24px, 7vw, 110px); } }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+/* Firma escrita */
+.typed-signatures { display: grid; gap: 8px; margin-top: 4px; }
+.signature.typed { height: 74px; display: flex; align-items: center; justify-content: center; overflow: hidden; color: #1a2a6c; }
+.signature.typed span { font-size: 34px; line-height: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+/* Aviso para instalar, en la bienvenida del editor (se puede cerrar) */
+.install-chip { display: flex; align-items: center; gap: 2px; margin-top: 18px; }
+.install-chip button.ghost { min-height: 40px; color: var(--accent); font-weight: 600; padding: 6px 12px 6px 10px; gap: 8px; white-space: normal; text-align: left; }
+.install-chip button.icon { color: var(--muted); width: 40px; min-height: 40px; }
+/* El aviso de abajo no tapa clics (con "Firma guardada. Hacé clic en la página" tapaba justo ese lugar)
+   y en el celular queda arriba de la barra de herramientas. */
+#status { pointer-events: none; }
+@media (max-width: 860px) { #status { bottom: calc(84px + env(safe-area-inset-bottom)); } }
