@@ -275,3 +275,8 @@ dialog .actions { display: flex; justify-content: flex-end; gap: 6px; margin-top
   #panel:has(.steps) { display: none; }
 }
 label.button.waiting { opacity: 0.5; pointer-events: none; }
+
+/* Selector de idioma (i18n.js) */
+.lang-pick { display: inline-block; margin-top: 18px; }
+.lang-pick select { font: inherit; font-size: 14px; color: var(--muted); background: transparent; border: 1px solid var(--line, #d9dce3); border-radius: 8px; padding: 6px 10px; cursor: pointer; }
+dialog .lang-pick { margin-top: 4px; }

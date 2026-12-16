@@ -1447,7 +1447,7 @@ function proDialog(reason) {
   Pro.metric(reason === 'limit' ? 'limite_visto' : 'pro_visto');
   openDialog('Brilo Lumo Pro', [
     el('p', {}, intro),
-    el('p', {}, el('a', { href: Pro.CONFIG.pricesUrl, target: '_blank', rel: 'noopener', onclick: () => Pro.metric('planes_click') }, 'Ver planes y precios')),
+    el('p', {}, el('a', { href: window.LumoI18n ? LumoI18n.pricesUrl() : Pro.CONFIG.pricesUrl, target: '_blank', rel: 'noopener', onclick: () => Pro.metric('planes_click') }, 'Ver planes y precios')),
     field('¿Ya tenés una clave?', key),
   ], [
     el('button', { class: 'primary', onclick: async (event) => {
@@ -1562,11 +1562,12 @@ function toolsDialog() {
     el('div', { class: 'menu' },
       ...(!Pro.enabled || Pro.isPro() ? [] : [item('download', 'Pasarme a Pro', proDialog)]),
       item('info', 'Código fuente (licencia AGPL)', () => window.open('https://github.com/brianwider/editor-pdf', '_blank'))),
+    ...(window.LumoI18n ? [el('h3', {}, 'Idioma'), LumoI18n.picker()] : []),
   ], []);
 }
 
 function numbersDialog() {
-  const format = el('input', { value: '{n} de {total}' });
+  const format = el('input', { value: window.LumoI18n ? LumoI18n.t('{n} de {total}') : '{n} de {total}' });
   const position = el('select', {}, el('option', { value: 'bottom' }, 'Abajo'), el('option', { value: 'top' }, 'Arriba'));
   openDialog('Numerar páginas', [field('Formato', format), field('Posición', position)], [
     el('button', { class: 'primary', onclick: () => { $('dialog').close(); pageAction({ action: 'page_numbers', format: format.value, position: position.value }); } }, 'Numerar'),
@@ -1574,7 +1575,7 @@ function numbersDialog() {
 }
 
 function watermarkDialog() {
-  const text = el('input', { value: 'BORRADOR' });
+  const text = el('input', { value: window.LumoI18n ? LumoI18n.t('BORRADOR') : 'BORRADOR' });
   const color = el('input', { type: 'color', value: '#808080' });
   openDialog('Agregar marca de agua', [field('Texto', text), field('Color', color)], [
     el('button', { class: 'primary', onclick: () => { $('dialog').close(); if (text.value.trim()) pageAction({ action: 'watermark', text: text.value, color: color.value }); } }, 'Agregar'),
@@ -1741,7 +1742,7 @@ addEventListener('beforeunload', (event) => {
   const target = $('demoEdit');
   const sign = document.querySelector('.demo-sign');
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    target.textContent = '$ 2.750';
+    target.textContent = window.LumoI18n ? LumoI18n.t('$ 2.750') : '$ 2.750';
     return;
   }
   const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -1751,7 +1752,7 @@ addEventListener('beforeunload', (event) => {
     await wait(650);
     target.classList.add('typing');
     target.textContent = '';
-    for (const char of '$ 2.750') {
+    for (const char of (window.LumoI18n ? LumoI18n.t('$ 2.750') : '$ 2.750')) {
       target.textContent += char;
       await wait(95);
     }
@@ -1764,3 +1765,4 @@ addEventListener('beforeunload', (event) => {
 })();
 
 Pro.metric('editor_abierto');
+Pro.metric('idioma_' + (window.LumoI18n ? LumoI18n.lang : 'es'));

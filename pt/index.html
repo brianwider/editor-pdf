@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<script>if(location.hostname==='brianwider.github.io')document.write('<script src="/editor-pdf/mudanza.js"></'+'script>')</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brilo Lumo: mude qualquer PDF escrevendo por cima</title>
+<meta name="description" content="Edite o texto de qualquer PDF, assine e baixe. Direto no navegador, sem enviar seu arquivo para lugar nenhum.">
+<meta name="theme-color" content="#2b4fe0">
+<link rel="canonical" href="https://lumo.briloapps.com/pt/">
+<link rel="alternate" hreflang="es" href="https://lumo.briloapps.com/">
+<link rel="alternate" hreflang="en" href="https://lumo.briloapps.com/en/">
+<link rel="alternate" hreflang="pt" href="https://lumo.briloapps.com/pt/">
+<link rel="alternate" hreflang="x-default" href="https://lumo.briloapps.com/">
+<meta property="og:url" content="https://lumo.briloapps.com/pt/">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Brilo Lumo">
+<meta property="og:image" content="https://lumo.briloapps.com/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Brilo Lumo: um orçamento com o total corrigido escrevendo por cima">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Brilo Lumo", "alternateName": "Lumo", "url": "https://lumo.briloapps.com/pt/", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "inLanguage": "pt-BR", "description": "Brilo Lumo é um editor de PDF no navegador: edite o texto original, assine, adicione textos e imagens, destaque e organize páginas sem enviar seu arquivo.", "offers": {"@type": "AggregateOffer", "priceCurrency": "USD", "lowPrice": "0", "highPrice": "25", "offerCount": "3"}, "license": "https://www.gnu.org/licenses/agpl-3.0.html"}</script>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Brilo Lumo: mude qualquer PDF escrevendo por cima">
+<meta property="og:description" content="Edite, assine e baixe PDFs sem enviar seu arquivo para lugar nenhum.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232b4fe0'/%3E%3Cpath d='M20 14h17l9 9v27H20z' fill='%23fff'/%3E%3Cpath d='M37 14v9h9' fill='%23c9d3ff'/%3E%3Crect x='25' y='33' width='16' height='5' rx='2' fill='%23ffd43b'/%3E%3C/svg%3E">
+<style>
+  @font-face { font-family: 'Schibsted Grotesk'; font-weight: 400; src: url('../editor/fonts/schibsted-400.woff2') format('woff2'), url('../editor/fonts/schibsted-400.ttf') format('truetype'); font-display: swap; }
+  @font-face { font-family: 'Schibsted Grotesk'; font-weight: 500; src: url('../editor/fonts/schibsted-500.woff2') format('woff2'), url('../editor/fonts/schibsted-500.ttf') format('truetype'); font-display: swap; }
+  @font-face { font-family: 'Schibsted Grotesk'; font-weight: 600; src: url('../editor/fonts/schibsted-600.woff2') format('woff2'), url('../editor/fonts/schibsted-600.ttf') format('truetype'); font-display: swap; }
+  @font-face { font-family: 'Schibsted Grotesk'; font-weight: 700; src: url('../editor/fonts/schibsted-700.woff2') format('woff2'), url('../editor/fonts/schibsted-700.ttf') format('truetype'); font-display: swap; }
+  :root {
+    --bg: #f7f8fc; --bg-2: #eef1f8; --surface: #fff; --line: #e1e5ef; --line-strong: #cdd3e1;
+    --ink: #121625; --muted: #5b6377; --faint: #8a91a5;
+    --accent: #2b4fe0; --accent-2: #6b4bff; --accent-hover: #1f3ec2; --accent-soft: #e8ecff;
+    --good: #12805c; --marker: #ffd43b;
+    --shadow: 0 1px 2px rgba(18,22,37,.06), 0 12px 32px -12px rgba(18,22,37,.18);
+    --shadow-lg: 0 2px 4px rgba(18,22,37,.05), 0 30px 60px -20px rgba(30,40,90,.35);
+    --sans: 'Schibsted Grotesk', 'Avenir Next', 'Segoe UI', system-ui, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f121b; --bg-2: #151a26; --surface: #1a2030; --line: #2a3246; --line-strong: #3a445c;
+      --ink: #eef1f8; --muted: #a6aec2; --faint: #7b8399;
+      --accent: #8ea5ff; --accent-2: #b49cff; --accent-hover: #a9bbff; --accent-soft: #232c4d;
+      --good: #4fd1a1;
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 12px 32px -12px rgba(0,0,0,.6);
+      --shadow-lg: 0 2px 4px rgba(0,0,0,.3), 0 30px 60px -20px rgba(0,0,0,.7);
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: var(--sans); background: var(--bg); color: var(--ink); line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  a { color: var(--accent); }
+  svg { display: block; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+  /* Navegación */
+  .top { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter: saturate(160%) blur(12px); -webkit-backdrop-filter: saturate(160%) blur(12px); border-bottom: 1px solid transparent; transition: border-color .2s; }
+  .top.scrolled { border-bottom-color: var(--line); }
+  .top .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 17px; color: var(--ink); text-decoration: none; }
+  .brand i { width: 28px; height: 28px; border-radius: 8px; background: linear-gradient(135deg, #2b4fe0, #6b4bff); display: grid; place-items: center; }
+  .links { display: flex; align-items: center; gap: 28px; }
+  .links a { color: var(--muted); text-decoration: none; font-weight: 500; font-size: 15px; }
+  .links a:hover { color: var(--ink); }
+  .lang { font: inherit; font-size: 14px; font-weight: 600; color: var(--muted); background: transparent; border: 1px solid var(--line-strong); border-radius: 10px; padding: 6px 8px; cursor: pointer; }
+
+  /* Botones */
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 20px; border-radius: 12px; font: inherit; font-weight: 600; font-size: 15px; text-decoration: none; border: 1px solid var(--line-strong); color: var(--ink); background: var(--surface); cursor: pointer; transition: transform .15s, background .15s, box-shadow .15s; }
+  .btn:hover { transform: translateY(-1px); box-shadow: var(--shadow); }
+  .btn.primary, .links .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; box-shadow: 0 8px 20px -8px color-mix(in srgb, var(--accent) 70%, transparent); }
+  .btn.primary:hover { background: var(--accent-hover); }
+  .btn.big { padding: 15px 26px; font-size: 16px; border-radius: 14px; }
+  .btn.small { padding: 8px 14px; font-size: 14px; border-radius: 10px; }
+  .btn[aria-disabled="true"] { opacity: .65; pointer-events: none; }
+  @media (prefers-color-scheme: dark) { .btn.primary, .links .btn.primary { color: #0f121b; } }
+
+  /* Portada */
+  .hero { position: relative; padding: 72px 0 64px; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; inset: -200px -10% auto; height: 620px; background: radial-gradient(600px 300px at 20% 30%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 70%), radial-gradient(500px 280px at 85% 20%, color-mix(in srgb, var(--accent-2) 14%, transparent), transparent 70%); pointer-events: none; }
+  .hero .wrap { position: relative; display: grid; grid-template-columns: 1.02fr 1fr; gap: 56px; align-items: center; }
+  .pill { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px 6px 8px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); font-size: 13px; font-weight: 600; color: var(--muted); box-shadow: var(--shadow); }
+  .pill b { background: var(--accent-soft); color: var(--accent); padding: 2px 8px; border-radius: 999px; font-size: 12px; }
+  h1 { font-size: clamp(38px, 5.6vw, 64px); line-height: 1.03; margin: 20px 0 18px; letter-spacing: -0.035em; font-weight: 700; }
+  h1 mark { background: linear-gradient(transparent 58%, var(--marker) 58%, var(--marker) 92%, transparent 92%); color: inherit; padding: 0 .04em; }
+  @media (prefers-color-scheme: dark) { h1 mark { background: none; color: var(--marker); } }
+  .lead { font-size: clamp(17px, 1.6vw, 20px); color: var(--muted); margin: 0 0 30px; max-width: 34em; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .checks { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 22px 0 0; padding: 0; list-style: none; font-size: 14px; color: var(--muted); }
+  .checks li { display: flex; align-items: center; gap: 7px; }
+  .checks svg { color: var(--good); flex: none; }
+
+  /* Ventana de muestra */
+  .window { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow-lg); overflow: hidden; transform: perspective(1400px) rotateY(-6deg) rotateX(2deg); }
+  .window .bar { display: flex; align-items: center; gap: 8px; padding: 12px 14px; border-bottom: 1px solid var(--line); background: var(--bg-2); }
+  .window .bar span { width: 10px; height: 10px; border-radius: 50%; background: var(--line-strong); }
+  .window .bar em { margin-left: 8px; font-style: normal; font-size: 12px; color: var(--faint); }
+  .tools { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 14px; border-bottom: 1px solid var(--line); }
+  .tools b { font-size: 12px; font-weight: 600; padding: 6px 10px; border-radius: 8px; color: var(--muted); background: var(--bg-2); }
+  .tools b.on { background: var(--accent-soft); color: var(--accent); }
+  .canvas { padding: 26px; background: var(--bg-2); }
+  .page { background: #fff; color: #1b2030; border-radius: 4px; padding: 26px 26px 22px; box-shadow: 0 10px 30px -18px rgba(18,22,37,.5); font-size: 13px; }
+  .page .head { display: flex; justify-content: space-between; align-items: start; margin-bottom: 18px; }
+  .page .head strong { font-size: 17px; }
+  .page .head small { color: #7a8194; }
+  .page .row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #eceff5; color: #4b5266; }
+  .page .total { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; font-weight: 700; font-size: 15px; }
+  .page .edit { position: relative; outline: 2px solid #2b4fe0; outline-offset: 4px; border-radius: 3px; }
+  .page .edit::after { content: ''; position: absolute; right: -6px; top: 2px; bottom: 2px; width: 2px; background: #2b4fe0; animation: blink 1s steps(1) infinite; }
+  .page .was { color: #b1b6c3; text-decoration: line-through; font-weight: 500; margin-right: 10px; }
+  .page .sign { margin-top: 22px; display: flex; justify-content: flex-end; color: #2b4fe0; }
+  @keyframes blink { 50% { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .page .edit::after { animation: none; } .btn:hover { transform: none; } html { scroll-behavior: auto; } }
+
+  /* Franja de confianza */
+  .strip { border-block: 1px solid var(--line); background: var(--surface); }
+  .strip .wrap { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; padding: 22px 24px; }
+  .strip .wrap > div { display: flex; align-items: center; gap: 12px; font-size: 14px; color: var(--muted); }
+  .strip strong { display: block; color: var(--ink); font-size: 15px; }
+  .ico { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); flex: none; }
+
+  /* Secciones */
+  section { padding: 88px 0; }
+  .eyebrow { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin: 0 0 10px; }
+  h2 { font-size: clamp(30px, 3.6vw, 42px); line-height: 1.1; margin: 0 0 14px; letter-spacing: -0.025em; }
+  .sub { color: var(--muted); font-size: 18px; margin: 0 0 44px; max-width: 36em; }
+  .center { text-align: center; }
+  .center .sub { margin-inline: auto; }
+
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; counter-reset: paso; }
+  .step { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 28px; }
+  .step::before { counter-increment: paso; content: counter(paso); display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg, #2b4fe0, #6b4bff); color: #fff; font-weight: 700; margin-bottom: 18px; }
+  .step h3 { margin: 0 0 6px; font-size: 19px; }
+  .step p { margin: 0; color: var(--muted); }
+
+  .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .feature { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 26px; transition: border-color .2s, box-shadow .2s; }
+  .feature:hover { border-color: var(--line-strong); box-shadow: var(--shadow); }
+  .feature .ico { margin-bottom: 16px; }
+  .feature h3 { margin: 0 0 6px; font-size: 18px; }
+  .feature p { margin: 0; color: var(--muted); }
+  .feature.wide { grid-column: span 2; display: grid; grid-template-columns: auto 1fr; gap: 20px; align-items: start; background: linear-gradient(135deg, var(--accent-soft), var(--surface) 70%); }
+  .feature.wide .ico { margin: 0; width: 52px; height: 52px; border-radius: 14px; background: var(--surface); }
+
+  /* Precios */
+  .pricing { background: var(--bg-2); }
+  .plans { display: grid; grid-template-columns: 1fr 1.12fr; gap: 20px; align-items: stretch; max-width: 720px; margin: 0 auto; }
+  .plan { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 30px 28px; display: flex; flex-direction: column; }
+  .plan.best { border: 2px solid var(--accent); box-shadow: var(--shadow-lg); padding-top: 36px; }
+  .plan .tag { position: absolute; top: -13px; left: 50%; transform: translateX(-50%); white-space: nowrap; background: linear-gradient(135deg, #2b4fe0, #6b4bff); color: #fff; font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 999px; letter-spacing: .02em; }
+  .plan h3 { margin: 0; font-size: 18px; }
+  .plan .for { margin: 4px 0 18px; color: var(--muted); font-size: 14px; }
+  .price { display: flex; align-items: baseline; gap: 6px; font-size: 46px; font-weight: 700; letter-spacing: -0.03em; line-height: 1; }
+  .price small { font-size: 15px; font-weight: 500; color: var(--muted); letter-spacing: 0; }
+  .plan .alt { margin: 8px 0 0; font-size: 14px; color: var(--muted); min-height: 21px; }
+  .plan ul { list-style: none; padding: 0; margin: 22px 0 26px; display: grid; gap: 10px; flex: 1; align-content: start; }
+  .plan li { display: flex; gap: 10px; align-items: start; font-size: 15px; }
+  .plan li svg { color: var(--good); flex: none; margin-top: 3px; }
+  .plan .btn { width: 100%; }
+  .plan .monthly { margin: 12px 0 0; text-align: center; font-size: 14px; color: var(--muted); }
+  .plan .monthly a { font-weight: 600; }
+  .plan .monthly a[aria-disabled="true"] { color: var(--muted); pointer-events: none; text-decoration: none; }
+  .secure { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 28px; margin: 36px auto 0; color: var(--muted); font-size: 14px; }
+  .secure span { display: flex; align-items: center; gap: 8px; }
+  .note { text-align: center; max-width: 46em; margin: 18px auto 0; font-size: 14px; color: var(--faint); }
+
+  /* Preguntas */
+  .faq { max-width: 780px; margin: 0 auto; }
+  details { border-bottom: 1px solid var(--line); padding: 4px 0; }
+  summary { list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 0; font-weight: 600; font-size: 17px; cursor: pointer; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: '+'; font-size: 24px; font-weight: 400; color: var(--muted); transition: transform .2s; }
+  details[open] summary::after { transform: rotate(45deg); }
+  details p { color: var(--muted); margin: 0 0 20px; }
+
+  /* Cierre */
+  .final { padding: 0 0 96px; }
+  .final .box { position: relative; overflow: hidden; border-radius: 28px; padding: 64px 32px; text-align: center; color: #fff; background: linear-gradient(135deg, #2b4fe0, #6b4bff); }
+  .final .box::after { content: ''; position: absolute; inset: auto -80px -160px auto; width: 380px; height: 380px; border-radius: 50%; background: rgba(255,255,255,.08); pointer-events: none; }
+  .final h2 { color: #fff; }
+  .final p { color: rgba(255,255,255,.85); font-size: 18px; margin: 0 0 30px; }
+  .final .btn { background: #fff; color: #1f3ec2; border-color: #fff; }
+
+  footer { border-top: 1px solid var(--line); padding: 36px 0 48px; color: var(--muted); font-size: 14px; }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
+  footer nav { display: flex; flex-wrap: wrap; gap: 20px; }
+  footer a { color: var(--muted); text-decoration: none; }
+  footer a:hover { color: var(--ink); }
+
+  @media (max-width: 920px) {
+    .hero .wrap { grid-template-columns: 1fr; gap: 44px; }
+    .window { transform: none; }
+    .strip .wrap { grid-template-columns: 1fr 1fr; }
+    .steps, .features, .plans { grid-template-columns: 1fr; }
+    .feature.wide { grid-column: auto; }
+    .plan.best { order: -1; }
+    .links a:not(.btn) { display: none; }
+    section { padding: 64px 0; }
+  }
+  @media (max-width: 520px) {
+    .strip .wrap { grid-template-columns: 1fr; }
+    .feature.wide { grid-template-columns: 1fr; }
+    .hero { padding-top: 44px; }
+  }
+  .tools-foot { display: flex; flex-wrap: wrap; gap: 8px 22px; padding-bottom: 20px; font-size: 14px; }
+  .tools-foot a { color: var(--muted); text-decoration: none; }
+  .tools-foot a:hover { color: var(--ink); }
+</style>
+</head>
+<body>
+<svg width="0" height="0" class="sr" aria-hidden="true">
+  <symbol id="check" viewBox="0 0 20 20"><path fill="currentColor" d="M8.2 14.6 3.8 10.2l1.4-1.4 3 3 6.6-6.6 1.4 1.4z"/></symbol>
+</svg>
+
+<header class="top" id="barra">
+  <div class="wrap">
+    <a class="brand" href="#"><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 15h6"/></svg></i>Brilo Lumo</a>
+    <nav class="links" aria-label="Principal">
+      <a href="#como">Como funciona</a>
+      <a href="#funciones">Recursos</a>
+      <a href="#precios">Preços</a>
+      <a href="#preguntas">Perguntas</a>
+      <select class="lang" aria-label="Idioma" data-lang-pick>
+        <option value="es">ES</option>
+        <option value="en">EN</option>
+        <option value="pt" selected>PT</option>
+      </select>
+      <a class="btn primary small" href="../editor/?lang=pt">Abrir o editor</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <span class="pill"><b>Novo</b> Edite o texto original dos seus PDFs</span>
+        <h1>Mude qualquer PDF <mark>escrevendo por cima</mark>.</h1>
+        <p class="lead">Clique em um texto e edite: a fonte, o tamanho e a posição continuam iguais. Assine, preencha e baixe em segundos, sem que seu arquivo saia do seu aparelho.</p>
+        <div class="cta">
+          <a class="btn primary big" href="../editor/?lang=pt">Editar um PDF grátis
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn big" href="#precios">Ver preços</a>
+        </div>
+        <ul class="checks">
+          <li><svg width="18" height="18"><use href="#check"/></svg>Sem cadastro</li>
+          <li><svg width="18" height="18"><use href="#check"/></svg>Seu PDF não é enviado a lugar nenhum</li>
+          <li><svg width="18" height="18"><use href="#check"/></svg>Em português, inglês e espanhol</li>
+        </ul>
+      </div>
+
+      <div class="window" aria-hidden="true">
+        <div class="bar"><span></span><span></span><span></span><em>orcamento.pdf</em></div>
+        <div class="tools"><b class="on">Editar texto</b><b>Assinar</b><b>Texto</b><b>Imagem</b><b>Destacar</b></div>
+        <div class="canvas">
+          <div class="page">
+            <div class="head"><div><strong>Orçamento de obra</strong><br><small>Nº 0142</small></div><small>Folha 1 de 1</small></div>
+            <div class="row"><span>Materiais</span><span>$ 820</span></div>
+            <div class="row"><span>Mão de obra</span><span>$ 600</span></div>
+            <div class="row"><span>Deslocamento</span><span>$ 80</span></div>
+            <div class="total"><span>Total</span><span><span class="was">$ 1.350</span><span class="edit">$ 1.500</span></span></div>
+            <div class="sign"><svg width="120" height="38" viewBox="0 0 120 38" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 28c8-14 14-20 18-16s-6 18 0 16 10-18 16-14-2 14 4 12 8-10 14-8 4 8 10 6 10-8 16-6 8 4 14 2"/></svg></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="strip">
+    <div class="wrap">
+      <div><span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span><span><strong>Privado</strong>Processado no seu aparelho</span></div>
+      <div><span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span><span><strong>Rápido</strong>Abra, edite e baixe</span></div>
+      <div><span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></svg></span><span><strong>Código aberto</strong>Publicado sob a AGPL-3.0</span></div>
+      <div><span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg></span><span><strong>Sem instalar nada</strong>Funciona no navegador</span></div>
+    </div>
+  </div>
+
+  <section id="como">
+    <div class="wrap">
+      <p class="eyebrow">Como funciona</p>
+      <h2>Pronto em três passos</h2>
+      <p class="sub">Nada de converter para Word, refazer o documento ou pedir para alguém mudar.</p>
+      <div class="steps">
+        <div class="step"><h3>Abra seu PDF</h3><p>Arraste para o editor. Ele abre no seu navegador, sem ser enviado a nenhum servidor.</p></div>
+        <div class="step"><h3>Clique e mude</h3><p>Toque em qualquer texto e escreva. A fonte, o tamanho e o lugar continuam os mesmos.</p></div>
+        <div class="step"><h3>Baixe</h3><p>Baixe seu PDF pronto para enviar, imprimir ou assinar.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="funciones" style="padding-top:0">
+    <div class="wrap">
+      <p class="eyebrow">Recursos</p>
+      <h2>Tudo o que você faz com um PDF, em um só lugar</h2>
+      <p class="sub">As ferramentas que você usa todo dia, pensadas para você não precisar aprender nada.</p>
+      <div class="features">
+        <div class="feature wide">
+          <span class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span>
+          <div><h3>Edite o texto original</h3><p>Corrija um preço, uma data ou um nome direto no PDF, sem refazer o documento. O editor mantém a fonte e o lugar do texto que você muda.</p></div>
+        </div>
+        <div class="feature">
+          <span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 17c3-6 5-9 7-7s-3 8 0 7 5-8 8-6 0 6 3 5"/><path d="M3 21h18"/></svg></span>
+          <h3>Assine</h3><p>Carregue uma foto da sua assinatura uma vez, o fundo sai sozinho, e use em todos os seus documentos.</p>
+        </div>
+        <div class="feature">
+          <span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg></span>
+          <h3>Adicione textos e imagens</h3><p>Preencha formulários, coloque um logo ou uma foto onde quiser.</p>
+        </div>
+        <div class="feature">
+          <span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 11-6 6v3h9l3-3"/><path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"/></svg></span>
+          <h3>Destaque e desenhe</h3><p>Marca-texto, caneta e formas para revisar e anotar.</p>
+        </div>
+        <div class="feature">
+          <span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg></span>
+          <h3>Organize as páginas</h3><p>Gire, duplique, apague, junte outro PDF e numere as páginas.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="precios" class="pricing">
+    <div class="wrap">
+      <div class="center">
+        <p class="eyebrow">Preços</p>
+        <h2>Comece grátis. Mude para o Pro quando precisar.</h2>
+        <p class="sub">Todas as ferramentas estão na versão grátis. A diferença está nos downloads: no grátis você baixa até 3 PDFs por dia e no Pro, quantos quiser.</p>
+      </div>
+      <div class="plans">
+        <div class="plan">
+          <h3>Grátis</h3>
+          <p class="for">Para um PDF de vez em quando</p>
+          <div class="price">0 <small>USD</small></div>
+          <p class="alt">Para sempre</p>
+          <ul>
+            <li><svg width="18" height="18"><use href="#check"/></svg>Todas as ferramentas</li>
+            <li><svg width="18" height="18"><use href="#check"/></svg><span data-gratis>Até 3 downloads por dia</span></li>
+            <li><svg width="18" height="18"><use href="#check"/></svg>Sem cadastro</li>
+          </ul>
+          <a class="btn" href="../editor/?lang=pt">Abrir o editor</a>
+        </div>
+
+        <div class="plan best">
+          <span class="tag">Melhor custo</span>
+          <h3>Pro anual</h3>
+          <p class="for">Para quem trabalha com PDF todo dia</p>
+          <div class="price">25 <small>USD por ano</small></div>
+          <p class="alt">Sai 2,08 USD por mês, 30% a menos que pagar mês a mês</p>
+          <ul>
+            <li><svg width="18" height="18"><use href="#check"/></svg>Downloads sem limite</li>
+            <li><svg width="18" height="18"><use href="#check"/></svg>Todas as ferramentas</li>
+            <li><svg width="18" height="18"><use href="#check"/></svg>Até 3 aparelhos com a mesma chave</li>
+            <li><svg width="18" height="18"><use href="#check"/></svg>Cancele quando quiser</li>
+          </ul>
+          <a class="btn primary" href="https://buy.polar.sh/polar_cl_NUsJcXFYFhOysPzxZwmniYyK24gCGer06L5pc2WZl5W" data-checkout="anual">Comprar</a>
+          <p class="monthly">Prefere pagar por mês? <a href="https://buy.polar.sh/polar_cl_BXoIU2qmZsvQd2AplKwf4K4abmZbPB09AsEIg46uMyk" data-checkout="mensual" data-keep-text>2,99 USD por mês</a></p>
+        </div>
+      </div>
+      <div class="secure">
+        <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Pagamento seguro com a Polar</span>
+        <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>Cartão de crédito ou débito</span>
+        <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v12H5.2L4 17.2z"/><path d="m8 10 2.5 2.5L16 7"/></svg>A chave chega por e-mail</span>
+      </div>
+      <p class="note" data-nota>Preços em dólares, impostos incluídos quando aplicável. A cobrança é processada pela Polar. Depois de pagar, você recebe uma chave por e-mail: é só colar no menu do editor e pronto.</p>
+    </div>
+  </section>
+
+  <section id="preguntas">
+    <div class="wrap">
+      <div class="center">
+        <p class="eyebrow">Perguntas frequentes</p>
+        <h2>O que mais nos perguntam</h2>
+        <p class="sub">Se ficar alguma dúvida, fale com a gente pelo Contato, no rodapé da página.</p>
+      </div>
+      <div class="faq">
+        <details><summary>Meu arquivo é enviado para algum lugar?</summary><p>Não. O editor roda dentro do seu navegador e seu PDF nunca sai do seu aparelho. A única coisa que se conecta à internet é o carregamento do editor na primeira vez que você abre e, se você tem o Pro, a verificação da sua chave com a Polar. Nenhuma das duas inclui seu PDF.</p></details>
+        <details><summary>Qual é a diferença entre o grátis e o Pro?</summary><p>As ferramentas são as mesmas. Na versão grátis você baixa até 3 PDFs por dia, e no dia seguinte renova. No Pro você baixa quantos quiser, em até 3 aparelhos com a mesma chave.</p></details>
+        <details><summary>Preciso criar uma conta?</summary><p>Para a versão grátis, não. Se você comprar o Pro, a compra fica na sua conta da Polar, onde você vê sua chave, muda de plano ou cancela.</p></details>
+        <details><summary>Como ativo o Pro depois de pagar?</summary><p>Você recebe uma chave por e-mail. É só colar no editor, pelo menu, e ele fica ativado nesse aparelho.</p></details>
+        <details><summary>Em quantos computadores posso usar o Pro?</summary><p>Até 3. Se trocar de aparelho, você libera um na sua conta da Polar.</p></details>
+        <details><summary>Posso cancelar?</summary><p>Sim, quando quiser, pela sua conta. Você continua com o Pro até o fim do período que pagou.</p></details>
+        <details><summary>Como recebo as atualizações?</summary><p>Você não precisa fazer nada. O Lumo funciona no navegador, então cada melhoria chega sozinha na próxima vez que você abre o editor, com ou sem Pro. Se você tem o Pro, sua chave continua funcionando em todas as versões novas.</p></details>
+        <details><summary>É de código aberto?</summary><p>Sim. O código está publicado sob a licença AGPL-3.0 no <a href="https://github.com/brianwider/editor-pdf">GitHub</a>.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="final">
+    <div class="wrap">
+      <div class="box">
+        <h2>Seu próximo PDF, corrigido em um minuto</h2>
+        <p>Abra, mude o que precisar e baixe. Grátis e sem cadastro.</p>
+        <a class="btn big" href="../editor/?lang=pt">Editar um PDF grátis</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Brilo Lumo · Feito no Uruguai</span>
+    <nav aria-label="Rodapé">
+      <a href="../editor/?lang=pt">Editor</a>
+      <a href="#precios">Preços</a>
+      <a href="https://github.com/brianwider/editor-pdf">Código-fonte (AGPL-3.0)</a>
+      <a href="https://github.com/brianwider/editor-pdf/issues">Contato</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="../ventas.js"></script>
+<script>
+  // La barra de arriba muestra una línea al bajar.
+  const barra = document.getElementById('barra');
+  addEventListener('scroll', () => barra.classList.toggle('scrolled', scrollY > 8), { passive: true });
+
+  // Los botones ya llevan al pago de Polar en el HTML (así se ve bien aunque no
+  // cargue JavaScript, y en buscadores). Toman los links de ventas.js por si
+  // cambian, y si las ventas se cierran ("abiertas" en false) vuelven a "Muy pronto".
+  if (window.VENTAS) {
+    document.querySelectorAll('[data-checkout]').forEach((a) => {
+      if (VENTAS.abiertas) {
+        a.href = VENTAS.checkout[a.dataset.checkout] || a.href;
+      } else {
+        a.href = '#precios';
+        a.setAttribute('aria-disabled', 'true');
+        if (!a.hasAttribute('data-keep-text')) a.textContent = 'Em breve';
+      }
+    });
+    if (!VENTAS.abiertas) {
+      document.querySelector('[data-gratis]').textContent = 'Downloads sem limite por enquanto';
+      document.querySelector('[data-nota]').textContent = 'Preços em dólares. O Pro chega em breve. Enquanto isso, a versão grátis não tem limite de downloads.';
+    }
+  }
+
+  // Selector de idioma: guarda la elección y abre la página en ese idioma.
+  document.querySelectorAll('[data-lang-pick]').forEach((select) => select.addEventListener('change', () => {
+    try { localStorage.setItem('lumo.lang', select.value); } catch { /* nada */ }
+    const raiz = document.documentElement.lang === 'es' ? '' : '../';
+    location.href = raiz + (select.value === 'es' ? '' : select.value + '/') + location.hash;
+  }));
+
+  // Métricas: solo cuántas visitas y cuántos clics en cada plan, sin datos de nadie.
+  const metrica = (e) => { try { navigator.sendBeacon('https://lumo.briloapps.com/evento', new Blob([JSON.stringify({ e: [e] })], { type: 'text/plain' })); } catch { /* nada */ } };
+  if (location.hostname === 'lumo.briloapps.com') {
+    metrica('landing_visita');
+    metrica('landing_' + document.documentElement.lang.slice(0, 2));
+    document.querySelectorAll('[data-checkout]').forEach((a) => a.addEventListener('click', () => metrica('comprar_' + a.dataset.checkout)));
+  }
+</script>
+</body>
+</html>

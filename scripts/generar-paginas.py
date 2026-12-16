@@ -204,7 +204,7 @@ def main():
         d = ROOT / p["slug"]
         d.mkdir(exist_ok=True)
         (d / "index.html").write_text(pagina(p), encoding="utf-8")
-    urls = [BASE] + [f'{BASE}{p["slug"]}/' for p in PAGINAS]
+    urls = [BASE, f"{BASE}en/", f"{BASE}pt/"] + [f'{BASE}{p["slug"]}/' for p in PAGINAS]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     sm += "".join(f"  <url><loc>{u}</loc></url>\n" for u in urls) + "</urlset>\n"
     (ROOT / "sitemap.xml").write_text(sm, encoding="utf-8")
