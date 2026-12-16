@@ -124,10 +124,16 @@ async function openFile(file, password = '') {
     $('welcome').hidden = true;
     $('app').hidden = false;
     state.zoom = Math.min(1.25, Math.max(0.5, ($('pages').clientWidth - 48) / Math.max(...data.pages.map((p) => p.w))));
+    // La búsqueda del PDF anterior marcaba lugares que en este no existen.
+    state.hits = [];
+    state.hitIndex = -1;
+    $('findbar').hidden = true;
+    $('findText').value = '';
     buildPages(data.pages);
     showSaved();
     renderPanel(true);
     if (data.wasEncrypted) say('El PDF se abrió sin contraseña. Podés ponerle una al descargarlo.');
+    else noticeScanned();
   } catch (error) {
     if (error.status === 401) {
       const input = el('input', { type: 'password', autocomplete: 'off' });
@@ -140,6 +146,15 @@ async function openFile(file, password = '') {
       return;
     }
     say(error.message, true);
+  }
+}
+
+// Un escaneo es una imagen: hacer clic no edita nada y nadie avisaba por qué.
+async function noticeScanned() {
+  // Se miran las primeras páginas (una portada puede ser solo una imagen).
+  const pages = await Promise.all(state.pages.slice(0, 3).map((p) => api(`/api/page/${p.number}/elements`).catch(() => null)));
+  if (pages.every((data) => data && !data.elements.length && !data.objects.length && !data.fields.length)) {
+    say('Este PDF parece escaneado (es una imagen), así que su texto no se puede editar. Podés taparlo con una forma y escribir encima con Texto.');
   }
 }
 
@@ -538,7 +553,7 @@ async function setPropsNow(props, key) {
 }
 
 function notifyFont(obj) {
-  if (obj && obj.box && obj.box.note && obj.box.note.kind === 'installed') say(`Se usó ${obj.box.note.font}, la misma fuente instalada en tu compu.`);
+  if (obj && obj.box && obj.box.note && obj.box.note.kind === 'installed') say(`Se usó ${obj.box.note.font}, la misma fuente ${state.capabilities.desktop ? 'instalada en tu compu' : 'que cargaste'}.`);
   if (obj && obj.box && obj.box.note && obj.box.note.kind === 'twin') say(`Este PDF no trae todas las letras. Se usó ${obj.box.note.font}, una fuente casi idéntica.`);
 }
 
@@ -916,7 +931,14 @@ function field(label, control, value) {
 }
 
 function numberInput(value, onChange, { min, max, step = 0.5 } = {}) {
-  return el('input', { type: 'number', value: Math.round(value * 100) / 100, min, max, step, onchange: (event) => { if (event.target.value !== '') onChange(+event.target.value); } });
+  // min y max solo los respeta la flechita: un 0 o un -5 escrito a mano dejaba el texto invisible.
+  const clamp = (v) => Math.min(max ?? Infinity, Math.max(min ?? -Infinity, v));
+  return el('input', { type: 'number', value: Math.round(value * 100) / 100, min, max, step, onchange: (event) => {
+    if (event.target.value === '' || !Number.isFinite(+event.target.value)) return;
+    const next = clamp(+event.target.value);
+    event.target.value = next;
+    onChange(next);
+  } });
 }
 
 function segmented(options, current, onPick, label) {
@@ -1102,7 +1124,7 @@ function textPanel(item) {
   fontSelect.append(el('option', { value: currentFont, selected: true }, item.font.name));
   fontOptions().then((fonts) => {
     const docGroup = el('optgroup', { label: 'Fuentes de este PDF' }, ...fonts.document.filter((n) => n !== item.font.name).map((name) => el('option', { value: JSON.stringify({ kind: 'doc', name }) }, name)));
-    const fileGroup = el('optgroup', { label: 'Instaladas en tu compu' }, ...fonts.installed.filter((f) => f.name !== item.font.name).map((f) => el('option', { value: JSON.stringify(f) }, f.name)));
+    const fileGroup = el('optgroup', { label: state.capabilities.desktop ? 'Instaladas en tu compu' : 'Cargadas por vos' }, ...fonts.installed.filter((f) => f.name !== item.font.name).map((f) => el('option', { value: JSON.stringify(f) }, f.name)));
     fontSelect.append(docGroup, fileGroup);
   }).catch(() => {});
   out.push(field('Fuente', fontSelect));
@@ -1395,19 +1417,31 @@ function downloadDialog() {
   if (!Pro.canDownload()) return proDialog('limit');
   const pages = el('input', { placeholder: 'Todas, o por ejemplo 1-3, 5' });
   const password = el('input', { type: 'password', placeholder: 'Sin contraseña', autocomplete: 'new-password' });
-  openDialog('Descargar PDF', [field('Páginas', pages), field('Contraseña para abrirlo', password)], [
+  // Una contraseña mal tipeada deja el PDF cerrado para siempre: se pide dos veces.
+  const repeat = el('input', { type: 'password', placeholder: 'Escribila de nuevo', autocomplete: 'new-password' });
+  const repeatField = field('Repetir la contraseña', repeat);
+  repeatField.hidden = true;
+  password.addEventListener('input', () => (repeatField.hidden = !password.value));
+  openDialog('Descargar PDF', [field('Páginas', pages), field('Contraseña para abrirlo', password), repeatField], [
     el('button', { class: 'primary', onclick: async (event) => {
       // Un doble clic no tiene que bajar el PDF dos veces ni gastar dos descargas gratis.
       const button = event.currentTarget;
       if (button.disabled) return;
+      // El diálogo pudo quedar abierto mientras se descargaba desde otra pestaña.
+      if (!Pro.canDownload()) {
+        $('dialog').close();
+        return proDialog('limit');
+      }
+      if (password.value && password.value !== repeat.value) return say('Las dos contraseñas no coinciden. Escribilas de nuevo.', true);
+      const range = pages.value.trim();
       button.disabled = true;
       try {
         if (window.pywebview) {
-          const result = await window.pywebview.api.save_pdf(pages.value, password.value);
+          const result = await window.pywebview.api.save_pdf(range, password.value);
           if (result.error) throw new Error(result.error);
           if (!result.saved) return;
         } else {
-          const res = await postJson('/api/download', { pages: pages.value, password: password.value });
+          const res = await postJson('/api/download', { pages: range, password: password.value });
           const blob = await res.blob();
           const link = el('a', { href: URL.createObjectURL(blob), download: decodeURIComponent(res.headers.get('X-Filename')) });
           link.click();
@@ -1418,7 +1452,7 @@ function downloadDialog() {
         $('dialog').close();
         // Si bajó solo algunas páginas, el resto de los cambios sigue sin descargar
         // y al cerrar la pestaña se sigue avisando.
-        if (!pages.value.trim()) {
+        if (!range) {
           state.dirty = false;
           $('saved').textContent = window.pywebview ? 'Guardado' : 'Descargado';
         }
