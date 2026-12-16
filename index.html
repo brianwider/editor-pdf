@@ -14,6 +14,24 @@
 <meta name="apple-mobile-web-app-title" content="Lumo">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="canonical" href="https://lumo.briloapps.com/">
+<link rel="alternate" hreflang="es" href="https://lumo.briloapps.com/">
+<link rel="alternate" hreflang="en" href="https://lumo.briloapps.com/en/">
+<link rel="alternate" hreflang="pt" href="https://lumo.briloapps.com/pt/">
+<link rel="alternate" hreflang="x-default" href="https://lumo.briloapps.com/">
+<script data-auto-lang>
+  // Abre la página en el idioma de la persona: lo que eligió antes o, si nunca
+  // eligió, el de su navegador. Los buscadores ven siempre la página en español.
+  (function () {
+    try {
+      if (/bot|crawl|spider|slurp|lighthouse|preview/i.test(navigator.userAgent)) return;
+      var saved = localStorage.getItem('lumo.lang');
+      var lang = saved || (navigator.languages || [navigator.language || ''])
+        .map(function (tag) { return String(tag).slice(0, 2).toLowerCase(); })
+        .filter(function (code) { return code === 'es' || code === 'en' || code === 'pt'; })[0] || 'en';
+      if (lang !== 'es') location.replace(lang + '/' + location.hash);
+    } catch (error) { /* sin localStorage se queda en español */ }
+  })();
+</script>
 <meta property="og:url" content="https://lumo.briloapps.com/">
 <meta property="og:locale" content="es_419">
 <meta property="og:site_name" content="Brilo Lumo">
@@ -68,6 +86,7 @@
   .links { display: flex; align-items: center; gap: 28px; }
   .links a { color: var(--muted); text-decoration: none; font-weight: 500; font-size: 15px; }
   .links a:hover { color: var(--ink); }
+  .lang { font: inherit; font-size: 14px; font-weight: 600; color: var(--muted); background: transparent; border: 1px solid var(--line-strong); border-radius: 10px; padding: 6px 8px; cursor: pointer; }
 
   /* Botones */
   .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 20px; border-radius: 12px; font: inherit; font-weight: 600; font-size: 15px; text-decoration: none; border: 1px solid var(--line-strong); color: var(--ink); background: var(--surface); cursor: pointer; transition: transform .15s, background .15s, box-shadow .15s; }
@@ -237,6 +256,11 @@
       <a href="#precios">Precios</a>
       <a href="#preguntas">Preguntas</a>
       <a href="#instalar" data-install-hide>Instalar</a>
+      <select class="lang" aria-label="Idioma" data-lang-pick>
+        <option value="es" selected>ES</option>
+        <option value="en">EN</option>
+        <option value="pt">PT</option>
+      </select>
       <a class="btn primary small" href="editor/">Abrir el editor</a>
     </nav>
   </div>
@@ -476,10 +500,18 @@
     }
   }
 
+  // Selector de idioma: guarda la elección y abre la página en ese idioma.
+  document.querySelectorAll('[data-lang-pick]').forEach((select) => select.addEventListener('change', () => {
+    try { localStorage.setItem('lumo.lang', select.value); } catch { /* nada */ }
+    const raiz = document.documentElement.lang === 'es' ? '' : '../';
+    location.href = raiz + (select.value === 'es' ? '' : select.value + '/') + location.hash;
+  }));
+
   // Métricas: solo cuántas visitas y cuántos clics en cada plan, sin datos de nadie.
   const metrica = (e) => { try { navigator.sendBeacon('https://lumo.briloapps.com/evento', new Blob([JSON.stringify({ e: [e] })], { type: 'text/plain' })); } catch { /* nada */ } };
   if (location.hostname === 'lumo.briloapps.com') {
     metrica('landing_visita');
+    metrica('landing_' + document.documentElement.lang.slice(0, 2));
     document.querySelectorAll('[data-checkout]').forEach((a) => a.addEventListener('click', () => metrica('comprar_' + a.dataset.checkout)));
   }
 </script>

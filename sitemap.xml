@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://lumo.briloapps.com/</loc></url>
+  <url><loc>https://lumo.briloapps.com/en/</loc></url>
+  <url><loc>https://lumo.briloapps.com/pt/</loc></url>
   <url><loc>https://lumo.briloapps.com/editar-texto-pdf/</loc></url>
   <url><loc>https://lumo.briloapps.com/buscar-y-reemplazar-pdf/</loc></url>
   <url><loc>https://lumo.briloapps.com/firmar-pdf/</loc></url>

@@ -61,6 +61,7 @@
   .links { display: flex; align-items: center; gap: 28px; }
   .links a { color: var(--muted); text-decoration: none; font-weight: 500; font-size: 15px; }
   .links a:hover { color: var(--ink); }
+  .lang { font: inherit; font-size: 14px; font-weight: 600; color: var(--muted); background: transparent; border: 1px solid var(--line-strong); border-radius: 10px; padding: 6px 8px; cursor: pointer; }
 
   /* Botones */
   .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 20px; border-radius: 12px; font: inherit; font-weight: 600; font-size: 15px; text-decoration: none; border: 1px solid var(--line-strong); color: var(--ink); background: var(--surface); cursor: pointer; transition: transform .15s, background .15s, box-shadow .15s; }
@@ -141,7 +142,7 @@
 
   /* Precios */
   .pricing { background: var(--bg-2); }
-  .plans { display: grid; grid-template-columns: 1fr 1.12fr 1fr; gap: 20px; align-items: stretch; max-width: 1000px; margin: 0 auto; }
+  .plans { display: grid; grid-template-columns: 1fr 1.12fr; gap: 20px; align-items: stretch; max-width: 720px; margin: 0 auto; }
   .plan { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 30px 28px; display: flex; flex-direction: column; }
   .plan.best { border: 2px solid var(--accent); box-shadow: var(--shadow-lg); padding-top: 36px; }
   .plan .tag { position: absolute; top: -13px; left: 50%; transform: translateX(-50%); white-space: nowrap; background: linear-gradient(135deg, #2b4fe0, #6b4bff); color: #fff; font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 999px; letter-spacing: .02em; }

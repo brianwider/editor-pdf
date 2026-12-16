@@ -7,13 +7,13 @@
 //   así que se usa la copia guardada. Si cambia la versión en engine.js, cambiarla acá.
 // Nunca se guarda /api/ (el motor del editor), /cupo (el permiso de descarga) ni
 // nada que no sea GET.
-const SHELL_CACHE = 'lumo-sitio-v1';
+const SHELL_CACHE = 'lumo-sitio-v2';
 const PYODIDE_VERSION = 'v0.29.0';
 const PYODIDE_CACHE = 'lumo-pyodide-' + PYODIDE_VERSION;
 const PYODIDE_PREFIX = 'https://cdn.jsdelivr.net/pyodide/' + PYODIDE_VERSION + '/';
 
 const SHELL = [
-  '/', '/editor/', '/editor/style.css', '/editor/boot.js', '/editor/app.js', '/editor/pro.js', '/editor/engine.js',
+  '/', '/editor/', '/editor/style.css', '/editor/boot.js', '/editor/app.js', '/editor/pro.js', '/editor/engine.js', '/editor/i18n.js',
   '/editor/py/editor.py', '/editor/py/api.py', '/ventas.js', '/install.js', '/manifest.webmanifest', '/favicon.svg',
   '/icons/icon-192.png', '/icons/apple-touch-icon.png',
   '/editor/fonts/schibsted-400.woff2', '/editor/fonts/schibsted-500.woff2', '/editor/fonts/schibsted-600.woff2', '/editor/fonts/schibsted-700.woff2',
