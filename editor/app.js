@@ -1040,12 +1040,14 @@ function signaturePanel() {
   }).catch((error) => say(error.message, true));
   const load = el('button', { type: 'button', class: 'ghost', style: { width: '100%', marginBottom: '8px' }, onclick: () => $('signaturePick').click() });
   load.append(icon('plus'), 'Cargar firma');
-  const draw = el('button', { type: 'button', class: 'ghost', style: { width: '100%', marginBottom: '10px' }, onclick: drawSignatureDialog });
+  const draw = el('button', { type: 'button', class: 'ghost', style: { width: '100%', marginBottom: '8px' }, onclick: drawSignatureDialog });
   draw.append(icon('signature'), 'Dibujar firma');
+  const typed = el('button', { type: 'button', class: 'ghost', style: { width: '100%', marginBottom: '10px' }, onclick: typedSignatureDialog });
+  typed.append(icon('type'), 'Escribir firma');
   return [
     el('h2', {}, 'Firma'),
     el('p', {}, 'Elegí una firma y hacé clic en la página donde va.'),
-    list, load, draw,
+    list, load, draw, typed,
     el('label', { class: 'check' }, removeBackground, 'Quitar el fondo de la imagen'),
   ];
 }
@@ -1100,6 +1102,80 @@ function drawSignatureDialog() {
       }
     } }, 'Guardar firma'),
   ]);
+}
+
+// Firma escrita: el nombre en letra manuscrita, guardado como las dibujadas (PNG con fondo transparente).
+// Usa letras que ya trae cada sistema (en Android, "cursive" es Dancing Script), así no baja nada.
+const SIGNATURE_STYLES = [
+  { name: 'Manuscrita', font: "'Segoe Script', 'Snell Roundhand', 'Brush Script MT', 'Dancing Script', cursive", weight: 400, italic: false },
+  { name: 'Suelta', font: "'Bradley Hand', 'Segoe Print', 'Noteworthy', 'Lucida Handwriting', 'Apple Chancery', cursive", weight: 400, italic: false },
+  { name: 'Clásica', font: "Georgia, 'Times New Roman', serif", weight: 400, italic: true },
+];
+
+function signatureCanvas(text, style) {
+  const size = 96;
+  const font = `${style.italic ? 'italic ' : ''}${style.weight} ${size}px ${style.font}`;
+  const probe = document.createElement('canvas').getContext('2d');
+  probe.font = font;
+  const width = Math.ceil(probe.measureText(text).width + size * 0.8);
+  const canvas = el('canvas', { width: Math.min(Math.max(width, 200), 2400), height: Math.round(size * 1.7) });
+  const ctx = canvas.getContext('2d');
+  ctx.font = font;
+  ctx.fillStyle = '#1a2a6c';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(text, size * 0.4, canvas.height / 2, canvas.width - size * 0.8);
+  return canvas;
+}
+
+// Sin letras manuscritas en el sistema (algunos Linux y Android), dos estilos se ven iguales: se muestra uno solo.
+function distinctSignatureStyles() {
+  const ctx = document.createElement('canvas').getContext('2d');
+  const seen = new Set();
+  return SIGNATURE_STYLES.filter((style) => {
+    ctx.font = `${style.italic ? 'italic ' : ''}${style.weight} 40px ${style.font}`;
+    const width = Math.round(ctx.measureText('Firma Ejemplo Wq').width * 10);
+    if (seen.has(width)) return false;
+    seen.add(width);
+    return true;
+  });
+}
+
+function typedSignatureDialog() {
+  const name = el('input', { placeholder: 'Tu nombre y apellido', autocomplete: 'name', maxLength: 60 });
+  const styles = distinctSignatureStyles();
+  let chosen = 0;
+  const previews = el('div', { class: 'typed-signatures', role: 'radiogroup', 'aria-label': 'Estilo de la firma' });
+  const paint = () => {
+    const text = name.value.trim() || 'Tu firma';
+    previews.replaceChildren(...styles.map((style, index) => el('button', {
+      type: 'button', role: 'radio', class: 'signature typed' + (index === chosen ? ' on' : ''), 'aria-checked': index === chosen ? 'true' : 'false', 'aria-label': style.name,
+      onclick: () => { chosen = index; paint(); },
+    }, el('span', { style: { fontFamily: style.font, fontStyle: style.italic ? 'italic' : 'normal', fontWeight: style.weight } }, text))));
+  };
+  name.addEventListener('input', paint);
+  paint();
+  openDialog('Escribí tu firma', [field('Nombre', name), previews], [
+    el('button', { class: 'primary', onclick: async (event) => {
+      const button = event.currentTarget;
+      if (button.disabled) return;
+      const text = name.value.trim();
+      if (!text) { name.focus(); return say('Escribí tu nombre para armar la firma.', true); }
+      button.disabled = true;
+      try {
+        const blob = await new Promise((resolve) => signatureCanvas(text, styles[chosen]).toBlob(resolve, 'image/png'));
+        const result = await api('/api/signatures/upload', { method: 'POST', headers: { 'X-Remove-Background': '0' }, body: blob });
+        state.signature = result.id;
+        $('dialog').close();
+        renderPanel(true);
+        say('Firma guardada. Hacé clic en la página donde va.');
+      } catch (error) {
+        say(error.message, true);
+      } finally {
+        button.disabled = false;
+      }
+    } }, 'Guardar firma'),
+  ]);
+  setTimeout(() => name.focus(), 50);
 }
 
 async function removeSignature(id) {
@@ -1481,7 +1557,11 @@ function downloadDialog() {
   const repeatField = field('Repetir la contraseña', repeat);
   repeatField.hidden = true;
   password.addEventListener('input', () => (repeatField.hidden = !password.value));
-  openDialog('Descargar PDF', [field('Páginas', pages), field('Contraseña para abrirlo', password), repeatField], [
+  // En el navegador de Instagram, Facebook y similares la descarga suele fallar: se avisa antes de gastar una.
+  const inAppNote = window.LumoInstall && LumoInstall.inApp
+    ? el('p', { class: 'warning' }, 'Estás en el navegador de otra app (Instagram, Facebook o similar) y ahí la descarga puede fallar. Para ir a lo seguro, abrí Lumo en Safari o Chrome desde el menú ⋯ de arriba.')
+    : null;
+  openDialog('Descargar PDF', [inAppNote, field('Páginas', pages), field('Contraseña para abrirlo', password), repeatField].filter(Boolean), [
     el('button', { class: 'primary', onclick: async (event) => {
       // Un doble clic no tiene que bajar el PDF dos veces ni gastar dos descargas gratis.
       const button = event.currentTarget;
@@ -1512,19 +1592,21 @@ function downloadDialog() {
           const res = await postJson('/api/download', { pages: range, password: password.value });
           const blob = await res.blob();
           if (!(await permit())) return;
-          const link = el('a', { href: URL.createObjectURL(blob), download: decodeURIComponent(res.headers.get('X-Filename')) });
+          const filename = decodeURIComponent(res.headers.get('X-Filename'));
+          const file = shareableFile(blob, filename);
+          if (file) {
+            $('dialog').close();
+            Pro.metric(Pro.isPro() ? 'descarga_pro' : 'descarga_gratis');
+            return shareDialog(file, range);
+          }
+          const link = el('a', { href: URL.createObjectURL(blob), download: filename });
           link.click();
           // Algunos navegadores cortan la descarga si el enlace se libera enseguida.
           setTimeout(() => URL.revokeObjectURL(link.href), 60000);
         }
         $('dialog').close();
         Pro.metric(Pro.isPro() ? 'descarga_pro' : 'descarga_gratis');
-        // Si bajó solo algunas páginas, el resto de los cambios sigue sin descargar
-        // y al cerrar la pestaña se sigue avisando.
-        if (!range) {
-          state.dirty = false;
-          $('saved').textContent = window.pywebview ? 'Guardado' : 'Descargado';
-        }
+        markDownloaded(range);
         say(window.pywebview ? 'PDF guardado.' : 'PDF descargado.');
       } catch (error) {
         Pro.metric('descarga_error');
@@ -1533,6 +1615,48 @@ function downloadDialog() {
         button.disabled = false;
       }
     } }, 'Descargar'),
+  ]);
+}
+
+// Si bajó solo algunas páginas, el resto de los cambios sigue sin descargar
+// y al cerrar la pestaña se sigue avisando.
+function markDownloaded(range) {
+  if (range) return;
+  state.dirty = false;
+  $('saved').textContent = window.pywebview ? 'Guardado' : 'Descargado';
+}
+
+// En el iPhone y el iPad con Lumo instalado como app, y en los navegadores de adentro de
+// otras apps (Instagram, Facebook...), un enlace de descarga no guarda nada. Ahí se usa el
+// menú Compartir del sistema, que tiene «Guardar en Archivos», WhatsApp, Mail, etc.
+function shareableFile(blob, filename) {
+  const install = window.LumoInstall;
+  if (!install || !((install.iOS && install.isInstalled()) || install.inApp)) return null;
+  try {
+    const file = new File([blob], filename, { type: 'application/pdf' });
+    return navigator.canShare && navigator.canShare({ files: [file] }) ? file : null;
+  } catch {
+    return null;
+  }
+}
+
+function shareDialog(file, range) {
+  // El menú Compartir solo se abre con un toque: por eso este paso tiene su propio botón.
+  openDialog('Tu PDF está listo', [el('p', {}, 'Tocá Guardar y elegí dónde: «Guardar en Archivos», WhatsApp, Mail o la app que quieras.')], [
+    el('button', { class: 'primary', onclick: async () => {
+      try {
+        await navigator.share({ files: [file], title: file.name });
+        $('dialog').close();
+        markDownloaded(range);
+        say('PDF listo.');
+      } catch (error) {
+        if (error && error.name === 'AbortError') return; // cerró el menú sin elegir: puede volver a tocar Guardar
+        // Último recurso: abrir el PDF, que el visor del sistema deja guardar o compartir.
+        window.open(URL.createObjectURL(file), '_blank');
+        $('dialog').close();
+        markDownloaded(range);
+      }
+    } }, 'Guardar'),
   ]);
 }
 
@@ -1557,7 +1681,8 @@ function toolsDialog() {
       item('merge', 'Agregar otro PDF después de esta página', () => $('pdfPick').click()),
       item('numbers', 'Numerar páginas', numbersDialog),
       item('stamp', 'Agregar marca de agua', watermarkDialog),
-      item('info', 'Título, autor y otros datos', metadataDialog)),
+      item('info', 'Título, autor y otros datos', metadataDialog),
+      ...(window.LumoInstall && !LumoInstall.isInstalled() ? [item('download', 'Instalar Lumo como app', () => LumoInstall.install())] : [])),
     el('h3', {}, !Pro.enabled ? 'Código abierto' : Pro.isPro() ? 'Tenés Pro' : (Pro.remainingToday() === 1 ? 'Versión gratis: te queda 1 descarga hoy' : `Versión gratis: te quedan ${Pro.remainingToday()} descargas hoy`)),
     el('div', { class: 'menu' },
       ...(!Pro.enabled || Pro.isPro() ? [] : [item('download', 'Pasarme a Pro', proDialog)]),
