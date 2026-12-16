@@ -1,11 +1,129 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://lumo.briloapps.com/</loc></url>
-  <url><loc>https://lumo.briloapps.com/en/</loc></url>
-  <url><loc>https://lumo.briloapps.com/pt/</loc></url>
-  <url><loc>https://lumo.briloapps.com/editar-texto-pdf/</loc></url>
-  <url><loc>https://lumo.briloapps.com/buscar-y-reemplazar-pdf/</loc></url>
-  <url><loc>https://lumo.briloapps.com/firmar-pdf/</loc></url>
-  <url><loc>https://lumo.briloapps.com/unir-y-ordenar-pdf/</loc></url>
-  <url><loc>https://lumo.briloapps.com/editar-pdf-sin-subir/</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://lumo.briloapps.com/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lumo.briloapps.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lumo.briloapps.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://lumo.briloapps.com/pt/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lumo.briloapps.com/"/>
+  </url>
+  <url>
+    <loc>https://lumo.briloapps.com/en/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lumo.briloapps.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lumo.briloapps.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://lumo.briloapps.com/pt/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lumo.briloapps.com/"/>
+  </url>
+  <url>
+    <loc>https://lumo.briloapps.com/pt/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lumo.briloapps.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lumo.briloapps.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://lumo.briloapps.com/pt/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lumo.briloapps.com/"/>
+  </url>
+  <url>
+    <loc>https://lumo.briloapps.com/editar-texto-pdf/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lumo.briloapps.com/editar-texto-pdf/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lumo.briloapps.com/en/edit-pdf-text/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://lumo.briloapps.com/pt/editar-texto-pdf/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lumo.briloapps.com/editar-texto-pdf/"/>
+  </url>
+  <url>
+    <loc>https://lumo.briloapps.com/en/edit-pdf-text/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lumo.briloapps.com/editar-texto-pdf/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lumo.briloapps.com/en/edit-pdf-text/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://lumo.briloapps.com/pt/editar-texto-pdf/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lumo.briloapps.com/editar-texto-pdf/"/>
+  </url>
+  <url>
+    <loc>https://lumo.briloapps.com/pt/editar-texto-pdf/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lumo.briloapps.com/editar-texto-pdf/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lumo.briloapps.com/en/edit-pdf-text/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://lumo.briloapps.com/pt/editar-texto-pdf/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lumo.briloapps.com/editar-texto-pdf/"/>
+  </url>
+  <url>
+    <loc>https://lumo.briloapps.com/buscar-y-reemplazar-pdf/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lumo.briloapps.com/buscar-y-reemplazar-pdf/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lumo.briloapps.com/en/find-and-replace-pdf/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://lumo.briloapps.com/pt/localizar-e-substituir-pdf/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lumo.briloapps.com/buscar-y-reemplazar-pdf/"/>
+  </url>
+  <url>
+    <loc>https://lumo.briloapps.com/en/find-and-replace-pdf/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lumo.briloapps.com/buscar-y-reemplazar-pdf/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lumo.briloapps.com/en/find-and-replace-pdf/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://lumo.briloapps.com/pt/localizar-e-substituir-pdf/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lumo.briloapps.com/buscar-y-reemplazar-pdf/"/>
+  </url>
+  <url>
+    <loc>https://lumo.briloapps.com/pt/localizar-e-substituir-pdf/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lumo.briloapps.com/buscar-y-reemplazar-pdf/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lumo.briloapps.com/en/find-and-replace-pdf/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://lumo.briloapps.com/pt/localizar-e-substituir-pdf/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lumo.briloapps.com/buscar-y-reemplazar-pdf/"/>
+  </url>
+  <url>
+    <loc>https://lumo.briloapps.com/firmar-pdf/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lumo.briloapps.com/firmar-pdf/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lumo.briloapps.com/en/sign-pdf/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://lumo.briloapps.com/pt/assinar-pdf/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lumo.briloapps.com/firmar-pdf/"/>
+  </url>
+  <url>
+    <loc>https://lumo.briloapps.com/en/sign-pdf/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lumo.briloapps.com/firmar-pdf/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lumo.briloapps.com/en/sign-pdf/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://lumo.briloapps.com/pt/assinar-pdf/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lumo.briloapps.com/firmar-pdf/"/>
+  </url>
+  <url>
+    <loc>https://lumo.briloapps.com/pt/assinar-pdf/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lumo.briloapps.com/firmar-pdf/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lumo.briloapps.com/en/sign-pdf/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://lumo.briloapps.com/pt/assinar-pdf/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lumo.briloapps.com/firmar-pdf/"/>
+  </url>
+  <url>
+    <loc>https://lumo.briloapps.com/unir-y-ordenar-pdf/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lumo.briloapps.com/unir-y-ordenar-pdf/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lumo.briloapps.com/en/merge-and-reorder-pdf/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://lumo.briloapps.com/pt/juntar-e-organizar-pdf/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lumo.briloapps.com/unir-y-ordenar-pdf/"/>
+  </url>
+  <url>
+    <loc>https://lumo.briloapps.com/en/merge-and-reorder-pdf/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lumo.briloapps.com/unir-y-ordenar-pdf/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lumo.briloapps.com/en/merge-and-reorder-pdf/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://lumo.briloapps.com/pt/juntar-e-organizar-pdf/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lumo.briloapps.com/unir-y-ordenar-pdf/"/>
+  </url>
+  <url>
+    <loc>https://lumo.briloapps.com/pt/juntar-e-organizar-pdf/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lumo.briloapps.com/unir-y-ordenar-pdf/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lumo.briloapps.com/en/merge-and-reorder-pdf/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://lumo.briloapps.com/pt/juntar-e-organizar-pdf/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lumo.briloapps.com/unir-y-ordenar-pdf/"/>
+  </url>
+  <url>
+    <loc>https://lumo.briloapps.com/editar-pdf-sin-subir/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lumo.briloapps.com/editar-pdf-sin-subir/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lumo.briloapps.com/en/edit-pdf-without-uploading/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://lumo.briloapps.com/pt/editar-pdf-sem-enviar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lumo.briloapps.com/editar-pdf-sin-subir/"/>
+  </url>
+  <url>
+    <loc>https://lumo.briloapps.com/en/edit-pdf-without-uploading/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lumo.briloapps.com/editar-pdf-sin-subir/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lumo.briloapps.com/en/edit-pdf-without-uploading/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://lumo.briloapps.com/pt/editar-pdf-sem-enviar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lumo.briloapps.com/editar-pdf-sin-subir/"/>
+  </url>
+  <url>
+    <loc>https://lumo.briloapps.com/pt/editar-pdf-sem-enviar/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lumo.briloapps.com/editar-pdf-sin-subir/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lumo.briloapps.com/en/edit-pdf-without-uploading/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://lumo.briloapps.com/pt/editar-pdf-sem-enviar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lumo.briloapps.com/editar-pdf-sin-subir/"/>
+  </url>
 </urlset>
