@@ -1163,11 +1163,11 @@ function typedSignatureDialog() {
   let chosen = 0;
   const previews = el('div', { class: 'typed-signatures', role: 'radiogroup', 'aria-label': 'Estilo de la firma' });
   const paint = () => {
-    const text = name.value.trim() || 'Tu firma';
+    const text = name.value.trim() || (window.LumoI18n ? LumoI18n.t('Tu firma') : 'Tu firma');
     previews.replaceChildren(...styles.map((style, index) => el('button', {
       type: 'button', role: 'radio', class: 'signature typed' + (index === chosen ? ' on' : ''), 'aria-checked': index === chosen ? 'true' : 'false', 'aria-label': style.name,
       onclick: () => { chosen = index; paint(); },
-    }, el('span', { style: { fontFamily: style.font, fontStyle: style.italic ? 'italic' : 'normal', fontWeight: style.weight } }, text))));
+    }, el('span', { 'data-no-i18n': '', style: { fontFamily: style.font, fontStyle: style.italic ? 'italic' : 'normal', fontWeight: style.weight } }, text))));
   };
   name.addEventListener('input', paint);
   paint();

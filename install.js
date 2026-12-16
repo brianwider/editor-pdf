@@ -47,82 +47,195 @@ window.LumoInstall = (() => {
     laptop: svg('<rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19.5h20"/>'),
   };
 
+  // Idioma: el de la página (<html lang>). En el editor lo pone i18n.js y lo puede cambiar
+  // mientras la página está abierta; ahí se vuelve a dibujar todo (ver más abajo).
+  // El texto original es el español; L(es, en, pt) elige el que corresponde.
+  const lang = () => {
+    const tag = String(document.documentElement.lang || 'es').toLowerCase();
+    return tag.startsWith('pt') ? 'pt' : tag.startsWith('en') ? 'en' : 'es';
+  };
+  const L = (es, en, pt) => ({ es, en, pt })[lang()];
+  // La página de inicio en el idioma de quien mira (para los pasos que mandan a abrirla en otro navegador).
+  const home = () => ({ es: '/', en: '/en/', pt: '/pt/' })[lang()];
+  const site = () => 'lumo.briloapps.com' + (lang() === 'es' ? '' : home());
+
   // Qué ve cada uno. "prompt": el navegador tiene su propio botón de instalar (beforeinstallprompt).
   function guide() {
-    const device = iPad ? 'tu iPad' : iOS ? 'tu iPhone' : android ? 'tu celular' : mac ? 'tu Mac' : windows ? 'tu compu' : 'tu compu';
-    if (isInstalled()) return { kind: 'installed', title: 'Ya estás usando Lumo como app', steps: [], note: 'Lo abrís desde su ícono, como cualquier app.' };
+    const device = iPad ? L('tu iPad', 'your iPad', 'seu iPad')
+      : iOS ? L('tu iPhone', 'your iPhone', 'seu iPhone')
+        : android ? L('tu celular', 'your phone', 'seu celular')
+          : mac ? L('tu Mac', 'your Mac', 'seu Mac')
+            : L('tu compu', 'your computer', 'seu computador');
+    const title = L(`Instalá Lumo en ${device}`, `Install Lumo on ${device}`, `Instale o Lumo no ${device}`);
+    if (isInstalled()) {
+      return {
+        kind: 'installed', title: L('Ya estás usando Lumo como app', "You're already using Lumo as an app", 'Você já está usando o Lumo como app'), steps: [],
+        note: L('Lo abrís desde su ícono, como cualquier app.', 'Open it from its icon, like any other app.', 'Abra pelo ícone, como qualquer outro app.'),
+      };
+    }
     if (inApp) {
       return {
-        kind: 'inapp', title: 'Abrí Lumo en tu navegador',
-        lead: 'Estás en el navegador de adentro de otra app (Instagram, Facebook o similar). Ahí no se puede instalar y las descargas suelen fallar.',
+        kind: 'inapp', title: L('Abrí Lumo en tu navegador', 'Open Lumo in your browser', 'Abra o Lumo no seu navegador'),
+        lead: L(
+          'Estás en el navegador de adentro de otra app (Instagram, Facebook o similar). Ahí no se puede instalar y las descargas suelen fallar.',
+          "You're in another app's built-in browser (Instagram, Facebook or similar). You can't install from there, and downloads often fail.",
+          'Você está no navegador interno de outro app (Instagram, Facebook ou parecido). Ali não dá para instalar, e os downloads costumam falhar.'),
         steps: iOS
-          ? [`Tocá ${ICON.dotsH} o ${ICON.share} (arriba o abajo a la derecha).`, 'Elegí «Abrir en el navegador» o «Abrir en Safari».', 'Desde Safari lo instalás en dos toques.']
-          : [`Tocá ${ICON.dots} (arriba a la derecha).`, 'Elegí «Abrir en el navegador» o «Abrir en Chrome».', 'Desde Chrome lo instalás con «Instalar app».'],
+          ? [
+            L(`Tocá ${ICON.dotsH} o ${ICON.share} (arriba o abajo a la derecha).`, `Tap ${ICON.dotsH} or ${ICON.share} (top or bottom right).`, `Toque em ${ICON.dotsH} ou ${ICON.share} (em cima ou embaixo, à direita).`),
+            L('Elegí «Abrir en el navegador» o «Abrir en Safari».', 'Choose “Open in browser” or “Open in Safari”.', 'Escolha “Abrir no navegador” ou “Abrir no Safari”.'),
+            L('Desde Safari lo instalás en dos toques.', 'In Safari, you can install it in two taps.', 'No Safari, você instala em dois toques.'),
+          ]
+          : [
+            L(`Tocá ${ICON.dots} (arriba a la derecha).`, `Tap ${ICON.dots} (top right).`, `Toque em ${ICON.dots} (em cima, à direita).`),
+            L('Elegí «Abrir en el navegador» o «Abrir en Chrome».', 'Choose “Open in browser” or “Open in Chrome”.', 'Escolha “Abrir no navegador” ou “Abrir no Chrome”.'),
+            L('Desde Chrome lo instalás con «Instalar app».', 'In Chrome, install it with “Install app”.', 'No Chrome, você instala com “Instalar app”.'),
+          ],
         copy: true,
       };
     }
     if (iOS) {
       if (iosSafari) {
         return {
-          kind: 'ios-safari', title: `Instalá Lumo en ${device}`,
+          kind: 'ios-safari', title,
           steps: [
-            `Tocá Compartir ${ICON.share} en la barra de Safari. Si no lo ves, tocá ${ICON.dotsH} primero.`,
-            `Bajá y elegí «Agregar a inicio» ${ICON.plus} (puede decir «Agregar a pantalla de inicio»).`,
-            'Tocá «Agregar». Lumo queda en tu pantalla de inicio, con su ícono.',
+            L(`Tocá Compartir ${ICON.share} en la barra de Safari. Si no lo ves, tocá ${ICON.dotsH} primero.`,
+              `Tap Share ${ICON.share} in the Safari toolbar. If you don't see it, tap ${ICON.dotsH} first.`,
+              `Toque em Compartilhar ${ICON.share} na barra do Safari. Se não aparecer, toque em ${ICON.dotsH} antes.`),
+            L(`Bajá y elegí «Agregar a inicio» ${ICON.plus} (puede decir «Agregar a pantalla de inicio»).`,
+              `Scroll down and choose “Add to Home Screen” ${ICON.plus}.`,
+              `Role para baixo e escolha “Adicionar à Tela de Início” ${ICON.plus}.`),
+            L('Tocá «Agregar». Lumo queda en tu pantalla de inicio, con su ícono.',
+              'Tap “Add”. Lumo shows up on your Home Screen with its own icon.',
+              'Toque em “Adicionar”. O Lumo fica na sua Tela de Início, com ícone próprio.'),
           ],
         };
       }
       return {
-        kind: 'ios-other', title: `Instalá Lumo en ${device}`,
+        kind: 'ios-other', title,
         steps: [
-          firefox ? `Tocá el menú ☰ y después Compartir ${ICON.share}.` : `Tocá Compartir ${ICON.share}, al lado de la dirección de la página.`,
-          `Elegí «Agregar a inicio» ${ICON.plus} (puede decir «Agregar a pantalla de inicio»).`,
-          'Tocá «Agregar».',
+          firefox
+            ? L(`Tocá el menú ☰ y después Compartir ${ICON.share}.`, `Tap the ☰ menu, then Share ${ICON.share}.`, `Toque no menu ☰ e depois em Compartilhar ${ICON.share}.`)
+            : L(`Tocá Compartir ${ICON.share}, al lado de la dirección de la página.`, `Tap Share ${ICON.share}, next to the page address.`, `Toque em Compartilhar ${ICON.share}, ao lado do endereço da página.`),
+          L(`Elegí «Agregar a inicio» ${ICON.plus} (puede decir «Agregar a pantalla de inicio»).`, `Choose “Add to Home Screen” ${ICON.plus}.`, `Escolha “Adicionar à Tela de Início” ${ICON.plus}.`),
+          L('Tocá «Agregar».', 'Tap “Add”.', 'Toque em “Adicionar”.'),
         ],
-        note: '¿No te aparece? Abrí lumo.briloapps.com en Safari y hacelo desde ahí.',
+        note: L(`¿No te aparece? Abrí ${site()} en Safari y hacelo desde ahí.`, `Don't see it? Open ${site()} in Safari and do it from there.`, `Não aparece? Abra ${site()} no Safari e faça por lá.`),
         copy: true,
       };
     }
     if (android) {
       const steps = samsung
-        ? ['Tocá el menú ☰ (abajo a la derecha).', 'Elegí «Agregar página a» y después «Pantalla de inicio».']
+        ? [
+          L('Tocá el menú ☰ (abajo a la derecha).', 'Tap the ☰ menu (bottom right).', 'Toque no menu ☰ (embaixo, à direita).'),
+          L('Elegí «Agregar página a» y después «Pantalla de inicio».', 'Choose “Add page to”, then “Home screen”.', 'Escolha “Adicionar página a” e depois “Tela inicial”.'),
+        ]
         : edge
-          ? [`Tocá el menú ${ICON.dotsH} (abajo).`, 'Elegí «Agregar al teléfono».']
+          ? [
+            L(`Tocá el menú ${ICON.dotsH} (abajo).`, `Tap the ${ICON.dotsH} menu (at the bottom).`, `Toque no menu ${ICON.dotsH} (embaixo).`),
+            L('Elegí «Agregar al teléfono».', 'Choose “Add to phone”.', 'Escolha “Adicionar ao telefone”.'),
+          ]
           : firefox
-            ? [`Tocá el menú ${ICON.dots}.`, 'Elegí «Instalar» o «Agregar a la pantalla de inicio».']
-            : [`Tocá el menú ${ICON.dots} (arriba a la derecha).`, 'Elegí «Instalar app» o «Agregar a la pantalla principal».'];
-      return { kind: 'android', title: `Instalá Lumo en ${device}`, prompt: true, steps, fallbackLead: 'Si no ves el botón, hacelo desde el menú:' };
+            ? [
+              L(`Tocá el menú ${ICON.dots}.`, `Tap the ${ICON.dots} menu.`, `Toque no menu ${ICON.dots}.`),
+              L('Elegí «Instalar» o «Agregar a la pantalla de inicio».', 'Choose “Install” or “Add to Home screen”.', 'Escolha “Instalar” ou “Adicionar à tela inicial”.'),
+            ]
+            : [
+              L(`Tocá el menú ${ICON.dots} (arriba a la derecha).`, `Tap the ${ICON.dots} menu (top right).`, `Toque no menu ${ICON.dots} (em cima, à direita).`),
+              L('Elegí «Instalar app» o «Agregar a la pantalla principal».', 'Choose “Install app” or “Add to Home screen”.', 'Escolha “Instalar app” ou “Adicionar à tela inicial”.'),
+            ];
+      return {
+        kind: 'android', title, prompt: true, steps,
+        fallbackLead: L('Si no ves el botón, hacelo desde el menú:', "If you don't see the button, use the menu:", 'Se o botão não aparecer, use o menu:'),
+      };
     }
     if (safariMac) {
+      const macTitle = L('Instalá Lumo en tu Mac', 'Install Lumo on your Mac', 'Instale o Lumo no seu Mac');
       if (safariVersion && safariVersion < 17) {
-        return { kind: 'mac-safari-old', title: 'Instalá Lumo en tu Mac', steps: [], lead: 'Tu Safari todavía no instala apps web: llegó con macOS Sonoma (Safari 17). Actualizá macOS, o abrí Lumo en Chrome o Edge e instalalo desde ahí.', note: 'Mientras tanto, Lumo anda igual en esta pestaña.' };
+        return {
+          kind: 'mac-safari-old', title: macTitle, steps: [],
+          lead: L(
+            'Tu Safari todavía no instala apps web: llegó con macOS Sonoma (Safari 17). Actualizá macOS, o abrí Lumo en Chrome o Edge e instalalo desde ahí.',
+            "Your Safari can't install web apps yet: that came with macOS Sonoma (Safari 17). Update macOS, or open Lumo in Chrome or Edge and install it from there.",
+            'Seu Safari ainda não instala apps da web: isso chegou com o macOS Sonoma (Safari 17). Atualize o macOS, ou abra o Lumo no Chrome ou no Edge e instale por lá.'),
+          note: L('Mientras tanto, Lumo anda igual en esta pestaña.', 'In the meantime, Lumo works just the same in this tab.', 'Enquanto isso, o Lumo funciona igual nesta aba.'),
+        };
       }
       return {
-        kind: 'mac-safari', title: 'Instalá Lumo en tu Mac',
-        steps: ['En la barra de menú de arriba, abrí «Archivo».', 'Elegí «Agregar al Dock».', 'Hacé clic en «Agregar». Lumo queda en el Dock y en Aplicaciones.'],
+        kind: 'mac-safari', title: macTitle,
+        steps: [
+          L('En la barra de menú de arriba, abrí «Archivo».', 'In the menu bar at the top, open “File”.', 'Na barra de menus, lá em cima, abra “Arquivo”.'),
+          L('Elegí «Agregar al Dock».', 'Choose “Add to Dock”.', 'Escolha “Adicionar ao Dock”.'),
+          L('Hacé clic en «Agregar». Lumo queda en el Dock y en Aplicaciones.', 'Click “Add”. Lumo shows up in the Dock and in Applications.', 'Clique em “Adicionar”. O Lumo fica no Dock e em Aplicativos.'),
+        ],
       };
     }
     if (firefox) {
+      const keys = mac ? '⌘D' : 'Ctrl+D';
       return {
-        kind: 'desktop-firefox', title: 'Firefox no instala apps en la compu',
-        lead: 'No pasa nada: Lumo anda igual en esta pestaña. Guardá la pestaña en favoritos con ' + (mac ? '⌘D' : 'Ctrl+D') + ' para tenerla a mano.',
-        steps: [], note: 'Si lo querés como app, con su ícono y su ventana, abrí lumo.briloapps.com en Chrome o Edge e instalalo desde ahí.',
+        kind: 'desktop-firefox', title: L('Firefox no instala apps en la compu', "Firefox doesn't install apps on computers", 'O Firefox não instala apps no computador'),
+        lead: L(
+          `No pasa nada: Lumo anda igual en esta pestaña. Guardá la pestaña en favoritos con ${keys} para tenerla a mano.`,
+          `No problem: Lumo works just the same in this tab. Bookmark it with ${keys} to keep it handy.`,
+          `Sem problema: o Lumo funciona igual nesta aba. Salve nos favoritos com ${keys} para ter sempre à mão.`),
+        steps: [],
+        note: L(
+          `Si lo querés como app, con su ícono y su ventana, abrí ${site()} en Chrome o Edge e instalalo desde ahí.`,
+          `If you want it as an app, with its own icon and window, open ${site()} in Chrome or Edge and install it from there.`,
+          `Se quiser como app, com ícone e janela próprios, abra ${site()} no Chrome ou no Edge e instale por lá.`),
       };
     }
-    const where = windows ? 'Queda en el menú Inicio y lo podés anclar a la barra de tareas.' : mac ? 'Queda en Aplicaciones y lo podés dejar en el Dock.' : 'Queda en el menú de aplicaciones.';
+    const where = windows
+      ? L('Queda en el menú Inicio y lo podés anclar a la barra de tareas.', 'It goes in the Start menu, and you can pin it to the taskbar.', 'Fica no menu Iniciar, e você pode fixar na barra de tarefas.')
+      : mac
+        ? L('Queda en Aplicaciones y lo podés dejar en el Dock.', 'It goes in Applications, and you can keep it in the Dock.', 'Fica em Aplicativos, e você pode deixar no Dock.')
+        : L('Queda en el menú de aplicaciones.', 'It goes in your apps menu.', 'Fica no menu de aplicativos.');
     const steps = edge
-      ? [`Hacé clic en el ícono ${ICON.install} «Aplicación disponible», a la derecha de la barra de direcciones.`, `O en el menú ${ICON.dotsH} > «Aplicaciones» > «Instalar este sitio como una aplicación».`]
-      : [`Hacé clic en el ícono ${ICON.install} a la derecha de la barra de direcciones.`, `O en el menú ${ICON.dots} > «Transmitir, guardar y compartir» > «Instalar página como app».`];
-    return { kind: 'desktop', title: `Instalá Lumo en ${device}`, prompt: true, steps, fallbackLead: 'Si no ves el botón:', note: where + ' Se abre en su propia ventana.' };
+      ? [
+        L(`Hacé clic en el ícono ${ICON.install} «Aplicación disponible», a la derecha de la barra de direcciones.`,
+          `Click the ${ICON.install} “App available” icon, on the right side of the address bar.`,
+          `Clique no ícone ${ICON.install} “Aplicativo disponível”, à direita da barra de endereços.`),
+        L(`O en el menú ${ICON.dotsH} > «Aplicaciones» > «Instalar este sitio como una aplicación».`,
+          `Or use the ${ICON.dotsH} menu > “Apps” > “Install this site as an app”.`,
+          `Ou no menu ${ICON.dotsH} > “Aplicativos” > “Instalar este site como um aplicativo”.`),
+      ]
+      : [
+        L(`Hacé clic en el ícono ${ICON.install} a la derecha de la barra de direcciones.`,
+          `Click the ${ICON.install} icon on the right side of the address bar.`,
+          `Clique no ícone ${ICON.install} à direita da barra de endereços.`),
+        L(`O en el menú ${ICON.dots} > «Transmitir, guardar y compartir» > «Instalar página como app».`,
+          `Or use the ${ICON.dots} menu > “Cast, save and share” > “Install page as app”.`,
+          `Ou no menu ${ICON.dots} > “Transmitir, salvar e compartilhar” > “Instalar página como app”.`),
+      ];
+    return {
+      kind: 'desktop', title, prompt: true, steps,
+      fallbackLead: L('Si no ves el botón:', "If you don't see the button:", 'Se o botão não aparecer:'),
+      note: where + ' ' + L('Se abre en su propia ventana.', 'It opens in its own window.', 'Abre em uma janela própria.'),
+    };
   }
 
   // Todos los equipos, para la página de inicio ("¿Lo querés en otro equipo?").
-  const ALL = [
-    ['phone', 'iPhone y iPad', `En Safari: Compartir ${ICON.share} > «Agregar a inicio» > «Agregar».`],
-    ['phone', 'Android', `En Chrome: menú ${ICON.dots} > «Instalar app». En Samsung Internet: menú ☰ > «Agregar página a» > «Pantalla de inicio».`],
-    ['laptop', 'Windows, Linux y Chromebook', `En Chrome o Edge: el ícono ${ICON.install} de la barra de direcciones, o el menú > «Instalar».`],
-    ['laptop', 'Mac', 'En Safari 17 o más nuevo: Archivo > «Agregar al Dock». En Chrome o Edge, como en Windows.'],
-    ['laptop', 'Firefox', 'En la compu no instala apps: usá Lumo en la pestaña o abrilo en Chrome o Edge.'],
+  const ALL = () => [
+    ['phone', L('iPhone y iPad', 'iPhone and iPad', 'iPhone e iPad'),
+      L(`En Safari: Compartir ${ICON.share} > «Agregar a inicio» > «Agregar».`,
+        `In Safari: Share ${ICON.share} > “Add to Home Screen” > “Add”.`,
+        `No Safari: Compartilhar ${ICON.share} > “Adicionar à Tela de Início” > “Adicionar”.`)],
+    ['phone', 'Android',
+      L(`En Chrome: menú ${ICON.dots} > «Instalar app». En Samsung Internet: menú ☰ > «Agregar página a» > «Pantalla de inicio».`,
+        `In Chrome: ${ICON.dots} menu > “Install app”. In Samsung Internet: ☰ menu > “Add page to” > “Home screen”.`,
+        `No Chrome: menu ${ICON.dots} > “Instalar app”. No Samsung Internet: menu ☰ > “Adicionar página a” > “Tela inicial”.`)],
+    ['laptop', L('Windows, Linux y Chromebook', 'Windows, Linux and Chromebook', 'Windows, Linux e Chromebook'),
+      L(`En Chrome o Edge: el ícono ${ICON.install} de la barra de direcciones, o el menú > «Instalar».`,
+        `In Chrome or Edge: the ${ICON.install} icon in the address bar, or the menu > “Install”.`,
+        `No Chrome ou no Edge: o ícone ${ICON.install} da barra de endereços, ou o menu > “Instalar”.`)],
+    ['laptop', 'Mac',
+      L('En Safari 17 o más nuevo: Archivo > «Agregar al Dock». En Chrome o Edge, como en Windows.',
+        'In Safari 17 or later: File > “Add to Dock”. In Chrome or Edge, same as on Windows.',
+        'No Safari 17 ou mais novo: Arquivo > “Adicionar ao Dock”. No Chrome ou no Edge, igual ao Windows.')],
+    ['laptop', 'Firefox',
+      L('En la compu no instala apps: usá Lumo en la pestaña o abrilo en Chrome o Edge.',
+        "It doesn't install apps on computers: use Lumo in the tab, or open it in Chrome or Edge.",
+        'No computador ele não instala apps: use o Lumo na aba ou abra no Chrome ou no Edge.')],
   ];
 
   const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -130,30 +243,32 @@ window.LumoInstall = (() => {
   function card(g, { all = false } = {}) {
     const box = document.createElement('div');
     box.className = 'li-card';
+    box.lang = document.documentElement.lang || 'es';
+    box.setAttribute('data-no-i18n', ''); // ya viene en el idioma de la página: i18n.js no lo toca
     box.dataset.kind = g.kind;
     let html = `<h3 class="li-title">${esc(g.title)}</h3>`;
-    if (justInstalled) html = `<h3 class="li-title">${ICON.check} Listo, Lumo quedó instalado</h3><p class="li-lead">Abrila desde su ícono, como cualquier app.</p>`;
+    if (justInstalled) html = `<h3 class="li-title">${ICON.check} ${L('Listo, Lumo quedó instalado', 'Done, Lumo is installed', 'Pronto, o Lumo foi instalado')}</h3><p class="li-lead">${L('Abrilo desde su ícono, como cualquier app.', 'Open it from its icon, like any other app.', 'Abra pelo ícone, como qualquer outro app.')}</p>`;
     else {
       if (g.lead) html += `<p class="li-lead">${g.lead}</p>`;
-      if (g.prompt && deferred) html += `<button type="button" class="li-btn" data-li-prompt>${ICON.install}Instalar Lumo</button>`;
+      if (g.prompt && deferred) html += `<button type="button" class="li-btn" data-li-prompt>${ICON.install}${L('Instalar Lumo', 'Install Lumo', 'Instalar o Lumo')}</button>`;
       if (g.steps.length) {
         if (g.prompt && deferred && g.fallbackLead) html += `<p class="li-lead li-small">${g.fallbackLead}</p>`;
         html += '<ol class="li-steps">' + g.steps.map((s) => `<li><span>${s}</span></li>`).join('') + '</ol>';
       }
       if (g.note) html += `<p class="li-note">${esc(g.note)}</p>`;
-      if (g.copy) html += `<button type="button" class="li-btn li-ghost" data-li-copy>Copiar el link de Lumo</button>`;
+      if (g.copy) html += `<button type="button" class="li-btn li-ghost" data-li-copy>${L('Copiar el link de Lumo', 'Copy the link to Lumo', 'Copiar o link do Lumo')}</button>`;
     }
     if (all) {
-      html += '<details class="li-all"><summary>¿Lo querés en otro equipo?</summary><ul>'
-        + ALL.map(([ico, name, text]) => `<li>${ICON[ico]}<div><b>${name}</b><span>${text}</span></div></li>`).join('')
+      html += `<details class="li-all"><summary>${L('¿Lo querés en otro equipo?', 'Want it on another device?', 'Quer em outro aparelho?')}</summary><ul>`
+        + ALL().map(([ico, name, text]) => `<li>${ICON[ico]}<div><b>${name}</b><span>${text}</span></div></li>`).join('')
         + '</ul></details>';
     }
     box.innerHTML = html;
     box.querySelector('[data-li-prompt]')?.addEventListener('click', install);
     box.querySelector('[data-li-copy]')?.addEventListener('click', async (event) => {
       const button = event.currentTarget;
-      const link = location.origin + '/';
-      try { await navigator.clipboard.writeText(link); button.textContent = 'Link copiado. Pegalo en tu navegador.'; } catch { button.textContent = link; }
+      const link = location.origin + home();
+      try { await navigator.clipboard.writeText(link); button.textContent = L('Link copiado. Pegalo en tu navegador.', 'Link copied. Paste it into your browser.', 'Link copiado. Cole no seu navegador.'); } catch { button.textContent = link; }
     });
     return box;
   }
@@ -163,16 +278,18 @@ window.LumoInstall = (() => {
     if (!dialog) {
       dialog = document.createElement('dialog');
       dialog.className = 'li-dialog';
-      dialog.setAttribute('aria-label', 'Instalar Lumo');
+      dialog.setAttribute('data-no-i18n', '');
       dialog.addEventListener('click', (event) => { if (event.target === dialog) close(); });
       document.body.append(dialog);
     }
     const shut = document.createElement('button');
     shut.type = 'button';
     shut.className = 'li-close';
-    shut.setAttribute('aria-label', 'Cerrar');
+    shut.setAttribute('aria-label', L('Cerrar', 'Close', 'Fechar'));
     shut.innerHTML = ICON.close;
     shut.addEventListener('click', close);
+    dialog.setAttribute('aria-label', L('Instalar Lumo', 'Install Lumo', 'Instalar o Lumo'));
+    dialog.lang = document.documentElement.lang || 'es';
     dialog.replaceChildren(shut, card(guide()));
     if (typeof dialog.showModal === 'function') { if (!dialog.open) dialog.showModal(); } else dialog.setAttribute('open', '');
   }
@@ -196,7 +313,7 @@ window.LumoInstall = (() => {
     // El aviso chico del editor: se puede cerrar y no vuelve a aparecer en este navegador.
     const cannot = g.kind === 'desktop-firefox' || g.kind === 'mac-safari-old'; // ahí no hay forma de instalar: no se insiste
     document.querySelectorAll('[data-install-chip]').forEach((el) => { el.hidden = hide || cannot || dismissed(); });
-    if (inApp) document.querySelectorAll('[data-install-label]').forEach((el) => { el.textContent = 'Abrilo en tu navegador para descargar e instalar'; });
+    if (inApp) document.querySelectorAll('[data-install-label]').forEach((el) => { el.textContent = L('Abrilo en tu navegador para descargar e instalar', 'Open it in your browser to download and install', 'Abra no seu navegador para baixar e instalar'); });
     document.querySelectorAll('[data-install-guide]').forEach((el) => el.replaceChildren(card(g, { all: el.hasAttribute('data-all') })));
     if (dialog && dialog.open) open();
   }
@@ -228,6 +345,13 @@ window.LumoInstall = (() => {
     refresh();
   });
   if (window.matchMedia) matchMedia('(display-mode: standalone)').addEventListener?.('change', refresh);
+  // El editor cambia el idioma sin recargar (i18n.js cambia <html lang>): se vuelven a dibujar los pasos.
+  let shownLang = lang();
+  new MutationObserver(() => {
+    if (lang() === shownLang) return;
+    shownLang = lang();
+    refresh();
+  }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 
   const style = document.createElement('style');
   style.textContent = `
@@ -269,7 +393,7 @@ window.LumoInstall = (() => {
   }
 
   return {
-    guide, open, close, install, refresh, isInstalled,
+    guide, open, close, install, refresh, isInstalled, lang,
     canPrompt: () => Boolean(deferred),
     mobile, iOS, android, inApp,
     dismissed, dismiss,

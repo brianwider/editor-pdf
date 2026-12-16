@@ -183,6 +183,16 @@
     ['Primero dibujá tu firma en el recuadro.', 'Draw your signature in the box first.', 'Primeiro desenhe sua assinatura no quadro.'],
     ['Firma guardada. Hacé clic en la página donde va.', 'Signature saved. Click where it goes on the page.', 'Assinatura salva. Clique na página onde ela vai.'],
     ['Guardar firma', 'Save signature', 'Salvar assinatura'],
+    ['Escribir firma', 'Type a signature', 'Digitar assinatura'],
+    ['Escribí tu firma', 'Type your signature', 'Digite sua assinatura'],
+    ['Tu nombre y apellido', 'Your full name', 'Seu nome e sobrenome'],
+    ['Nombre', 'Name', 'Nome'],
+    ['Estilo de la firma', 'Signature style', 'Estilo da assinatura'],
+    ['Tu firma', 'Your signature', 'Sua assinatura'],
+    ['Manuscrita', 'Handwritten', 'Manuscrita'],
+    ['Suelta', 'Casual', 'Solta'],
+    ['Clásica', 'Classic', 'Clássica'],
+    ['Escribí tu nombre para armar la firma.', 'Type your name to create the signature.', 'Digite seu nome para criar a assinatura.'],
     ['¿Eliminar esta firma guardada? Las ya colocadas no cambian.', "Delete this saved signature? The ones you've already placed won't change.", 'Excluir esta assinatura salva? As que você já inseriu não mudam.'],
     ['Primero cargá una imagen de tu firma.', 'Upload an image of your signature first.', 'Primeiro carregue uma imagem da sua assinatura.'],
     ['Por ejemplo 2-4, 7', 'For example 2-4, 7', 'Por exemplo 2-4, 7'],
@@ -208,6 +218,13 @@
     ['Las dos contraseñas no coinciden. Escribilas de nuevo.', "The passwords don't match. Type them again.", 'As senhas não coincidem. Digite de novo.'],
     ['Guardado', 'Saved', 'Salvo'],
     ['Descargado', 'Downloaded', 'Baixado'],
+    // Instalar como app y descargas en el iPhone o en el navegador de otra app
+    ['Instalar Lumo como app', 'Install Lumo as an app', 'Instalar o Lumo como app'],
+    ['No mostrar más', "Don't show again", 'Não mostrar mais'],
+    ['Estás en el navegador de otra app (Instagram, Facebook o similar) y ahí la descarga puede fallar. Para ir a lo seguro, abrí Lumo en Safari o Chrome desde el menú ⋯ de arriba.', "You're in another app's browser (Instagram, Facebook or similar), and downloads may fail there. To be safe, open Lumo in Safari or Chrome from the ⋯ menu at the top.", 'Você está no navegador de outro app (Instagram, Facebook ou parecido) e ali o download pode falhar. Para garantir, abra o Lumo no Safari ou no Chrome pelo menu ⋯ lá em cima.'],
+    ['Tu PDF está listo', 'Your PDF is ready', 'Seu PDF está pronto'],
+    ['Tocá Guardar y elegí dónde: «Guardar en Archivos», WhatsApp, Mail o la app que quieras.', 'Tap Save and choose where: “Save to Files”, WhatsApp, Mail or any app you like.', 'Toque em Salvar e escolha onde: “Salvar em Arquivos”, WhatsApp, Mail ou o app que quiser.'],
+    ['PDF listo.', 'PDF ready.', 'PDF pronto.'],
     ['PDF guardado.', 'PDF saved.', 'PDF salvo.'],
     ['PDF descargado.', 'PDF downloaded.', 'PDF baixado.'],
     // Pro y pagos
@@ -371,7 +388,8 @@
     const parent = node.parentElement;
     if (!parent || SKIP_TEXT.has(parent.tagName)) return true;
     if (parent.isContentEditable) return true;
-    return !!parent.closest('#pages, #name, .lang-pick');
+    // [data-no-i18n]: algo que ya llega traducido (los pasos de instalar de ../install.js) o el nombre que escribió la persona.
+    return !!parent.closest('#pages, #name, .lang-pick, [data-no-i18n]');
   }
 
   function doText(node) {
@@ -385,7 +403,7 @@
   }
 
   function doAttrs(element) {
-    if (element.closest('.lang-pick')) return;
+    if (element.closest('.lang-pick, [data-no-i18n]')) return;
     let seen = attrs.get(element);
     for (const name of ATTRS) {
       if (!element.hasAttribute(name)) continue;
