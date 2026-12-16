@@ -15,6 +15,12 @@
   const worker = new Worker('engine.js');
   const pending = new Map();
   let nextId = 0;
+  let crashed = false;
+  // Respuesta de error para la app cuando el motor dejó de funcionar (así no queda esperando para siempre).
+  const crashReply = (port) => {
+    const body = new TextEncoder().encode(JSON.stringify({ error: 'El editor dejó de responder. Recargá la página; los cambios sin descargar se pierden.' })).buffer;
+    port.postMessage({ status: 500, contentType: 'application/json', extra: {}, body }, [body]);
+  };
   const ready = new Promise((resolve, reject) => {
     worker.addEventListener('message', ({ data }) => {
       if (data.type === 'ready') return resolve();
@@ -23,9 +29,18 @@
       pending.delete(data.id);
       port.postMessage(data.response, [data.response.body]);
     });
+    // Sin conexión, importScripts de Pyodide falla antes de que el motor pueda avisar con "failed":
+    // sin esto la bienvenida quedaba en "Preparando el editor" para siempre.
+    worker.addEventListener('error', (event) => {
+      crashed = true;
+      reject(new Error(event.message || 'El motor no pudo cargar.'));
+      pending.forEach(crashReply);
+      pending.clear();
+    });
   });
 
   navigator.serviceWorker.addEventListener('message', ({ data, ports }) => {
+    if (crashed) return crashReply(ports[0]);
     const id = nextId++;
     pending.set(id, ports[0]);
     worker.postMessage({ id, request: data }, [data.body]);
