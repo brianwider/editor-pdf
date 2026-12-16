@@ -8,7 +8,7 @@ Correr desde la raíz del repo:  python3 scripts/generar-paginas.py
 import html, json, re
 from pathlib import Path
 
-BASE = "https://brianwider.github.io/editor-pdf/"
+BASE = "https://lumo.briloapps.com/"
 ROOT = Path(__file__).resolve().parent.parent
 INDEX = (ROOT / "index.html").read_text(encoding="utf-8")
 CSS = re.search(r"<style>(.*?)</style>", INDEX, re.S).group(1).replace("url('editor/fonts/", "url('../editor/fonts/")
@@ -128,6 +128,7 @@ def pagina(p):
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<script>if(location.hostname==='brianwider.github.io')document.write('<script src="/editor-pdf/mudanza.js"></'+'script>')</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(p["title"])}</title>
 <meta name="description" content="{e(p["desc"])}">

@@ -2,7 +2,7 @@
 
 Editor de PDF en español, gratis y sin subir tu archivo. Antes se llamaba "Editor de PDF".
 
-**Probalo gratis:** https://brianwider.github.io/editor-pdf/ · sin cuenta, en español y sin subir tu archivo.
+**Probalo gratis:** https://lumo.briloapps.com/ · sin cuenta, en español y sin subir tu archivo.
 
 ![Brilo Lumo](og.jpg)
 
