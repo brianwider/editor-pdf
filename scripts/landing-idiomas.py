@@ -69,7 +69,7 @@ TEXTOS = [
     ('>Editar un PDF gratis', '>Edit a PDF for free', '>Editar um PDF grátis'),
     ('>Ver precios</a>', '>See pricing</a>', '>Ver preços</a>'),
     ('Tu PDF no se sube a ningún lado</li>', 'Your PDF is never uploaded</li>', 'Seu PDF não é enviado a lugar nenhum</li>'),
-    ('En español</li>', 'In English, Spanish and Portuguese</li>', 'Em português, inglês e espanhol</li>'),
+    ('En español, inglés y portugués</li>', 'In English, Spanish and Portuguese</li>', 'Em português, inglês e espanhol</li>'),
     ('<em>presupuesto.pdf</em>', '<em>quote.pdf</em>', '<em>orcamento.pdf</em>'),
     ('<b class="on">Editar texto</b><b>Firmar</b><b>Texto</b><b>Imagen</b><b>Resaltar</b>',
      '<b class="on">Edit text</b><b>Sign</b><b>Text</b><b>Image</b><b>Highlight</b>',
