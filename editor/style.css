@@ -236,6 +236,9 @@ details[open] summary { padding-bottom: 10px; }
 .signature img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .signature-item .remove { position: absolute; top: 5px; right: 5px; width: 26px; min-height: 26px; padding: 0; background: #fff; color: #c4293f; display: none; }
 .signature-item:hover .remove, .signature-item:focus-within .remove { display: inline-flex; }
+/* En pantallas táctiles no hay hover: el botón para borrar una firma se muestra siempre. */
+@media (hover: none) { .signature-item .remove { display: inline-flex; } }
+.sign-pad { display: block; width: 100%; height: auto; aspect-ratio: 600 / 220; margin-bottom: 8px; border: 1px dashed var(--line); border-radius: 10px; background: #fff; touch-action: none; cursor: crosshair; }
 .signature-item .remove svg.ico { width: 15px; height: 15px; }
 .empty { border: 1.5px dashed var(--line); border-radius: 10px; padding: 16px; color: var(--muted); text-align: center; margin-bottom: 12px; font-size: 13px; }
 

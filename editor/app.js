@@ -1036,14 +1036,68 @@ function signaturePanel() {
         remove);
     }));
   }).catch((error) => say(error.message, true));
-  const load = el('button', { type: 'button', class: 'ghost', style: { width: '100%', marginBottom: '10px' }, onclick: () => $('signaturePick').click() });
+  const load = el('button', { type: 'button', class: 'ghost', style: { width: '100%', marginBottom: '8px' }, onclick: () => $('signaturePick').click() });
   load.append(icon('plus'), 'Cargar firma');
+  const draw = el('button', { type: 'button', class: 'ghost', style: { width: '100%', marginBottom: '10px' }, onclick: drawSignatureDialog });
+  draw.append(icon('signature'), 'Dibujar firma');
   return [
     el('h2', {}, 'Firma'),
     el('p', {}, 'Elegí una firma y hacé clic en la página donde va.'),
-    list, load,
+    list, load, draw,
     el('label', { class: 'check' }, removeBackground, 'Quitar el fondo de la imagen'),
   ];
+}
+
+// Firmar sin tener una foto de la firma: se dibuja con el mouse, el trackpad o el dedo y se guarda
+// como las cargadas (PNG con fondo transparente).
+function drawSignatureDialog() {
+  const canvas = el('canvas', { class: 'sign-pad', width: 600, height: 220, 'aria-label': 'Espacio para dibujar la firma' });
+  const ctx = canvas.getContext('2d');
+  const pen = () => Object.assign(ctx, { lineWidth: 4, lineCap: 'round', lineJoin: 'round', strokeStyle: '#1a2a6c' });
+  pen();
+  let drawing = false;
+  let drawn = false;
+  const point = (event) => {
+    const rect = canvas.getBoundingClientRect();
+    return [(event.clientX - rect.left) * (canvas.width / rect.width), (event.clientY - rect.top) * (canvas.height / rect.height)];
+  };
+  canvas.addEventListener('pointerdown', (event) => {
+    event.preventDefault();
+    drawing = true;
+    canvas.setPointerCapture(event.pointerId);
+    ctx.beginPath();
+    ctx.moveTo(...point(event));
+  });
+  canvas.addEventListener('pointermove', (event) => {
+    if (!drawing) return;
+    ctx.lineTo(...point(event));
+    ctx.stroke();
+    drawn = true;
+  });
+  const stop = () => (drawing = false);
+  canvas.addEventListener('pointerup', stop);
+  canvas.addEventListener('pointercancel', stop);
+  const clear = el('button', { type: 'button', onclick: () => { ctx.clearRect(0, 0, canvas.width, canvas.height); pen(); drawn = false; } }, 'Borrar y empezar de nuevo');
+  openDialog('Dibujá tu firma', [el('p', {}, 'Firmá adentro del recuadro con el mouse, el trackpad o el dedo.'), canvas, clear], [
+    el('button', { class: 'primary', onclick: async (event) => {
+      const button = event.currentTarget;
+      if (button.disabled) return;
+      if (!drawn) return say('Primero dibujá tu firma en el recuadro.', true);
+      button.disabled = true;
+      try {
+        const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
+        const result = await api('/api/signatures/upload', { method: 'POST', headers: { 'X-Remove-Background': '0' }, body: blob });
+        state.signature = result.id;
+        $('dialog').close();
+        renderPanel(true);
+        say('Firma guardada. Hacé clic en la página donde va.');
+      } catch (error) {
+        say(error.message, true);
+      } finally {
+        button.disabled = false;
+      }
+    } }, 'Guardar firma'),
+  ]);
 }
 
 async function removeSignature(id) {
