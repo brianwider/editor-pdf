@@ -1490,19 +1490,28 @@ function downloadDialog() {
       const range = pages.value.trim();
       button.disabled = true;
       try {
+        // El permiso lo da el servidor (ver pro.js). En el navegador se arma el PDF
+        // primero, así un error del documento no gasta una descarga gratis.
+        const permit = async () => {
+          const answer = await Pro.permitDownload();
+          if (answer.ok) return true;
+          if (answer.reason === 'limit') { $('dialog').close(); proDialog('limit'); return false; }
+          throw new Error(answer.message);
+        };
         if (window.pywebview) {
+          if (!(await permit())) return;
           const result = await window.pywebview.api.save_pdf(range, password.value);
           if (result.error) throw new Error(result.error);
           if (!result.saved) return;
         } else {
           const res = await postJson('/api/download', { pages: range, password: password.value });
           const blob = await res.blob();
+          if (!(await permit())) return;
           const link = el('a', { href: URL.createObjectURL(blob), download: decodeURIComponent(res.headers.get('X-Filename')) });
           link.click();
           // Algunos navegadores cortan la descarga si el enlace se libera enseguida.
           setTimeout(() => URL.revokeObjectURL(link.href), 60000);
         }
-        Pro.countDownload();
         $('dialog').close();
         // Si bajó solo algunas páginas, el resto de los cambios sigue sin descargar
         // y al cerrar la pestaña se sigue avisando.

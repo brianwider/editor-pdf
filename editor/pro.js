@@ -9,6 +9,13 @@
 //   API pública de Polar, que no necesita token.
 // Polar contesta 200 solo si la clave está vigente: una suscripción cancelada o
 // vencida revoca la clave y Polar contesta 404, y entonces se borra.
+//
+// Cada descarga además le pide permiso al servidor de Lumo (/cupo, en el Worker
+// de lumo.briloapps.com). El servidor lleva la cuenta de las 3 gratis por equipo
+// y por conexión, y revisa la clave Pro contra Polar. Así borrar el navegador,
+// abrir una ventana privada u otro navegador, o editar localStorage no saltea el
+// límite. Sin conexión solo descarga quien tiene Pro y un permiso firmado por el
+// servidor en los últimos 14 días (se verifica con la clave pública de abajo).
 window.Pro = (() => {
   const CONFIG = {
     organizationId: window.VENTAS?.organizationId || '', // viene de ../ventas.js
@@ -17,6 +24,8 @@ window.Pro = (() => {
     api: 'https://api.polar.sh/v1/customer-portal/license-keys',
     freePerDay: 3,
     pricesUrl: '../#precios',
+    server: 'https://lumo.briloapps.com/cupo',
+    serverKey: { kty: 'EC', crv: 'P-256', x: 'JkCJtrQx9hvVukln487fT1y4jSObGqM-MrWcn9OEcp4', y: 'IPEdQ8x8MjOtm7QlEnQs2rWcccXZtbrexsP_BJRUrcw' },
     recheckAfterDays: 1,   // vuelve a validar en segundo plano una vez por día
     offlineGraceDays: 14,  // si Polar no responde, la licencia sigue andando 14 días
   };
@@ -102,6 +111,7 @@ window.Pro = (() => {
     const result = await validate({ key, activationId });
     if (result === null) throw new Error('Polar no respondió. Probá de nuevo en un rato.');
     if (!result) throw new Error('No encontramos esa clave, o la suscripción ya no está activa.');
+    await refresh(); // trae el permiso firmado del servidor
     return true;
   }
 
@@ -120,6 +130,72 @@ window.Pro = (() => {
     return age < CONFIG.offlineGraceDays * DAY;
   }
 
+  // Identificador al azar de este navegador, para el contador del servidor.
+  function deviceId() {
+    let id = read('pro.equipo', null);
+    if (typeof id !== 'string' || !/^[0-9a-f-]{20,40}$/i.test(id)) {
+      id = crypto.randomUUID ? crypto.randomUUID() : [...crypto.getRandomValues(new Uint8Array(16))].map((b) => b.toString(16).padStart(2, '0')).join('');
+      write('pro.equipo', id);
+    }
+    return id;
+  }
+
+  const b64u = (s) => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/') + '='.repeat((4 - (s.length % 4)) % 4)), (c) => c.charCodeAt(0));
+  async function sha(text) {
+    const b = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)));
+    return [...b].map((x) => x.toString(16).padStart(2, '0')).join('');
+  }
+  // ¿Hay un permiso Pro firmado por el servidor, vigente y de esta clave?
+  async function tokenOk(key) {
+    try {
+      const token = read('pro.token', '');
+      const [body, sig] = String(token).split('.');
+      if (!body || !sig) return false;
+      const pub = await crypto.subtle.importKey('jwk', CONFIG.serverKey, { name: 'ECDSA', namedCurve: 'P-256' }, false, ['verify']);
+      if (!(await crypto.subtle.verify({ name: 'ECDSA', hash: 'SHA-256' }, pub, b64u(sig), new TextEncoder().encode(body)))) return false;
+      const data = JSON.parse(new TextDecoder().decode(b64u(body)));
+      return data.exp > Date.now() && data.k === (await sha(key)).slice(0, 32);
+    } catch {
+      return false;
+    }
+  }
+
+  async function ask(spend) {
+    const license = read('pro.license', null);
+    const res = await fetch(CONFIG.server, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ device: deviceId(), key: license?.key || '', activation: license?.activationId || '', gastar: spend }),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (res.ok) {
+      if (data.pro) write('pro.token', data.token);
+      else {
+        if (data.claveInvalida) { localStorage.removeItem('pro.license'); localStorage.removeItem('pro.token'); }
+        write('pro.downloads', { day: today(), n: Math.max(0, CONFIG.freePerDay - (data.quedan ?? 0)) });
+      }
+    }
+    return { ok: res.ok, data };
+  }
+
+  // Pide permiso para una descarga y la descuenta. Devuelve { ok: true },
+  // { ok: false, reason: 'limit' } o { ok: false, reason: 'error', message }.
+  async function permitDownload() {
+    if (!enabled) return { ok: true };
+    let res = null;
+    try { res = await ask(true); } catch { /* sin conexión */ }
+    if (res?.ok) return res.data.pro || res.data.permitido ? { ok: true } : { ok: false, reason: 'limit' };
+    const license = read('pro.license', null);
+    if (license && await tokenOk(license.key)) return { ok: true }; // Pro sin conexión
+    return { ok: false, reason: 'error', message: res?.data?.error || 'No pudimos revisar tus descargas gratis. Fijate tu conexión y probá de nuevo.' };
+  }
+
+  // Trae del servidor cuántas quedan hoy y el permiso Pro, sin gastar nada.
+  async function refresh() {
+    if (!enabled) return;
+    try { await ask(false); } catch { /* sin conexión: queda lo último que se supo */ }
+  }
+
   function usedToday() {
     const count = read('pro.downloads', {});
     return count.day === today() ? count.n : 0;
@@ -128,6 +204,7 @@ window.Pro = (() => {
   // Mientras las ventas no estén abiertas (ver ../ventas.js), no hay forma de
   // comprar Pro, así que la versión gratis no tiene límite.
   const enabled = Boolean(window.VENTAS?.abiertas && CONFIG.organizationId);
+  if (enabled) setTimeout(refresh, 1000);
 
   return {
     CONFIG,
@@ -136,8 +213,10 @@ window.Pro = (() => {
     activate,
     validate,
     remainingToday: () => Math.max(0, CONFIG.freePerDay - usedToday()),
+    // Aviso rápido antes de abrir el diálogo; el que decide es permitDownload().
     canDownload: () => !enabled || isPro() || usedToday() < CONFIG.freePerDay,
-    countDownload: () => { if (enabled && !isPro()) write('pro.downloads', { day: today(), n: usedToday() + 1 }); },
-    forget: () => localStorage.removeItem('pro.license'),
+    permitDownload,
+    refresh,
+    forget: () => { localStorage.removeItem('pro.license'); localStorage.removeItem('pro.token'); },
   };
 })();
