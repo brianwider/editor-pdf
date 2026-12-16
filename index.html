@@ -316,7 +316,7 @@
       <div class="center">
         <p class="eyebrow">Precios</p>
         <h2>Empezá gratis. Pasate a Pro cuando lo necesites.</h2>
-        <p class="sub">Todas las herramientas están en la versión gratis. Pro es para quien descarga PDF todos los días.</p>
+        <p class="sub">Todas las herramientas están en la versión gratis. La diferencia está en las descargas: gratis bajás hasta 3 PDF por día y con Pro, todos los que quieras.</p>
       </div>
       <div class="plans">
         <div class="plan">
@@ -326,7 +326,7 @@
           <p class="alt">Para siempre</p>
           <ul>
             <li><svg width="18" height="18"><use href="#check"/></svg>Todas las herramientas</li>
-            <li><svg width="18" height="18"><use href="#check"/></svg><span data-gratis>Descargas sin límite por ahora</span></li>
+            <li><svg width="18" height="18"><use href="#check"/></svg><span data-gratis>Hasta 3 descargas por día</span></li>
             <li><svg width="18" height="18"><use href="#check"/></svg>Sin registrarte</li>
           </ul>
           <a class="btn" href="editor/">Abrir el editor</a>
@@ -344,8 +344,8 @@
             <li><svg width="18" height="18"><use href="#check"/></svg>Hasta 3 equipos con la misma clave</li>
             <li><svg width="18" height="18"><use href="#check"/></svg>Cancelás cuando quieras</li>
           </ul>
-          <a class="btn primary" href="#precios" aria-disabled="true" data-checkout="anual">Muy pronto</a>
-          <p class="monthly">¿Preferís pagar por mes? <a href="#precios" aria-disabled="true" data-checkout="mensual" data-keep-text>5 USD por mes</a></p>
+          <a class="btn primary" href="https://buy.polar.sh/polar_cl_NUsJcXFYFhOysPzxZwmniYyK24gCGer06L5pc2WZl5W" data-checkout="anual">Comprar</a>
+          <p class="monthly">¿Preferís pagar por mes? <a href="https://buy.polar.sh/polar_cl_BXoIU2qmZsvQd2AplKwf4K4abmZbPB09AsEIg46uMyk" data-checkout="mensual" data-keep-text>5 USD por mes</a></p>
         </div>
 
         <div class="plan">
@@ -358,7 +358,7 @@
             <li><svg width="18" height="18"><use href="#check"/></svg>Actualizaciones incluidas</li>
             <li><svg width="18" height="18"><use href="#check"/></svg>Hasta 3 equipos con la misma clave</li>
           </ul>
-          <a class="btn" href="#precios" aria-disabled="true" data-checkout="vida">Muy pronto</a>
+          <a class="btn" href="https://buy.polar.sh/polar_cl_50l99WOCEsZVThiSDmqSROni5tP8EV9ruwZ5a0jlwuH" data-checkout="vida">Comprar</a>
         </div>
       </div>
       <div class="secure">
@@ -366,7 +366,7 @@
         <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>Tarjeta de crédito o débito</span>
         <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v12H5.2L4 17.2z"/><path d="m8 10 2.5 2.5L16 7"/></svg>La clave te llega por mail</span>
       </div>
-      <p class="note" data-nota>Precios en dólares, impuestos incluidos donde corresponda. Pro llega muy pronto. Mientras tanto, la versión gratis no tiene límite de descargas. El cobro lo va a procesar Polar, y después de pagar te llega por mail una clave para activar Pro.</p>
+      <p class="note" data-nota>Precios en dólares, impuestos incluidos donde corresponda. El cobro lo procesa Polar. Después de pagar te llega por mail una clave: la pegás en el editor, en el menú, y listo.</p>
     </div>
   </section>
 
@@ -379,10 +379,12 @@
       </div>
       <div class="faq">
         <details><summary>¿Mi archivo se sube a algún lado?</summary><p>No. El editor corre dentro de tu navegador y tu PDF nunca sale de tu equipo. Lo único que se conecta a internet es la descarga del editor la primera vez que lo abrís y, si tenés Pro, la verificación de tu clave con Polar. Ninguna de las dos incluye tu PDF.</p></details>
+        <details><summary>¿Qué diferencia hay entre gratis y Pro?</summary><p>Las herramientas son las mismas. Con la versión gratis descargás hasta 3 PDF por día, y al otro día se renueva. Con Pro descargás todos los que quieras, en hasta 3 equipos con la misma clave.</p></details>
         <details><summary>¿Necesito crear una cuenta?</summary><p>Para la versión gratis, no. Si comprás Pro, tu compra queda en tu cuenta de Polar, desde donde ves tu clave, cambiás de plan o cancelás.</p></details>
         <details><summary>¿Cómo activo Pro después de pagar?</summary><p>Te llega por mail una clave. La pegás en el editor, desde el menú, y queda activado en ese equipo.</p></details>
         <details><summary>¿En cuántas computadoras puedo usar Pro?</summary><p>Hasta 3. Si cambiás de equipo, liberás uno desde tu cuenta de Polar.</p></details>
         <details><summary>¿Puedo cancelar?</summary><p>Sí, cuando quieras, desde tu cuenta. Seguís con Pro hasta el final del período que pagaste.</p></details>
+        <details><summary>¿Cómo recibo las actualizaciones?</summary><p>No tenés que hacer nada. Lumo funciona en el navegador, así que cada mejora te llega sola la próxima vez que abrís el editor, tengas Pro o no. Si tenés Pro, tu clave sigue andando con todas las versiones nuevas.</p></details>
         <details><summary>¿Es de código abierto?</summary><p>Sí. El código está publicado bajo la licencia AGPL-3.0 en <a href="https://github.com/brianwider/editor-pdf">GitHub</a>.</p></details>
       </div>
     </div>
@@ -426,15 +428,23 @@
   const barra = document.getElementById('barra');
   addEventListener('scroll', () => barra.classList.toggle('scrolled', scrollY > 8), { passive: true });
 
-  // Cuando las ventas están abiertas, los botones llevan al pago de Polar.
-  if (window.VENTAS && VENTAS.abiertas) {
+  // Los botones ya llevan al pago de Polar en el HTML (así se ve bien aunque no
+  // cargue JavaScript, y en buscadores). Toman los links de ventas.js por si
+  // cambian, y si las ventas se cierran ("abiertas" en false) vuelven a "Muy pronto".
+  if (window.VENTAS) {
     document.querySelectorAll('[data-checkout]').forEach((a) => {
-      a.href = VENTAS.checkout[a.dataset.checkout];
-      a.removeAttribute('aria-disabled');
-      if (!a.hasAttribute('data-keep-text')) a.textContent = 'Comprar';
+      if (VENTAS.abiertas) {
+        a.href = VENTAS.checkout[a.dataset.checkout] || a.href;
+      } else {
+        a.href = '#precios';
+        a.setAttribute('aria-disabled', 'true');
+        if (!a.hasAttribute('data-keep-text')) a.textContent = 'Muy pronto';
+      }
     });
-    document.querySelector('[data-gratis]').textContent = '3 descargas por día';
-    document.querySelector('[data-nota]').textContent = 'Precios en dólares, impuestos incluidos donde corresponda. El cobro lo procesa Polar. Después de pagar te llega por mail una clave: la pegás en el editor, en el menú, y listo.';
+    if (!VENTAS.abiertas) {
+      document.querySelector('[data-gratis]').textContent = 'Descargas sin límite por ahora';
+      document.querySelector('[data-nota]').textContent = 'Precios en dólares. Pro llega muy pronto. Mientras tanto, la versión gratis no tiene límite de descargas.';
+    }
   }
 </script>
 </body>
