@@ -311,6 +311,17 @@
     index.en.set(es, en);
     index.pt.set(es, pt);
   }
+  // Texto ya traducido que el código guardó y volvió a poner (por ejemplo boot.js
+  // guarda el aviso de la portada): se lo lleva de vuelta al español antes de traducir.
+  const back = new Map();
+  for (const [es, en, pt] of WORDS) {
+    for (const out of [en, pt]) if (out !== es && !index.en.has(out)) back.set(out, es);
+  }
+  function toSpanish(text) {
+    const core = text.trim();
+    const es = back.get(core);
+    return es === undefined ? text : text.replace(core, es);
+  }
 
   function pick() {
     try {
@@ -367,7 +378,7 @@
     if (isUserText(node)) return;
     const now = node.data;
     const seen = texts.get(node);
-    const source = seen && now === seen.out ? seen.src : now;
+    const source = seen && now === seen.out ? seen.src : toSpanish(now);
     const out = tr(source);
     texts.set(node, { src: source, out });
     if (out !== now) node.data = out;
@@ -380,7 +391,7 @@
       if (!element.hasAttribute(name)) continue;
       const now = element.getAttribute(name);
       const before = seen && seen[name];
-      const source = before && now === before.out ? before.src : now;
+      const source = before && now === before.out ? before.src : toSpanish(now);
       const out = tr(source);
       if (!seen) attrs.set(element, (seen = {}));
       seen[name] = { src: source, out };
