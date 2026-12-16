@@ -31,7 +31,8 @@ window.Pro = (() => {
   async function post(url, body) {
     const res = await fetch(url, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      // Versión fija de la API de Polar: sin este header, el 11/01/2027 pasa sola a 2027-01.
+      headers: { 'Content-Type': 'application/json', ...(url.startsWith(CONFIG.api) ? { 'Polar-Version': '2026-10' } : {}) },
       body: JSON.stringify(body),
     });
     const data = await res.json().catch(() => ({}));
