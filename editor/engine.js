@@ -5,7 +5,19 @@ let pyodide;
 let handle;
 let started;
 const SAVED = /^\/api\/(signatures\/(upload|delete)|fonts\/upload)/;
-const persist = () => new Promise((resolve) => pyodide.FS.syncfs(false, resolve));
+// Pedidos que listan o cambian /data (firmas y fuentes guardadas).
+const USES_DATA = /^\/api\/(signatures(\/(upload|delete))?|fonts\/upload)(\?|$)/;
+// Los syncfs van en fila: uno que trae (true) no puede correr mientras otro guarda (false),
+// porque borraría de memoria lo recién escrito que todavía no llegó a IndexedDB.
+let fsQueue = Promise.resolve();
+const syncfs = (populate) => (fsQueue = fsQueue.then(() => new Promise((resolve) => pyodide.FS.syncfs(populate, resolve))));
+const persist = () => syncfs(false);
+// Con dos pestañas abiertas, cada una tiene su copia de /data en memoria y syncfs(false) deja
+// IndexedDB igual a esa copia: una pestaña vieja borraba la firma que acababa de guardar la otra.
+// Antes de leer o cambiar /data se trae lo último de IndexedDB (lo de esta pestaña ya está guardado,
+// porque cada cambio se persiste al momento).
+let pulling = null; // un solo syncfs a la vez: la lista de firmas pide varias cosas juntas
+const pull = () => (pulling ??= syncfs(true).finally(() => { pulling = null; }));
 
 async function start() {
   pyodide = await loadPyodide();
@@ -35,6 +47,7 @@ self.addEventListener('message', async ({ data: { id, request } }) => {
   let response;
   try {
     await started;
+    if (USES_DATA.test(request.url)) await pull();
     const result = handle(request.method, request.url, JSON.stringify(request.headers), new Uint8Array(request.body));
     const [status, content, contentType, extra] = result.toJs();
     result.destroy();

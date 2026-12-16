@@ -90,6 +90,8 @@ window.Pro = (() => {
     } catch {
       throw new Error(offline);
     }
+    // Polar caído o demasiados pedidos: no seguir sin activación (así no se saltea el límite de equipos).
+    if (act.status === 429 || act.status >= 500) throw new Error('Polar no respondió. Probá de nuevo en un rato.');
     let activationId = null;
     if (act.ok) activationId = act.data.id;
     else if (act.status === 403 && /limit/i.test(String(act.data.detail || ''))) {
