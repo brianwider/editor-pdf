@@ -132,6 +132,7 @@ async function openFile(file, password = '') {
     buildPages(data.pages);
     showSaved();
     renderPanel(true);
+    Pro.metric('pdf_abierto');
     if (data.wasEncrypted) say('El PDF se abrió sin contraseña. Podés ponerle una al descargarlo.');
     else noticeScanned();
   } catch (error) {
@@ -794,6 +795,7 @@ async function createText(page, point) {
 const SHAPES = ['rect', 'ellipse', 'line'];
 
 function setTool(tool) {
+  if (tool !== 'select') Pro.metric('herramienta_' + tool, { once: true });
   commitEdit();
   closeEdit();
   if (tool === 'image') {
@@ -1442,9 +1444,10 @@ function proDialog(reason) {
   const intro = reason === 'limit'
     ? `Ya descargaste ${Pro.CONFIG.freePerDay} PDF hoy, que es el máximo de la versión gratis. Mañana se renueva, o podés pasarte a Pro y descargar sin límite.`
     : 'Con Pro descargás todos los PDF que quieras, en hasta 3 equipos.';
+  Pro.metric(reason === 'limit' ? 'limite_visto' : 'pro_visto');
   openDialog('Brilo Lumo Pro', [
     el('p', {}, intro),
-    el('p', {}, el('a', { href: Pro.CONFIG.pricesUrl, target: '_blank', rel: 'noopener' }, 'Ver planes y precios')),
+    el('p', {}, el('a', { href: Pro.CONFIG.pricesUrl, target: '_blank', rel: 'noopener', onclick: () => Pro.metric('planes_click') }, 'Ver planes y precios')),
     field('¿Ya tenés una clave?', key),
   ], [
     el('button', { class: 'primary', onclick: async (event) => {
@@ -1455,9 +1458,11 @@ function proDialog(reason) {
       button.textContent = 'Revisando…';
       try {
         await Pro.activate(key.value);
+        Pro.metric('clave_ok');
         $('dialog').close();
         say('Listo, ya tenés Pro en este equipo.');
       } catch (error) {
+        Pro.metric('clave_mal');
         say(error.message, true);
       } finally {
         button.disabled = false;
@@ -1513,6 +1518,7 @@ function downloadDialog() {
           setTimeout(() => URL.revokeObjectURL(link.href), 60000);
         }
         $('dialog').close();
+        Pro.metric(Pro.isPro() ? 'descarga_pro' : 'descarga_gratis');
         // Si bajó solo algunas páginas, el resto de los cambios sigue sin descargar
         // y al cerrar la pestaña se sigue avisando.
         if (!range) {
@@ -1521,6 +1527,7 @@ function downloadDialog() {
         }
         say(window.pywebview ? 'PDF guardado.' : 'PDF descargado.');
       } catch (error) {
+        Pro.metric('descarga_error');
         say(error.message, true);
       } finally {
         button.disabled = false;
@@ -1755,3 +1762,5 @@ addEventListener('beforeunload', (event) => {
     sign.classList.add('draw');
   })();
 })();
+
+Pro.metric('editor_abierto');

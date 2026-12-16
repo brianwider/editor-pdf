@@ -16,6 +16,13 @@
 // abrir una ventana privada u otro navegador, o editar localStorage no saltea el
 // límite. Sin conexión solo descarga quien tiene Pro y un permiso firmado por el
 // servidor en los últimos 14 días (se verifica con la clave pública de abajo).
+//
+// Métricas (Pro.metric): cuentan qué se usa (abrir el editor, herramientas,
+// descargas, clics en comprar) para entender cómo se usa Lumo y ver si alguien
+// saltea el límite. Van al mismo servidor (/evento) solo como nombres de una
+// lista fija, junto al número de equipo y una "huella" mezclada del navegador
+// (idioma, zona horaria, tamaño de pantalla). Nunca el PDF, su nombre ni su
+// contenido: eso no sale nunca del navegador.
 window.Pro = (() => {
   const CONFIG = {
     organizationId: window.VENTAS?.organizationId || '', // viene de ../ventas.js
@@ -25,6 +32,7 @@ window.Pro = (() => {
     freePerDay: 3,
     pricesUrl: '../#precios',
     server: 'https://lumo.briloapps.com/cupo',
+    events: 'https://lumo.briloapps.com/evento',
     serverKey: { kty: 'EC', crv: 'P-256', x: 'JkCJtrQx9hvVukln487fT1y4jSObGqM-MrWcn9OEcp4', y: 'IPEdQ8x8MjOtm7QlEnQs2rWcccXZtbrexsP_BJRUrcw' },
     recheckAfterDays: 1,   // vuelve a validar en segundo plano una vez por día
     offlineGraceDays: 14,  // si Polar no responde, la licencia sigue andando 14 días
@@ -160,12 +168,56 @@ window.Pro = (() => {
     }
   }
 
+  // Huella del navegador: solo para las métricas, nunca para negar una descarga
+  // (dos iPhone iguales dan la misma). Se manda ya mezclada y el servidor la
+  // vuelve a mezclar con su sal.
+  let huellaMemo = null;
+  async function huella() {
+    if (huellaMemo) return huellaMemo;
+    try {
+      const n = navigator, sc = screen;
+      const partes = [n.userAgent, n.language, (n.languages || []).join(','), Intl.DateTimeFormat().resolvedOptions().timeZone,
+        sc.width + 'x' + sc.height + 'x' + sc.colorDepth, window.devicePixelRatio, n.hardwareConcurrency, n.maxTouchPoints, n.platform];
+      huellaMemo = (await sha(partes.join('|'))).slice(0, 32);
+    } catch { huellaMemo = ''; }
+    return huellaMemo;
+  }
+
+  // Métricas: se juntan y salen de a varias, también al cerrar la pestaña.
+  const cola = [];
+  const unaVez = new Set();
+  let envio = null;
+  function metric(nombre, { once = false } = {}) {
+    if (!enabled || !nombre) return;
+    if (once) { if (unaVez.has(nombre)) return; unaVez.add(nombre); }
+    cola.push(nombre);
+    if (!envio) envio = setTimeout(flush, 4000);
+  }
+  async function flush() {
+    envio = null;
+    if (!cola.length) return;
+    const e = cola.splice(0, 30);
+    const body = JSON.stringify({ d: deviceId(), h: await huella(), e });
+    try {
+      if (!(navigator.sendBeacon && navigator.sendBeacon(CONFIG.events, new Blob([body], { type: 'text/plain' }))))
+        fetch(CONFIG.events, { method: 'POST', body, keepalive: true, headers: { 'Content-Type': 'text/plain' } }).catch(() => {});
+    } catch { /* las métricas nunca frenan nada */ }
+    if (cola.length) envio = setTimeout(flush, 1000);
+  }
+  addEventListener('pagehide', () => { if (cola.length) flushSync(); });
+  addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && cola.length) flushSync(); });
+  function flushSync() {
+    clearTimeout(envio); envio = null;
+    const e = cola.splice(0, 30);
+    try { navigator.sendBeacon?.(CONFIG.events, new Blob([JSON.stringify({ d: deviceId(), h: huellaMemo || '', e })], { type: 'text/plain' })); } catch { /* nada */ }
+  }
+
   async function ask(spend) {
     const license = read('pro.license', null);
     const res = await fetch(CONFIG.server, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ device: deviceId(), key: license?.key || '', activation: license?.activationId || '', gastar: spend }),
+      body: JSON.stringify({ device: deviceId(), huella: await huella(), key: license?.key || '', activation: license?.activationId || '', gastar: spend }),
     });
     const data = await res.json().catch(() => ({}));
     if (res.ok) {
@@ -204,7 +256,7 @@ window.Pro = (() => {
   // Mientras las ventas no estén abiertas (ver ../ventas.js), no hay forma de
   // comprar Pro, así que la versión gratis no tiene límite.
   const enabled = Boolean(window.VENTAS?.abiertas && CONFIG.organizationId);
-  if (enabled) setTimeout(refresh, 1000);
+  if (enabled) { setTimeout(refresh, 1000); huella(); }
 
   return {
     CONFIG,
@@ -217,6 +269,7 @@ window.Pro = (() => {
     canDownload: () => !enabled || isPro() || usedToday() < CONFIG.freePerDay,
     permitDownload,
     refresh,
+    metric,
     forget: () => { localStorage.removeItem('pro.license'); localStorage.removeItem('pro.token'); },
   };
 })();
