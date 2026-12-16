@@ -11,7 +11,8 @@
 <p>Abriendo Brilo Lumo en su dirección nueva…</p>
 <script>
 // Recibe lo que el navegador tenía guardado en la dirección vieja
-// (brianwider.github.io/editor-pdf) y lo guarda acá, sin pisar nada que ya exista.
+// (brianwider.github.io/editor-pdf): clave Pro, contador de descargas, firmas y
+// fuentes cargadas. Lo guarda acá sin pisar nada que ya exista.
 (() => {
   const params = new URLSearchParams(location.search);
   let to = params.get('a') || '/';
@@ -46,10 +47,12 @@
       const store = tx.objectStore('FILE_DATA');
       const check = store.getAllKeys();
       check.onsuccess = () => {
-        const has = check.result.some((k) => String(k).startsWith('/data/signatures/'));
-        if (has) return; // ya hay firmas acá: no se tocan
+        // Por carpeta: si acá ya se usaron firmas (o fuentes), aunque después se hayan borrado todas, no se tocan.
+        const dirOf = (k) => ['/data/signatures', '/data/fonts'].find((d) => k === d || k.startsWith(d + '/'));
+        const used = new Set(check.result.map((k) => dirOf(String(k))).filter(Boolean));
         for (const f of files) {
-          if (typeof f.k !== 'string' || !(f.k === '/data/signatures' || f.k.startsWith('/data/signatures/'))) continue;
+          const dir = typeof f.k === 'string' && dirOf(f.k);
+          if (!dir || used.has(dir) || f.k.includes('/../')) continue;
           const entry = { timestamp: new Date(f.t || Date.now()), mode: f.m };
           if (f.c) entry.contents = fromB64url(f.c);
           store.put(entry, f.k);
