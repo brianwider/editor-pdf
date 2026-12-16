@@ -1,0 +1,7 @@
+# Brilo Lumo · lumo.briloapps.com
+# Cloudflare le agrega adelante sus "content signals"; esto es lo nuestro.
+User-agent: *
+Allow: /
+Disallow: /mudanza/
+
+Sitemap: https://lumo.briloapps.com/sitemap.xml
