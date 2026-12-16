@@ -1551,7 +1551,7 @@ function toolsDialog() {
       item('numbers', 'Numerar páginas', numbersDialog),
       item('stamp', 'Agregar marca de agua', watermarkDialog),
       item('info', 'Título, autor y otros datos', metadataDialog)),
-    el('h3', {}, !Pro.enabled ? 'Código abierto' : Pro.isPro() ? 'Tenés Pro' : `Versión gratis: te quedan ${Pro.remainingToday()} descargas hoy`),
+    el('h3', {}, !Pro.enabled ? 'Código abierto' : Pro.isPro() ? 'Tenés Pro' : (Pro.remainingToday() === 1 ? 'Versión gratis: te queda 1 descarga hoy' : `Versión gratis: te quedan ${Pro.remainingToday()} descargas hoy`)),
     el('div', { class: 'menu' },
       ...(!Pro.enabled || Pro.isPro() ? [] : [item('download', 'Pasarme a Pro', proDialog)]),
       item('info', 'Código fuente (licencia AGPL)', () => window.open('https://github.com/brianwider/editor-pdf', '_blank'))),

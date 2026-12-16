@@ -10,6 +10,5 @@ window.VENTAS = {
   checkout: {
     mensual: 'https://buy.polar.sh/polar_cl_BXoIU2qmZsvQd2AplKwf4K4abmZbPB09AsEIg46uMyk',
     anual: 'https://buy.polar.sh/polar_cl_NUsJcXFYFhOysPzxZwmniYyK24gCGer06L5pc2WZl5W',
-    vida: 'https://buy.polar.sh/polar_cl_50l99WOCEsZVThiSDmqSROni5tP8EV9ruwZ5a0jlwuH',
   },
 };
