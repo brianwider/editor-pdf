@@ -41,7 +41,7 @@ export async function onRequestPost({ request, params, env }) {
   try {
     res = await fetch(`${POLAR}/${accion}`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json', 'Polar-Version': '2026-10' },
       body: JSON.stringify(payload),
     });
   } catch {
