@@ -834,6 +834,22 @@ function backgroundAt(page, x, y) {
   }
 }
 
+// Firefox anterior a la 136 no conoce 'plaintext-only' y tira error: ahí usa
+// edición común y pega el texto sin formato.
+function plainEditable(node) {
+  try {
+    node.contentEditable = 'plaintext-only';
+    if (node.contentEditable === 'plaintext-only') return;
+  } catch {}
+  node.contentEditable = 'true';
+  node.addEventListener('paste', (event) => {
+    event.preventDefault();
+    event.stopPropagation();
+    const text = (event.clipboardData || window.clipboardData)?.getData('text/plain') || '';
+    document.execCommand('insertText', false, text);
+  });
+}
+
 function startEdit(page, element, obj) {
   const z = state.zoom;
   const item = obj || element;
@@ -844,7 +860,8 @@ function startEdit(page, element, obj) {
   const italic = obj ? obj.italic : /italic|oblique/i.test(fontName) || flags & 2;
   const multi = obj ? obj.wrap : element.multi;
   const lead = (item.lineHeight || 1.2) * item.size;
-  const node = el('div', { class: 'editing', contentEditable: 'plaintext-only', spellcheck: false, 'aria-label': 'Texto' });
+  const node = el('div', { class: 'editing', spellcheck: false, 'aria-label': 'Texto' });
+  plainEditable(node);
   node.textContent = item.text;
   Object.assign(node.style, cssFont(fontName, flags, bold, italic), {
     left: box.x * z + 'px', top: box.y * z + 'px', minWidth: Math.max(box.w, 8) * z + 'px', fontSize: item.size * z + 'px',

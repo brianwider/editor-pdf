@@ -8,7 +8,6 @@
   "start_url": "/editor/",
   "scope": "/",
   "display": "standalone",
-  "display_override": ["window-controls-overlay", "standalone"],
   "orientation": "any",
   "background_color": "#f7f8fc",
   "theme_color": "#2b4fe0",
