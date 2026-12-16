@@ -13,6 +13,10 @@ import editor
 from editor import EditError, FontBook, clone, draw_object, object_box, object_from_element, page_elements, public_element, remove_element, resolve_variant
 
 HISTORY_LIMIT = 60
+# Cada cambio que toca el PDF base guarda una copia entera para poder deshacer. Con un PDF de 50 MB,
+# 25 textos editados juntaban 1,6 GB y el navegador se quedaba sin memoria: se guardan los pasos
+# que entren en este tope (siempre al menos el último, para poder deshacerlo).
+HISTORY_BYTES = 400 * 1024 * 1024
 SIGNATURES = os.path.join(editor.DATA_DIR, 'signatures')
 TEXT_PROPS = {'text', 'x', 'y', 'width', 'wrap', 'size', 'color', 'opacity', 'underline', 'strike', 'align', 'spacing', 'lineHeight', 'rotation', 'bg'}
 SHAPE_PROPS = {'x', 'y', 'w', 'h', 'color', 'fill', 'strokeWidth', 'opacity'}
@@ -31,6 +35,7 @@ class Session:
     self.history = [self.snapshot(False)]
     self.index = 0
     self.version = 0
+    self.trimmed = False  # se descartaron pasos viejos: el primero que queda ya no es el PDF original
 
   def snapshot(self, noop):
     return {'base': self.base, 'objects': clone(self.objects), 'noop': noop}
@@ -46,7 +51,12 @@ class Session:
       self.history[self.index] = self.snapshot(noop)
     else:
       self.history.append(self.snapshot(noop))
-    self.history = self.history[-HISTORY_LIMIT:]
+    if len(self.history) > HISTORY_LIMIT:
+      self.history = self.history[-HISTORY_LIMIT:]
+      self.trimmed = True
+    while len(self.history) > 2 and sum({id(h['base']): len(h['base']) for h in self.history}.values()) > HISTORY_BYTES:
+      self.history.pop(0)
+      self.trimmed = True
     self.index = len(self.history) - 1
     self.version += 1
 
@@ -90,17 +100,17 @@ class Session:
   def state(self):
     can_undo = self.index > 0 and any(not s['noop'] for s in self.history[1:self.index + 1])
     can_redo = any(not s['noop'] for s in self.history[self.index + 1:])
-    return {'version': self.version, 'canUndo': can_undo, 'canRedo': can_redo, 'dirty': self.index > 0}
+    return {'version': self.version, 'canUndo': can_undo, 'canRedo': can_redo, 'dirty': self.index > 0 or self.trimmed}
 
   def run(self, action, req):
     """Aplica una accion entera o deja el documento exactamente como estaba."""
-    backup = (self.base, clone(self.objects), list(self.history), self.index, self.version)
+    backup = (self.base, clone(self.objects), list(self.history), self.index, self.version, self.trimmed)
     try:
       result = action(self, req)
       self.composed()
       return result
     except Exception as error:
-      self.base, self.objects, self.history, self.index, self.version = backup
+      self.base, self.objects, self.history, self.index, self.version, self.trimmed = backup
       if isinstance(error, EditError):
         raise
       print('Error interno:', repr(error), flush=True)
@@ -171,6 +181,8 @@ def parse_ranges(text, count):
     if not match:
       raise EditError('Escribí las páginas así: 1-3, 5')
     start, end = int(match.group(1)), int(match.group(2) or match.group(1))
+    if start > end and 1 <= end and start <= count:
+      raise EditError(f'Poné primero el número más chico: {end}-{start}')
     if not (1 <= start <= end <= count):
       raise EditError(f'Este PDF tiene páginas de la 1 a la {count}.')
     pages += list(range(start - 1, end))
@@ -589,7 +601,14 @@ def open_pdf(headers, data):
   encrypted = doc.needs_pass
   if encrypted and not doc.authenticate(password):
     return reply(401, {'error': 'Contraseña incorrecta.' if password else 'Este PDF tiene contraseña.'})
-  session = Session(doc.tobytes(encryption=fitz.PDF_ENCRYPT_NONE), name)
+  if doc.page_count == 0:
+    return reply(400, {'error': 'Ese PDF no tiene ninguna página.'})
+  try:
+    opened = Session(doc.tobytes(encryption=fitz.PDF_ENCRYPT_NONE), name)
+  except Exception as error:
+    print('Error interno:', repr(error), flush=True)
+    return reply(400, {'error': 'Ese PDF está dañado y no se pudo abrir. Probá abrirlo y guardarlo de nuevo con otro programa.'})
+  session = opened
   return reply(200, {'name': name, 'pages': session.pages(), 'wasEncrypted': encrypted, **session.state()})
 
 
