@@ -7,6 +7,8 @@ Si un texto de la lista ya no está en index.html (porque cambió), el script
 avisa y no escribe nada: hay que actualizar la traducción.
 Correr desde la raíz del repo:  python3 scripts/landing-idiomas.py
 """
+import html
+import json
 import re
 import sys
 from pathlib import Path
@@ -22,7 +24,8 @@ def tecnico(lang):
         ('<html lang="es">', f'<html lang="{html_lang}">'),
         ('<link rel="canonical" href="https://lumo.briloapps.com/">', f'<link rel="canonical" href="https://lumo.briloapps.com/{lang}/">'),
         ('<meta property="og:url" content="https://lumo.briloapps.com/">', f'<meta property="og:url" content="https://lumo.briloapps.com/{lang}/">'),
-        ('<meta property="og:locale" content="es_419">', f'<meta property="og:locale" content="{loc}">'),
+        ('<meta property="og:locale" content="es_419">\n<meta property="og:locale:alternate" content="en_US">\n<meta property="og:locale:alternate" content="pt_BR">',
+         f'<meta property="og:locale" content="{loc}">\n' + "".join(f'<meta property="og:locale:alternate" content="{o}">\n' for o in ("es_419", "en_US", "pt_BR") if o != loc).rstrip("\n")),
         ('"url": "https://lumo.briloapps.com/"', f'"url": "https://lumo.briloapps.com/{lang}/"'),
         ('"inLanguage": "es"', f'"inLanguage": "{html_lang}"'),
         ("url('editor/fonts/", "url('../editor/fonts/"),
@@ -35,12 +38,12 @@ def tecnico(lang):
 
 # [español, inglés, portugués]. Los más largos van primero.
 TEXTOS = [
-    ('<title>Brilo Lumo: cambiá cualquier PDF escribiendo encima</title>',
-     '<title>Brilo Lumo: edit any PDF by typing right on it</title>',
-     '<title>Brilo Lumo: mude qualquer PDF escrevendo por cima</title>'),
-    ('content="Editá el texto de cualquier PDF, firmalo y descargalo. En español, desde el navegador y sin subir tu archivo a ningún lado."',
-     'content="Edit the text of any PDF, sign it and download it. Right in your browser, without uploading your file anywhere."',
-     'content="Edite o texto de qualquer PDF, assine e baixe. Direto no navegador, sem enviar seu arquivo para lugar nenhum."'),
+    ('<title>Editar PDF online gratis, escribiendo encima | Brilo Lumo</title>',
+     '<title>Edit PDF online free, by typing right on it | Brilo Lumo</title>',
+     '<title>Editar PDF online grátis, escrevendo por cima | Brilo Lumo</title>'),
+    ('content="Editá el texto de cualquier PDF, firmalo y descargalo, desde el navegador y sin subir tu archivo a ningún lado. Gratis y sin cuenta."',
+     'content="Edit the text of any PDF, sign it and download it, right in your browser and without uploading your file anywhere. Free, no account needed."',
+     'content="Edite o texto de qualquer PDF, assine e baixe, direto no navegador e sem enviar seu arquivo para lugar nenhum. Grátis e sem conta."'),
     ('content="Brilo Lumo: un presupuesto con el total corregido escribiendo encima"',
      'content="Brilo Lumo: a quote with its total fixed by typing over it"',
      'content="Brilo Lumo: um orçamento com o total corrigido escrevendo por cima"'),
@@ -179,9 +182,9 @@ TEXTOS = [
     ('Si te queda alguna duda, escribinos desde Contacto, al pie de la página.',
      'If you still have a question, write to us through Contact, at the bottom of the page.',
      'Se ficar alguma dúvida, fale com a gente pelo Contato, no rodapé da página.'),
-    ('<summary>¿Mi archivo se sube a algún lado?</summary><p>No. El editor corre dentro de tu navegador y tu PDF nunca sale de tu equipo. Lo único que se conecta a internet es la descarga del editor la primera vez que lo abrís y, si tenés Pro, la verificación de tu clave con Polar. Ninguna de las dos incluye tu PDF.</p>',
-     "<summary>Does my file get uploaded anywhere?</summary><p>No. The editor runs inside your browser and your PDF never leaves your device. The only things that go online are loading the editor the first time you open it and, if you have Pro, checking your key with Polar. Neither one includes your PDF.</p>",
-     '<summary>Meu arquivo é enviado para algum lugar?</summary><p>Não. O editor roda dentro do seu navegador e seu PDF nunca sai do seu aparelho. A única coisa que se conecta à internet é o carregamento do editor na primeira vez que você abre e, se você tem o Pro, a verificação da sua chave com a Polar. Nenhuma das duas inclui seu PDF.</p>'),
+    ('<summary>¿Mi archivo se sube a algún lado?</summary><p>No. El editor corre dentro de tu navegador y tu PDF nunca sale de tu equipo. Lo que se conecta a internet es la descarga del editor la primera vez que lo abrís, un número al azar de tu equipo para contar las descargas gratis, contadores de uso sin datos tuyos y, si tenés Pro, la verificación de tu clave con Polar. Nada de eso incluye tu PDF.</p>',
+     "<summary>Does my file get uploaded anywhere?</summary><p>No. The editor runs inside your browser and your PDF never leaves your device. What goes online is the editor download the first time you open it, a random number for your device to count free downloads, usage counters with no personal data and, if you have Pro, the check of your key with Polar. None of it includes your PDF.</p>",
+     '<summary>Meu arquivo é enviado para algum lugar?</summary><p>Não. O editor roda dentro do seu navegador e seu PDF nunca sai do seu aparelho. O que se conecta à internet é o download do editor na primeira vez que você abre, um número aleatório do seu aparelho para contar os downloads grátis, contadores de uso sem dados seus e, se você tem o Pro, a verificação da sua chave com a Polar. Nada disso inclui seu PDF.</p>'),
     ('<summary>¿Qué diferencia hay entre gratis y Pro?</summary><p>Las herramientas son las mismas. Con la versión gratis descargás hasta 3 PDF por día, y al otro día se renueva. Con Pro descargás todos los que quieras, en hasta 3 equipos con la misma clave.</p>',
      "<summary>What's the difference between free and Pro?</summary><p>The tools are the same. With the free version you can download up to 3 PDFs a day, and it resets the next day. With Pro you download as many as you want, on up to 3 devices with the same key.</p>",
      '<summary>Qual é a diferença entre o grátis e o Pro?</summary><p>As ferramentas são as mesmas. Na versão grátis você baixa até 3 PDFs por dia, e no dia seguinte renova. No Pro você baixa quantos quiser, em até 3 aparelhos com a mesma chave.</p>'),
@@ -219,11 +222,20 @@ TEXTOS = [
      "textContent = 'Preços em dólares. O Pro chega em breve. Enquanto isso, a versão grátis não tem limite de downloads.';"),
 ]
 
-# Las páginas por búsqueda (editar-texto-pdf/, ...) están solo en español, así que
-# en/ y pt/ no las enlazan. La raíz en español elige el idioma sola; en/ y pt/ no.
+# La raíz en español elige el idioma sola; en/ y pt/ no (quien llega desde Google
+# en inglés o portugués se queda en su idioma).
 QUITAR = [
-    re.compile(r'\n  <div class="wrap" style="padding-bottom:0">\n    <nav aria-label="Herramientas" class="tools-foot">.*?</nav>\n  </div>', re.S),
     re.compile(r'\n<script data-auto-lang>.*?</script>', re.S),
+]
+
+# Pie con las páginas por búsqueda: cada idioma enlaza las suyas (scripts/generar-paginas.py).
+HERRAMIENTAS = [
+    ('<a href="editar-texto-pdf/">Editar texto de un PDF</a>', '<a href="edit-pdf-text/">Edit PDF text</a>', '<a href="editar-texto-pdf/">Editar texto de PDF</a>'),
+    ('<a href="buscar-y-reemplazar-pdf/">Buscar y reemplazar en PDF</a>', '<a href="find-and-replace-pdf/">Find and replace in a PDF</a>', '<a href="localizar-e-substituir-pdf/">Localizar e substituir em PDF</a>'),
+    ('<a href="firmar-pdf/">Firmar PDF</a>', '<a href="sign-pdf/">Sign a PDF</a>', '<a href="assinar-pdf/">Assinar PDF</a>'),
+    ('<a href="unir-y-ordenar-pdf/">Unir y ordenar PDF</a>', '<a href="merge-and-reorder-pdf/">Merge and reorder PDFs</a>', '<a href="juntar-e-organizar-pdf/">Juntar e organizar PDF</a>'),
+    ('<a href="editar-pdf-sin-subir/">Editar PDF sin subirlo</a>', '<a href="edit-pdf-without-uploading/">Edit a PDF without uploading it</a>', '<a href="editar-pdf-sem-enviar/">Editar PDF sem enviar</a>'),
+    ('aria-label="Herramientas" class="tools-foot"', 'aria-label="Tools" class="tools-foot"', 'aria-label="Ferramentas" class="tools-foot"'),
 ]
 
 
@@ -235,7 +247,7 @@ def generar(lang):
         page, n = regex.subn("", page)
         if n != 1:
             faltan.append(f"bloque a quitar: {regex.pattern[:60]}")
-    for es, *trad in TEXTOS:
+    for es, *trad in TEXTOS + HERRAMIENTAS:
         if es not in page:
             faltan.append(es[:90])
             continue
@@ -248,6 +260,20 @@ def generar(lang):
     return page, faltan
 
 
+def faq_ld(page):
+    """Arma el JSON-LD de preguntas frecuentes a partir de las preguntas de la página,
+    así siempre coincide con lo que se ve, en cada idioma."""
+    lang = re.search(r'<html lang="([^"]+)"', page).group(1)
+    bloque = re.search(r'<section id="preguntas">(.*?)</section>', page, re.S).group(1)
+    limpio = lambda t: html.unescape(re.sub(r"<[^>]+>", "", t)).strip()
+    preguntas = [{"@type": "Question", "name": limpio(q), "acceptedAnswer": {"@type": "Answer", "text": limpio(a)}}
+                 for q, a in re.findall(r"<summary>(.*?)</summary><p>(.*?)</p>", bloque, re.S)]
+    ld = {"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": lang, "mainEntity": preguntas}
+    tag = '<script type="application/ld+json" data-faq>' + json.dumps(ld, ensure_ascii=False) + "</script>"
+    page = re.sub(r'\n<script type="application/ld\+json" data-faq>.*?</script>', "", page, flags=re.S)
+    return page.replace("\n</head>", "\n" + tag + "\n</head>", 1)
+
+
 def main():
     salidas = {}
     for lang in ("en", "pt"):
@@ -256,12 +282,13 @@ def main():
             print(f"[{lang}] Estos textos no están en index.html (actualizá la traducción):")
             print("\n".join("  - " + f for f in faltan))
             sys.exit(1)
-        salidas[lang] = page
+        salidas[lang] = faq_ld(page)
     for lang, page in salidas.items():
         carpeta = ROOT / lang
         carpeta.mkdir(exist_ok=True)
         (carpeta / "index.html").write_text(page, encoding="utf-8")
-    print("en/index.html y pt/index.html listos")
+    (ROOT / "index.html").write_text(faq_ld(ES), encoding="utf-8")
+    print("en/index.html y pt/index.html listos (y preguntas en JSON-LD en los tres)")
 
 
 if __name__ == "__main__":

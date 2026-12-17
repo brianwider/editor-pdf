@@ -27,12 +27,35 @@
 <body>
 <main>
   <p class="code">ERROR 404</p>
-  <h1>No encontramos esa página</h1>
-  <p>Puede que el enlace esté mal escrito o que la página ya no exista. El editor sigue en su lugar.</p>
+  <h1 data-t="h1">No encontramos esa página</h1>
+  <p data-t="p">Puede que el enlace esté mal escrito o que la página ya no exista. El editor sigue en su lugar.</p>
   <nav>
-    <a class="primary" href="/editor/">Abrir el editor</a>
-    <a class="ghost" href="/">Ir al inicio</a>
+    <a class="primary" data-t="editor" href="/editor-pdf/editor/">Abrir el editor</a>
+    <a class="ghost" data-t="home" href="/editor-pdf/">Ir al inicio</a>
   </nav>
 </main>
+<script>
+  // Textos en el idioma de la persona y enlaces que andan en las dos direcciones.
+  (function () {
+    var T = {
+      en: { title: "We couldn't find that page · Brilo Lumo", h1: "We couldn't find that page", p: "The link may be mistyped or the page may no longer exist. The editor is still right where it was.", editor: 'Open the editor', home: 'Go to the home page' },
+      pt: { title: 'Não encontramos essa página · Brilo Lumo', h1: 'Não encontramos essa página', p: 'O link pode estar errado ou a página pode não existir mais. O editor continua no mesmo lugar.', editor: 'Abrir o editor', home: 'Ir para o início' }
+    };
+    var root = location.hostname === 'brianwider.github.io' ? '/editor-pdf/' : '/';
+    var lang = '';
+    try { lang = localStorage.getItem('lumo.lang') || ''; } catch (error) { /* nada */ }
+    if (!lang) lang = (/^\/(en|pt)\//.exec(location.pathname.replace(/^\/editor-pdf/, '')) || [])[1] || '';
+    if (!lang) lang = (navigator.languages || [navigator.language || '']).map(function (t) { return String(t).slice(0, 2).toLowerCase(); })
+      .filter(function (c) { return c === 'es' || T[c]; })[0] || 'es';
+    var t = T[lang];
+    var home = root + (t ? lang + '/' : '');
+    document.querySelector('[data-t="editor"]').href = root + 'editor/' + (t ? '?lang=' + lang : '');
+    document.querySelector('[data-t="home"]').href = home;
+    if (!t) return;
+    document.documentElement.lang = lang === 'pt' ? 'pt-BR' : lang;
+    document.title = t.title;
+    document.querySelectorAll('[data-t]').forEach(function (el) { el.textContent = t[el.dataset.t]; });
+  })();
+</script>
 </body>
 </html>

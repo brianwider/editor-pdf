@@ -5,19 +5,41 @@
 <script>if(location.hostname==='brianwider.github.io')document.write('<script src="/editor-pdf/mudanza.js"></'+'script>')</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Editar el texto de un PDF online gratis, sin cambiar la letra</title>
-<meta name="description" content="Cambiá cualquier texto de un PDF haciendo clic encima: se mantiene la letra, el tamaño y el lugar. Gratis, en español y sin subir tu archivo.">
+<meta name="description" content="Cambiá cualquier texto de un PDF haciendo clic encima: se mantiene la letra, el tamaño y el lugar. Gratis, en tu navegador y sin subir tu archivo.">
 <link rel="canonical" href="https://lumo.briloapps.com/editar-texto-pdf/">
+<link rel="alternate" hreflang="es" href="https://lumo.briloapps.com/editar-texto-pdf/">
+<link rel="alternate" hreflang="en" href="https://lumo.briloapps.com/en/edit-pdf-text/">
+<link rel="alternate" hreflang="pt" href="https://lumo.briloapps.com/pt/editar-texto-pdf/">
+<link rel="alternate" hreflang="x-default" href="https://lumo.briloapps.com/editar-texto-pdf/">
+<script>
+  (function () {
+    try {
+      if (location.hostname !== 'lumo.briloapps.com') return;
+      if (/bot|crawl|spider|slurp|lighthouse|preview/i.test(navigator.userAgent)) return;
+      var alt = {"es": "/editar-texto-pdf/", "en": "/en/edit-pdf-text/", "pt": "/pt/editar-texto-pdf/"};
+      var lang = localStorage.getItem('lumo.lang');
+      if (!lang && 'es' === 'es') lang = (navigator.languages || [navigator.language || ''])
+        .map(function (t) { return String(t).slice(0, 2).toLowerCase(); })
+        .filter(function (c) { return alt[c]; })[0] || 'en';
+      if (lang && lang !== 'es' && alt[lang]) location.replace(alt[lang] + location.hash);
+    } catch (error) { /* se queda en este idioma */ }
+  })();
+</script>
 <meta name="theme-color" content="#2b4fe0">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="Lumo">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_419">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="pt_BR">
 <meta property="og:site_name" content="Brilo Lumo">
 <meta property="og:url" content="https://lumo.briloapps.com/editar-texto-pdf/">
 <meta property="og:title" content="Editar el texto de un PDF online gratis, sin cambiar la letra">
-<meta property="og:description" content="Cambiá cualquier texto de un PDF haciendo clic encima: se mantiene la letra, el tamaño y el lugar. Gratis, en español y sin subir tu archivo.">
+<meta property="og:description" content="Cambiá cualquier texto de un PDF haciendo clic encima: se mantiene la letra, el tamaño y el lugar. Gratis, en tu navegador y sin subir tu archivo.">
 <meta property="og:image" content="https://lumo.briloapps.com/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <style>
@@ -229,8 +251,9 @@
   .tools-list a { padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); text-decoration: none; color: var(--ink); font-size: 14px; }
   @media (max-width: 800px) { .why, .steps { grid-template-columns: 1fr; } .links a:not(.btn) { display: none; } }
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "Editá el texto de un PDF sin que se note el cambio", "inLanguage": "es", "step": [{"@type": "HowToStep", "name": "Abrí tu PDF", "text": "Arrastralo al editor o elegilo desde tu compu o tu celular."}, {"@type": "HowToStep", "name": "Hacé clic en el texto", "text": "Elegí la herramienta Editar y tocá el texto que querés cambiar."}, {"@type": "HowToStep", "name": "Descargá", "text": "Bajá el PDF corregido, listo para mandar o imprimir."}]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Puedo editar un PDF escaneado?", "acceptedAnswer": {"@type": "Answer", "text": "Si el PDF es una foto o un escaneo, no tiene texto para editar. En ese caso podés tapar una parte con una forma y escribir encima con la herramienta Texto."}}, {"@type": "Question", "name": "¿Se mantiene la misma letra?", "acceptedAnswer": {"@type": "Answer", "text": "Sí, el editor usa la tipografía que trae el PDF. Si una letra no está incluida en el archivo, usa la más parecida."}}, {"@type": "Question", "name": "¿Funciona en el celular?", "acceptedAnswer": {"@type": "Answer", "text": "Sí, funciona en el navegador del celular, aunque en la compu es más cómodo."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "Editá el texto de un PDF sin que se note el cambio", "inLanguage": "es", "step": [{"@type": "HowToStep", "position": 1, "name": "Abrí tu PDF", "text": "Arrastralo al editor o elegilo desde tu compu o tu celular."}, {"@type": "HowToStep", "position": 2, "name": "Hacé clic en el texto", "text": "Elegí la herramienta Editar y tocá el texto que querés cambiar."}, {"@type": "HowToStep", "position": 3, "name": "Descargá", "text": "Bajá el PDF corregido, listo para mandar o imprimir."}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "es", "mainEntity": [{"@type": "Question", "name": "¿Puedo editar un PDF escaneado?", "acceptedAnswer": {"@type": "Answer", "text": "Si el PDF es una foto o un escaneo, no tiene texto para editar. En ese caso podés tapar una parte con una forma y escribir encima con la herramienta Texto."}}, {"@type": "Question", "name": "¿Se mantiene la misma letra?", "acceptedAnswer": {"@type": "Answer", "text": "Sí, el editor usa la tipografía que trae el PDF. Si una letra no está incluida en el archivo, usa la más parecida."}}, {"@type": "Question", "name": "¿Funciona en el celular?", "acceptedAnswer": {"@type": "Answer", "text": "Sí, funciona en el navegador del celular, aunque en la compu es más cómodo."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Brilo Lumo", "item": "https://lumo.briloapps.com/"}, {"@type": "ListItem", "position": 2, "name": "Editar texto de un PDF", "item": "https://lumo.briloapps.com/editar-texto-pdf/"}]}</script>
 </head>
 <body>
 <header class="top">
@@ -239,6 +262,7 @@
     <nav class="links" aria-label="Principal">
       <a href="../#funciones">Funciones</a>
       <a href="../#precios">Precios</a>
+      <select class="lang" aria-label="Idioma" data-lang-pick data-alt='{"es": "/editar-texto-pdf/", "en": "/en/edit-pdf-text/", "pt": "/pt/editar-texto-pdf/"}'><option value="es" selected>ES</option><option value="en">EN</option><option value="pt">PT</option></select>
       <a class="btn primary small" href="../editor/">Abrir el editor</a>
     </nav>
   </div>
@@ -264,7 +288,7 @@
   </div></section>
   <section class="center" style="padding-top:0"><div class="wrap">
     <h2>Otras cosas que podés hacer</h2>
-    <div class="tools-list"><a href="../buscar-y-reemplazar-pdf/">Buscá y reemplazá texto en todo un PDF</a><a href="../firmar-pdf/">Firmá un PDF en segundos</a><a href="../unir-y-ordenar-pdf/">Uní PDF y ordená sus páginas en un solo lugar</a><a href="../editar-pdf-sin-subir/">Editá tus PDF sin subirlos a ningún lado</a></div>
+    <div class="tools-list"><a href="../buscar-y-reemplazar-pdf/">Buscar y reemplazar en PDF</a><a href="../firmar-pdf/">Firmar PDF</a><a href="../unir-y-ordenar-pdf/">Unir y ordenar PDF</a><a href="../editar-pdf-sin-subir/">Editar PDF sin subirlo</a></div>
     <p style="margin-top:36px"><a class="btn primary big" href="../editor/">Abrir el editor gratis</a></p>
   </div></section>
 </main>
@@ -279,6 +303,14 @@
     </nav>
   </div>
 </footer>
+<script>
+  document.querySelectorAll('[data-lang-pick]').forEach(function (select) {
+    select.addEventListener('change', function () {
+      try { localStorage.setItem('lumo.lang', select.value); } catch (error) { /* nada */ }
+      location.href = JSON.parse(select.dataset.alt)[select.value];
+    });
+  });
+</script>
 <script src="../install.js"></script>
 </body>
 </html>
