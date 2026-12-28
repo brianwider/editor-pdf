@@ -309,6 +309,22 @@ COMUNES = {"PRIVADO": PRIVADO, "GRATIS": GRATIS, "IDIOMA": IDIOMA}
 STEP_ICON = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 15h6"/></svg>'
 e = html.escape
 
+# Páginas de privacidad, términos y ayuda (las arma scripts/legales.py).
+LEGALES = {
+    "privacidad": {"es": "/privacidad/", "en": "/en/privacy/", "pt": "/pt/privacidade/"},
+    "terminos": {"es": "/terminos/", "en": "/en/terms/", "pt": "/pt/termos/"},
+    "ayuda": {"es": "/ayuda/", "en": "/en/help/", "pt": "/pt/ajuda/"},
+}
+LEGALES_PIE = {
+    "es": {"privacidad": "Privacidad", "terminos": "Términos", "ayuda": "Ayuda"},
+    "en": {"privacidad": "Privacy", "terminos": "Terms", "ayuda": "Help"},
+    "pt": {"privacidad": "Privacidade", "terminos": "Termos", "ayuda": "Ajuda"},
+}
+
+
+def pie_legal(lang, sub):
+    return "\n".join(f'      <a href="{sub}{LEGALES[k][lang].lstrip("/")}">{LEGALES_PIE[lang][k]}</a>' for k in LEGALES)
+
 
 def ruta(p, lang):
     """Ruta desde la raíz del sitio, como /firmar-pdf/ o /en/sign-pdf/."""
@@ -464,6 +480,7 @@ def pagina(p, lang):
     <nav aria-label="{t["foot"]}">
       <a href="{editor}">{t["editor"]}</a>
       <a href="{home}#precios">{t["pricing"]}</a>
+{pie_legal(lang, sub)}
       <a href="https://github.com/brianwider/editor-pdf">{t["source"]}</a>
       <a href="https://github.com/brianwider/editor-pdf/issues">{t["contact"]}</a>
     </nav>
@@ -477,7 +494,7 @@ def pagina(p, lang):
 
 
 def sitemap():
-    grupos = [{l: inicio(l) for l in LANGS}] + [{l: ruta(p, l) for l in LANGS} for p in PAGINAS]
+    grupos = [{l: inicio(l) for l in LANGS}] + [{l: ruta(p, l) for l in LANGS} for p in PAGINAS] + list(LEGALES.values())
     out = ['<?xml version="1.0" encoding="UTF-8"?>',
            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
     for g in grupos:

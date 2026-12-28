@@ -126,4 +126,67 @@
     <xhtml:link rel="alternate" hreflang="pt" href="https://lumo.briloapps.com/pt/editar-pdf-sem-enviar/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://lumo.briloapps.com/editar-pdf-sin-subir/"/>
   </url>
+  <url>
+    <loc>https://lumo.briloapps.com/privacidad/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lumo.briloapps.com/privacidad/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lumo.briloapps.com/en/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://lumo.briloapps.com/pt/privacidade/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lumo.briloapps.com/privacidad/"/>
+  </url>
+  <url>
+    <loc>https://lumo.briloapps.com/en/privacy/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lumo.briloapps.com/privacidad/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lumo.briloapps.com/en/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://lumo.briloapps.com/pt/privacidade/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lumo.briloapps.com/privacidad/"/>
+  </url>
+  <url>
+    <loc>https://lumo.briloapps.com/pt/privacidade/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lumo.briloapps.com/privacidad/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lumo.briloapps.com/en/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://lumo.briloapps.com/pt/privacidade/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lumo.briloapps.com/privacidad/"/>
+  </url>
+  <url>
+    <loc>https://lumo.briloapps.com/terminos/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lumo.briloapps.com/terminos/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lumo.briloapps.com/en/terms/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://lumo.briloapps.com/pt/termos/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lumo.briloapps.com/terminos/"/>
+  </url>
+  <url>
+    <loc>https://lumo.briloapps.com/en/terms/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lumo.briloapps.com/terminos/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lumo.briloapps.com/en/terms/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://lumo.briloapps.com/pt/termos/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lumo.briloapps.com/terminos/"/>
+  </url>
+  <url>
+    <loc>https://lumo.briloapps.com/pt/termos/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lumo.briloapps.com/terminos/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lumo.briloapps.com/en/terms/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://lumo.briloapps.com/pt/termos/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lumo.briloapps.com/terminos/"/>
+  </url>
+  <url>
+    <loc>https://lumo.briloapps.com/ayuda/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lumo.briloapps.com/ayuda/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lumo.briloapps.com/en/help/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://lumo.briloapps.com/pt/ajuda/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lumo.briloapps.com/ayuda/"/>
+  </url>
+  <url>
+    <loc>https://lumo.briloapps.com/en/help/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lumo.briloapps.com/ayuda/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lumo.briloapps.com/en/help/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://lumo.briloapps.com/pt/ajuda/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lumo.briloapps.com/ayuda/"/>
+  </url>
+  <url>
+    <loc>https://lumo.briloapps.com/pt/ajuda/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lumo.briloapps.com/ayuda/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lumo.briloapps.com/en/help/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://lumo.briloapps.com/pt/ajuda/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lumo.briloapps.com/ayuda/"/>
+  </url>
 </urlset>
