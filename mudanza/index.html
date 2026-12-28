@@ -15,9 +15,16 @@
 // fuentes cargadas. Lo guarda acá sin pisar nada que ya exista.
 (() => {
   const params = new URLSearchParams(location.search);
-  let to = params.get('a') || '/';
-  if (!to.startsWith('/') || to.startsWith('//') || to.startsWith('/\\')) to = '/';
+  // Solo se vuelve a una página de este mismo sitio. Se resuelve como lo haría el navegador,
+  // que ignora tabulaciones y saltos de línea ("/<tab>/otro.com" sería otro sitio).
+  let to = '/';
+  try {
+    const u = new URL(params.get('a') || '/', location.origin);
+    if (u.origin === location.origin) to = u.pathname.replace(/^\/{2,}/, '/') + u.search + u.hash;
+  } catch {}
   const go = () => location.replace(to);
+  // Y solo se guarda lo que manda la dirección vieja: un enlace armado por otra persona no trae nada.
+  const trusted = (() => { try { return new URL(document.referrer).origin === 'https://brianwider.github.io'; } catch { return false; } })();
 
   const fromB64url = (s) => {
     const bin = atob(s.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((s.length + 3) % 4));
@@ -52,7 +59,7 @@
         const used = new Set(check.result.map((k) => dirOf(String(k))).filter(Boolean));
         for (const f of files) {
           const dir = typeof f.k === 'string' && dirOf(f.k);
-          if (!dir || used.has(dir) || f.k.includes('/../')) continue;
+          if (!dir || used.has(dir) || !/^\/data\/(signatures|fonts)(\/(?!\.)[^\/\\]+)?$/.test(f.k)) continue;
           const entry = { timestamp: new Date(f.t || Date.now()), mode: f.m };
           if (f.c) entry.contents = fromB64url(f.c);
           store.put(entry, f.k);
@@ -67,6 +74,7 @@
     const m = location.hash.match(/^#mudanza=([gj][A-Za-z0-9_-]+)$/);
     if (!m) return go();
     history.replaceState(null, '', location.pathname + location.search);
+    if (!trusted) return go();
     const data = JSON.parse(await decode(m[1]));
     for (const [k, v] of Object.entries((data && data.ls) || {})) {
       if (!['pro.license', 'pro.downloads'].includes(k) || typeof v !== 'string') continue;

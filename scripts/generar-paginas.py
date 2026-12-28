@@ -269,7 +269,7 @@ PAGINAS = [
             "why": [("Código abierto", "Cualquiera puede revisar el código en GitHub (licencia AGPL-3.0) y ver que el PDF no se envía."),
                     ("Para documentos sensibles", "Contratos, recibos de sueldo, documentos de identidad o historias clínicas no pasan por servidores ajenos."), "IDIOMA"],
             "faq": [("¿Cómo sé que no se sube?", "El editor corre con Pyodide y PyMuPDF dentro del navegador, y el código es abierto: cualquiera puede revisar que el PDF no se envía."),
-                    ("¿Qué datos salen a internet?", "La descarga del editor la primera vez que lo abrís, un número al azar de tu equipo para contar las descargas gratis, contadores de uso sin datos tuyos y, si tenés Pro, la verificación de tu clave. Nada de eso incluye tu PDF."),
+                    ("¿Qué datos salen a internet?", "La descarga del editor la primera vez que lo abrís, un número al azar de tu equipo para contar las descargas gratis, contadores de uso sin tu nombre ni tu PDF (tu conexión y tu navegador se guardan como un código que se borra a los 14 días) y, si tenés Pro, la verificación de tu clave. Nada de eso incluye tu PDF."),
                     ("¿Dónde queda guardada mi firma?", "En el almacenamiento de tu navegador, en tu equipo. Si borrás los datos del sitio, se borra.")],
         },
         "en": {
@@ -284,7 +284,7 @@ PAGINAS = [
             "why": [("Open source", "Anyone can review the code on GitHub (AGPL-3.0 license) and see that the PDF is never sent."),
                     ("For sensitive documents", "Contracts, payslips, ID documents or medical records never pass through someone else's servers."), "IDIOMA"],
             "faq": [("How do I know it isn't uploaded?", "The editor runs with Pyodide and PyMuPDF inside your browser, and the code is open: anyone can check that the PDF is never sent."),
-                    ("What data goes online?", "The editor download the first time you open it, a random number for your device to count free downloads, usage counters with no personal data and, if you have Pro, the check of your key. None of it includes your PDF."),
+                    ("What data goes online?", "The editor download the first time you open it, a random number for your device to count free downloads, usage counters without your name or your PDF (your connection and browser are stored as a code that is deleted after 14 days) and, if you have Pro, the check of your key. None of it includes your PDF."),
                     ("Where is my signature saved?", "In your browser's storage, on your device. If you clear the site's data, it's deleted.")],
         },
         "pt": {
@@ -299,7 +299,7 @@ PAGINAS = [
             "why": [("Código aberto", "Qualquer pessoa pode revisar o código no GitHub (licença AGPL-3.0) e ver que o PDF não é enviado."),
                     ("Para documentos sensíveis", "Contratos, holerites, documentos de identidade ou prontuários médicos não passam por servidores de terceiros."), "IDIOMA"],
             "faq": [("Como sei que não é enviado?", "O editor roda com Pyodide e PyMuPDF dentro do navegador, e o código é aberto: qualquer pessoa pode conferir que o PDF não é enviado."),
-                    ("Que dados vão para a internet?", "O download do editor na primeira vez que você abre, um número aleatório do seu aparelho para contar os downloads grátis, contadores de uso sem dados seus e, se você tem Pro, a verificação da sua chave. Nada disso inclui seu PDF."),
+                    ("Que dados vão para a internet?", "O download do editor na primeira vez que você abre, um número aleatório do seu aparelho para contar os downloads grátis, contadores de uso sem seu nome nem seu PDF (sua conexão e seu navegador são guardados como um código que é apagado em 14 dias) e, se você tem Pro, a verificação da sua chave. Nada disso inclui seu PDF."),
                     ("Onde fica salva minha assinatura?", "No armazenamento do seu navegador, no seu aparelho. Se você apagar os dados do site, ela é apagada.")],
         },
     },

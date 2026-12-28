@@ -42,7 +42,7 @@ TEXTOS = {
 <li><b>Para qué lo usa:</b> para abrir el PDF que elegiste, mostrarte su nombre y guardar tus cambios cuando tocás Guardar.</li>
 <li><b>Por dónde va:</b> el PDF viaja directo entre Google y tu navegador. No pasa por nuestros servidores y no lo guardamos.</li>
 <li><b>El permiso de Google:</b> queda en la memoria de la pestaña, dura cerca de una hora y se pierde al cerrarla. No lo guardamos.</li>
-<li><b>La dirección que abre Google:</b> incluye un identificador del archivo y otro de tu cuenta. Llega al servidor que muestra la página, como cualquier dirección web. No la usamos para nada más, y no trae el contenido ni el nombre del archivo.</li>
+<li><b>La dirección que abre Google:</b> incluye un identificador del archivo y otro de tu cuenta. Llega a Cloudflare, que muestra la página, como cualquier dirección web. No se la pasamos a GitHub ni la usamos para nada más, y no trae el contenido ni el nombre del archivo.</li>
 </ul>
 <p>No vendemos los datos de Google, no los usamos para publicidad ni para entrenar inteligencia artificial, y nadie de Lumo los lee. No se los pasamos a nadie.</p>
 <p>El uso que hace Brilo Lumo de la información recibida de las API de Google cumple la <a href="{POLITICA}">Política de Datos de Usuario de los Servicios de API de Google</a>, incluidos los requisitos de Uso Limitado.</p>
@@ -76,7 +76,7 @@ TEXTOS = {
 <li><b>What it's used for:</b> to open the PDF you chose, show you its name, and save your changes when you tap Save.</li>
 <li><b>How it travels:</b> the PDF goes straight between Google and your browser. It doesn't go through our servers and we don't store it.</li>
 <li><b>Google's permission:</b> it stays in the tab's memory, lasts about an hour and is gone when you close the tab. We don't store it.</li>
-<li><b>The address Google opens:</b> it includes an identifier for the file and one for your account. It reaches the server that shows the page, like any web address. We don't use it for anything else, and it doesn't carry the file's contents or name.</li>
+<li><b>The address Google opens:</b> it includes an identifier for the file and one for your account. It reaches Cloudflare, which shows the page, like any web address. We don't pass it on to GitHub or use it for anything else, and it doesn't carry the file's contents or name.</li>
 </ul>
 <p>We don't sell Google user data, use it for advertising or use it to train artificial intelligence, and nobody at Lumo reads it. We don't share it with anyone.</p>
 <p>Brilo Lumo's use of information received from Google APIs adheres to the <a href="{POLITICA}">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
@@ -110,7 +110,7 @@ TEXTOS = {
 <li><b>Para que usa:</b> para abrir o PDF que você escolheu, mostrar o nome e salvar suas alterações quando você toca em Salvar.</li>
 <li><b>Por onde passa:</b> o PDF vai direto entre o Google e o seu navegador. Não passa pelos nossos servidores e não o guardamos.</li>
 <li><b>A permissão do Google:</b> fica na memória da aba, dura cerca de uma hora e se perde ao fechá-la. Não a guardamos.</li>
-<li><b>O endereço que o Google abre:</b> inclui um identificador do arquivo e outro da sua conta. Ele chega ao servidor que mostra a página, como qualquer endereço web. Não o usamos para mais nada, e ele não traz o conteúdo nem o nome do arquivo.</li>
+<li><b>O endereço que o Google abre:</b> inclui um identificador do arquivo e outro da sua conta. Ele chega à Cloudflare, que mostra a página, como qualquer endereço web. Não o passamos ao GitHub nem o usamos para mais nada, e ele não traz o conteúdo nem o nome do arquivo.</li>
 </ul>
 <p>Não vendemos os dados do Google, não os usamos para publicidade nem para treinar inteligência artificial, e ninguém do Lumo os lê. Não os passamos a ninguém.</p>
 <p>O uso que o Brilo Lumo faz das informações recebidas das APIs do Google obedece à <a href="{POLITICA}">Política de Dados do Usuário dos Serviços de API do Google</a>, incluindo os requisitos de Uso Limitado.</p>

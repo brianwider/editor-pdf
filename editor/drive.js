@@ -13,12 +13,13 @@
 //   el mismo límite (Pro.permitDownload, ver pro.js).
 //
 // Google abre /editor/?state={"ids":["..."],"action":"open","userId":"...","resourceKeys":{...}}.
-// Con clientId vacío todo esto queda apagado. El identificador es público por
-// diseño: Google solo lo acepta desde las direcciones cargadas en su consola. No va
-// ninguna clave secreta en este archivo.
+// El identificador de la app en Google no va en este repositorio: lo da el Worker
+// de Lumo (GET /cupo) y se pide solo al llegar desde Drive. Si el servidor no tiene
+// ninguno, todo esto queda apagado. Quien publique su propia copia usa el suyo.
 window.LumoDrive = (() => {
   const CONFIG = {
     clientId: '',
+    server: 'https://lumo.briloapps.com/cupo',
     scopes: ['https://www.googleapis.com/auth/drive.file', 'https://www.googleapis.com/auth/drive.install'],
     library: 'https://accounts.google.com/gsi/client',
     files: 'https://www.googleapis.com/drive/v3/files',
@@ -117,6 +118,23 @@ window.LumoDrive = (() => {
     settle('resolve', token.value);
   }
 
+  // El identificador que muestra Google en su ventana de permiso.
+  async function loadId() {
+    if (CONFIG.clientId) return;
+    let data;
+    try {
+      const res = await fetch(CONFIG.server);
+      if (!res.ok) throw new Error(res.status);
+      data = await res.json();
+    } catch {
+      throw failure(RETRY);
+    }
+    if (typeof data.google === 'string' && /^[\w.-]+\.apps\.googleusercontent\.com$/.test(data.google)) CONFIG.clientId = data.google;
+    if (!CONFIG.clientId) throw failure('Lumo todavía no está conectado con Google Drive. Podés descargar el PDF y abrirlo acá.', { off: true });
+  }
+
+  const prepare = () => loadId().then(loadLibrary);
+
   const fresh = () => (token && token.expires - Date.now() > 5 * 60000 ? token.value : null);
 
   // Hay que llamarla directo desde un clic: si falta el permiso abre la ventana de
@@ -124,8 +142,8 @@ window.LumoDrive = (() => {
   function authorize() {
     const value = fresh();
     if (value) return Promise.resolve(value);
-    if (!window.google?.accounts?.oauth2) {
-      return loadLibrary().then(() => { throw failure('Ya está. Tocá el botón de nuevo para seguir.'); });
+    if (!CONFIG.clientId || !window.google?.accounts?.oauth2) {
+      return prepare().then(() => { throw failure('Ya está. Tocá el botón de nuevo para seguir.'); });
     }
     if (waiting) settle('reject', failure('Se abrió otra ventana de Google.', { silent: true }));
     return new Promise((resolve, reject) => {
@@ -304,9 +322,8 @@ window.LumoDrive = (() => {
     document.body.classList.add('from-drive');
     pitch.querySelector('p').after(root);
     if (target.bad) return paint({ text: 'Google no nos dijo qué archivo abrir. Volvé a Drive y probá de nuevo con clic derecho, Abrir con, Brilo Lumo.' });
-    if (!CONFIG.clientId) return paint({ text: 'Lumo todavía no está conectado con Google Drive. Podés descargar el PDF y abrirlo acá.' });
     // Se carga ya, para que el clic pueda abrir la ventana de Google sin esperar.
-    loadLibrary().catch((problem) => paint({ button: 'Probar de nuevo', error: problem.message }));
+    prepare().catch((problem) => paint(problem.off ? { text: problem.message } : { button: 'Probar de nuevo', error: problem.message }));
   }
 
   if (target) start();
