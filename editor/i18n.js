@@ -175,6 +175,7 @@
     ['Cargar firma', 'Upload a signature', 'Carregar assinatura'],
     ['Dibujar firma', 'Draw a signature', 'Desenhar assinatura'],
     ['Elegí una firma y hacé clic en la página donde va.', 'Pick a signature and click where it goes on the page.', 'Escolha uma assinatura e clique na página onde ela vai.'],
+    ['Las firmas quedan guardadas solo en este navegador. Si la computadora es compartida, borralas al terminar.', 'Signatures are saved only in this browser. On a shared computer, delete them when you finish.', 'As assinaturas ficam salvas só neste navegador. Se o computador for compartilhado, apague-as ao terminar.'],
     ['Quitar el fondo de la imagen', 'Remove the image background', 'Remover o fundo da imagem'],
     ['Espacio para dibujar la firma', 'Area to draw your signature', 'Área para desenhar a assinatura'],
     ['Borrar y empezar de nuevo', 'Clear and start over', 'Apagar e começar de novo'],

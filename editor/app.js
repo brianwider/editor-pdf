@@ -1064,6 +1064,7 @@ function signaturePanel() {
   return [
     el('h2', {}, 'Firma'),
     el('p', {}, 'Elegí una firma y hacé clic en la página donde va.'),
+    el('p', {}, 'Las firmas quedan guardadas solo en este navegador. Si la computadora es compartida, borralas al terminar.'),
     list, load, draw, typed,
     el('label', { class: 'check' }, removeBackground, 'Quitar el fondo de la imagen'),
   ];
