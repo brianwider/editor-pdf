@@ -13,7 +13,7 @@ const PYODIDE_CACHE = 'lumo-pyodide-' + PYODIDE_VERSION;
 const PYODIDE_PREFIX = 'https://cdn.jsdelivr.net/pyodide/' + PYODIDE_VERSION + '/';
 
 const SHELL = [
-  '/', '/en/', '/pt/', '/editor/', '/editor/style.css', '/editor/boot.js', '/editor/app.js', '/editor/pro.js', '/editor/engine.js', '/editor/i18n.js',
+  '/', '/en/', '/pt/', '/editor/', '/editor/style.css', '/editor/boot.js', '/editor/app.js', '/editor/pro.js', '/editor/engine.js', '/editor/i18n.js', '/editor/drive.js',
   '/editor/py/editor.py', '/editor/py/api.py', '/ventas.js', '/install.js', '/manifest.webmanifest', '/favicon.svg',
   '/icons/icon-192.png', '/icons/apple-touch-icon.png',
   '/editor/fonts/schibsted-400.woff2', '/editor/fonts/schibsted-500.woff2', '/editor/fonts/schibsted-600.woff2', '/editor/fonts/schibsted-700.woff2',

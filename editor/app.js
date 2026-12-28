@@ -104,18 +104,19 @@ function applyState(s) {
 }
 
 function showSaved() {
-  $('saved').textContent = state.dirty ? 'Cambios sin descargar' : `${state.pages.length || ''} ${state.pages.length === 1 ? 'página' : 'páginas'}`;
+  $('saved').textContent = state.dirty ? (state.drive ? 'Cambios sin guardar' : 'Cambios sin descargar') : `${state.pages.length || ''} ${state.pages.length === 1 ? 'página' : 'páginas'}`;
 }
 
 // Abrir documentos
 
 async function openFile(file, password = '') {
   if (!file) return;
-  if (!password && state.dirty && !confirm('Vas a perder los cambios sin descargar. ¿Abrir otro PDF igual?')) return;
+  if (!password && state.dirty && !confirm(state.drive ? 'Vas a perder los cambios sin guardar. ¿Abrir otro PDF igual?' : 'Vas a perder los cambios sin descargar. ¿Abrir otro PDF igual?')) return;
   try {
     const headers = { 'X-Filename': encodeURIComponent(file.name), 'Content-Type': 'application/pdf' };
     if (password) headers['X-Password'] = encodeURIComponent(password);
     const data = await api('/api/open', { method: 'POST', headers, body: file });
+    LumoDrive.opened(file, data.wasEncrypted);
     applyState(data);
     state.selected = null;
     state.fonts = null;
@@ -133,7 +134,7 @@ async function openFile(file, password = '') {
     showSaved();
     renderPanel(true);
     Pro.metric('pdf_abierto');
-    if (data.wasEncrypted) say('El PDF se abrió sin contraseña. Podés ponerle una al descargarlo.');
+    if (data.wasEncrypted && !state.drive) say('El PDF se abrió sin contraseña. Podés ponerle una al descargarlo.');
     else noticeScanned();
   } catch (error) {
     if (error.status === 401) {
@@ -1033,9 +1034,11 @@ function idlePanel() {
       step_('cursor', 'Cambiar un texto', 'Hacé clic en cualquier texto y escribí encima.'),
       step_('shapes', 'Moverlo', 'Arrastralo a donde quieras. Con los puntos cambiás su ancho o tamaño.'),
       step_('signature', 'Firmar', 'Elegí Firma en la barra de la izquierda y hacé clic en la página.'),
-      step_('download', 'Guardar', 'Tocá Descargar. Tu archivo original no cambia.')),
+      state.drive
+        ? step_('download', 'Guardar', 'Tocá Guardar y elegí si reemplazás el original o dejás una copia en tu Drive.')
+        : step_('download', 'Guardar', 'Tocá Descargar. Tu archivo original no cambia.')),
     section('Atajos de teclado', 'keys', el('ul', { class: 'keys' },
-      ...[['Salto de línea', '⇧ Enter'], ['Deshacer', '⌘Z'], ['Buscar', '⌘F'], ['Descargar', '⌘S'], ['Mover de a poco', 'Flechas'], ['Duplicar', '⌘D'], ['Borrar', 'Supr']].map(([a, b]) => el('li', {}, a, el('kbd', {}, shortcutLabel(b)))))),
+      ...[['Salto de línea', '⇧ Enter'], ['Deshacer', '⌘Z'], ['Buscar', '⌘F'], [state.drive ? 'Guardar' : 'Descargar', '⌘S'], ['Mover de a poco', 'Flechas'], ['Duplicar', '⌘D'], ['Borrar', 'Supr']].map(([a, b]) => el('li', {}, a, el('kbd', {}, shortcutLabel(b)))))),
   ];
 }
 
@@ -1694,11 +1697,13 @@ function toolsDialog() {
       item('trash', 'Eliminar', () => pageAction({ action: 'page_delete', pages: [current] }), 'danger')),
     el('h3', {}, 'Documento'),
     el('div', { class: 'menu' },
+      ...(state.drive ? [item('download', 'Descargar a este equipo', downloadDialog)] : []),
       item('open', 'Abrir otro PDF', () => document.querySelector('header .picker').click()),
       item('merge', 'Agregar otro PDF después de esta página', () => $('pdfPick').click()),
       item('numbers', 'Numerar páginas', numbersDialog),
       item('stamp', 'Agregar marca de agua', watermarkDialog),
       item('info', 'Título, autor y otros datos', metadataDialog),
+      ...(state.drive ? [item('close', 'Desconectar Google Drive', LumoDrive.disconnect)] : []),
       ...(window.LumoInstall && !LumoInstall.isInstalled() ? [item('download', 'Instalar Lumo como app', () => LumoInstall.install())] : [])),
     el('h3', {}, !Pro.enabled ? 'Código abierto' : Pro.isPro() ? 'Tenés Pro' : (Pro.remainingToday() === 1 ? 'Versión gratis: te queda 1 descarga hoy' : `Versión gratis: te quedan ${Pro.remainingToday()} descargas hoy`)),
     el('div', { class: 'menu' },
@@ -1785,7 +1790,9 @@ $('redo').addEventListener('click', () => step('/api/redo'));
 $('zoomIn').addEventListener('click', () => setZoom(state.zoom + 0.25));
 $('zoomOut').addEventListener('click', () => setZoom(state.zoom - 0.25));
 $('zoomValue').addEventListener('click', () => setZoom(($('pages').clientWidth - 48) / Math.max(...state.pages.map((p) => p.w))));
-$('downloadOpen').addEventListener('click', downloadDialog);
+// Con un PDF de Google Drive, el botón principal guarda en Drive; descargar queda en Más opciones.
+const saveOrDownload = () => (state.drive ? LumoDrive.saveDialog() : downloadDialog());
+$('downloadOpen').addEventListener('click', saveOrDownload);
 $('toolsOpen').addEventListener('click', toolsDialog);
 document.querySelectorAll('.tool').forEach((button) => button.addEventListener('click', () => setTool(button.dataset.tool)));
 document.querySelectorAll('.picker').forEach((input) => input.addEventListener('change', () => {
@@ -1799,7 +1806,7 @@ addEventListener('keydown', (event) => {
   const mod = event.metaKey || event.ctrlKey;
   const key = event.key.toLowerCase();
   if (mod && key === 'f') { event.preventDefault(); return toggleFind(true); }
-  if (mod && key === 's') { event.preventDefault(); return downloadDialog(); }
+  if (mod && key === 's') { event.preventDefault(); return saveOrDownload(); }
   if (inField) return;
   if (mod && key === 'z') {
     event.preventDefault();

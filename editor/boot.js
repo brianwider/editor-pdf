@@ -1,5 +1,8 @@
 // Arranca el motor dentro del navegador y deja que la app le hable como si fuera un servidor.
 (async function boot() {
+  // Avisa cuando ya se puede abrir un PDF (lo espera drive.js).
+  let isReady;
+  window.LumoReady = new Promise((resolve) => { isReady = resolve; });
   const note = document.querySelector('.pitch small');
   const button = document.querySelector('#welcome .primary');
   const original = note.textContent;
@@ -83,6 +86,8 @@
       document.body.append(script);
     }
     const engineUrls = await ready;
+    await appLoaded;
+    isReady();
     button.classList.remove('waiting');
     note.textContent = original;
     // Guarda una copia de todo lo que se bajó para abrir el editor sin conexión la próxima vez.
@@ -90,7 +95,11 @@
     navigator.serviceWorker.controller?.postMessage({ type: 'guardar', urls: [...pageUrls, ...engineUrls] });
     // Lumo instalado como app en la compu: "Abrir con" un PDF lo abre directo (file_handlers del manifest).
     if ('launchQueue' in window) {
-      window.launchQueue.setConsumer(async ({ files }) => {
+      window.launchQueue.setConsumer(async ({ files, targetURL }) => {
+        // Con Lumo instalado, «Abrir con» de Google Drive puede caer en la ventana que ya estaba
+        // abierta sin cambiarle la dirección (focus-existing): hay que ir a la dirección nueva.
+        const first = performance.getEntriesByType('navigation')[0]?.name;
+        if (targetURL && targetURL !== first && new URL(targetURL).searchParams.has('state')) return location.assign(targetURL);
         if (!files || !files.length) return;
         if (typeof openFile !== 'function') await appLoaded;
         try { openFile(await files[0].getFile()); } catch (error) { console.error(error); }
