@@ -264,7 +264,8 @@ window.LumoDrive = (() => {
   const INTRO = 'Lumo solo puede ver los archivos que abrís con él, no el resto de tu Drive. El PDF va directo de Google a este navegador.';
 
   async function open() {
-    paint({ text: 'Esperando tu permiso en la ventana de Google…', busy: true });
+    // El botón queda a mano por si la ventana de Google se perdió detrás de otra.
+    paint({ text: 'Esperando tu permiso en la ventana de Google…', button: 'Probar de nuevo', busy: true });
     try {
       await authorize();
       paint({ text: 'Buscando tu PDF en Google Drive…', busy: true });
@@ -357,9 +358,13 @@ window.LumoDrive = (() => {
         dialog[on ? 'addEventListener' : 'removeEventListener']('cancel', hold);
       };
       problem.hidden = true;
-      lock(true);
+      button.disabled = true;
+      button.textContent = 'Esperando a Google…';
       try {
+        // Mientras se espera a Google se puede cancelar; recién después se bloquea el diálogo.
         await allowed;
+        if (!dialog.open || !button.isConnected) return;
+        lock(true);
         await queue; // el último texto escrito puede estar aplicándose todavía
         const version = state.version;
         if (mode === 'replace') {

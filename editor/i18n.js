@@ -266,6 +266,7 @@
     ['Queda en la carpeta Brilo Lumo de tu Drive.', 'It goes in the Brilo Lumo folder in your Drive.', 'Fica na pasta Brilo Lumo do seu Drive.'],
     ['Este archivo lo podés ver pero no cambiar, así que se guarda una copia en la carpeta Brilo Lumo de tu Drive.', 'You can view this file but not change it, so a copy is saved in the Brilo Lumo folder in your Drive.', 'Você pode ver este arquivo, mas não alterá-lo, então salvamos uma cópia na pasta Brilo Lumo do seu Drive.'],
     ['Este PDF tenía contraseña. Si la dejás vacía, se guarda sin protección.', 'This PDF had a password. If you leave it blank, it\'s saved without protection.', 'Este PDF tinha senha. Se você deixar em branco, ele é salvo sem proteção.'],
+    ['Esperando a Google…', 'Waiting for Google…', 'Esperando o Google…'],
     ['Guardando…', 'Saving…', 'Salvando…'],
     ['Este archivo cambió en Drive después de que lo abriste. ¿Reemplazarlo igual con tu versión?', 'This file changed in Drive after you opened it. Replace it with your version anyway?', 'Este arquivo mudou no Drive depois que você o abriu. Substituir pela sua versão mesmo assim?'],
     ['Guardado en Drive', 'Saved to Drive', 'Salvo no Drive'],
